@@ -1,0 +1,23 @@
+# 털실 톡톡 – notes for Claude
+
+- Always answer the user in Korean (한국어로만 답하기).
+- Original art and names only: same gameplay genre as yarn-sort puzzles, but never copy another game's name, art, levels or look.
+
+## Layout
+- `index.html`: the whole game (single file). Levels are generated from the level number (seeded), so every device gets the same level N.
+- `jua.woff2`: full Jua font (OFL), used by the page in the browser and in the app.
+- `android/`: plain Java WebView app (no AndroidX). Serves the page from `https://appassets.androidplatform.net/` so localStorage stays put.
+- `android/.../Updater.java`: downloads a newer `index.html` from `raw.githubusercontent.com/<updateRepo>/main/index.html` (then GitHub Pages) and accepts it only if its build stamp is later.
+
+## Shipping a game change (no new APK)
+1. Edit `index.html`.
+2. `python3 tools/stamp.py` (mandatory: the app ignores pages whose stamp is not later).
+3. Commit and push to `main`.
+
+The page must keep: `<!DOCTYPE html>` first, `<meta name="yarn-toktok-build" content="YYYYMMDDHHMMSS">`, `<script id="gen">`, the closing `</html>`, and no external URLs (the app blocks other hosts).
+Hooks the app calls: `window.__save`, `window.__back`, `window.__newVersion`; the page calls `window.AndroidApp.vibrate(ms)`.
+
+## Building the APK
+- `cd android && python3 tools/build_assets.py && gradle assembleRelease bundleRelease` (AGP 8.13, compileSdk 36, JDK 17+).
+- Bump `versionCode`/`versionName` in `android/app/build.gradle.kts`.
+- The signing key is not in the repo. Ask the user to upload their `signing-key-KEEP-SAFE.zip` and unzip it into `android/keystore/`. A different key means the app cannot be updated in place.
