@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>털실 톡톡</title>
-<meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 아래 네 줄에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
-<meta name="yarn-toktok-build" content="20261219094952">
+<meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
+<meta name="yarn-toktok-build" content="20261219102148">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -54,7 +54,8 @@ header{display:flex;align-items:center;gap:10px}
 .rod i:first-child{left:-8px}.rod i:last-child{right:-8px}
 #fab{display:block;background:#f4e7da repeating-linear-gradient(0deg,rgba(150,100,70,.07) 0 2px,transparent 2px 5px);border-radius:8px;box-shadow:inset 0 2px 6px rgba(91,43,69,.18)}
 
-#slots{display:flex;justify-content:center;align-items:center;gap:6px}
+#slots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:4px}
+@media(min-height:740px){#slots{margin-top:20px}}
 .sl{flex:1 1 0;max-width:50px;aspect-ratio:1;border-radius:16px;background:var(--well);box-shadow:inset 0 3px 6px rgba(91,43,69,.16),0 1px 0 rgba(255,255,255,.6);display:grid;place-items:center}
 .plus{flex:0 0 46px;height:46px;border:0;border-radius:16px;background:linear-gradient(#ff8fb8,var(--accent) 60%);color:#fff;box-shadow:0 4px 0 #c92e66,0 7px 12px rgba(201,46,102,.25);text-shadow:0 2px 0 rgba(150,20,70,.35);font-size:30px;line-height:1;cursor:pointer;position:relative}
 .plus b{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--accent);font-size:12px;font-weight:400;display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.2)}
@@ -287,19 +288,21 @@ function paint(m,r){
 const hardRaw=L=>{if(L<=5)return 0;const v=rngOf(L*7349+11)();return v<.16?2:v<.44?1:0};
 const hardOf=L=>{const h=hardRaw(L);return h===2&&hardRaw(L-1)===2?1:h};
 /* pictures per level: the frame shows one, the rest hang above it and come down as the bottom unravels */
-const picsOf=L=>{if(L===1)return 1;if(L<=5)return 2;const h=hardOf(L),v=rngOf(L*1931+5)();return h===2?(v<.5?3:4):h===1?3:(v<.45?2:3)};
-const picIds=L=>L===1?[1]:L===2?[2,3]:Array.from({length:picsOf(L)},(_,k)=>L*4+k);
+const picsOf=L=>{if(L===1)return 1;if(L<=5)return 2;const h=hardOf(L),v=rngOf(L*1931+5)();return h===2?4:(v<.5?3:4)};
+const picIds=L=>L===1?[1]:L===2?[2,3]:Array.from({length:picsOf(L)},(_,k)=>L*6+k);
+/* a picture is PW x PW stitches: fine knit, like a real sweater */
+const PW=60;
 function bgCell(t,x,y,c,w,W,H){
   switch(t){
     case 1:return((y/w|0)%2)?c[1]:c[0];
     case 2:return(((x+y)/w|0)%2)?c[1]:c[0];
     case 3:return(((x/w|0)+(y/w|0))%2)?c[1]:c[0];
-    case 4:{const ox=(y/6|0)%2*3;return((x+ox)%6>=2&&(x+ox)%6<4&&y%6>=2&&y%6<4)?c[1]:c[0]}
-    case 5:return(((y+Math.round(Math.sin(x*.7)*1.5)+40)/w|0)%2)?c[1]:c[0];
+    case 4:{const ox=(y/9|0)%2*4;return((x+ox)%9>=3&&(x+ox)%9<6&&y%9>=3&&y%9<6)?c[1]:c[0]}
+    case 5:return(((y+Math.round(Math.sin(x*.47)*2.2)+60)/w|0)%2)?c[1]:c[0];
     case 6:return c[Math.min(2,((y+(x%4<2?0:1))*3/H)|0)];
-    case 7:return(x<2||y<2||x>=W-2||y>=H-2)?c[1]:c[0];
+    case 7:return(x<3||y<3||x>=W-3||y>=H-3)?c[1]:c[0];
     case 8:return((x/w|0)%2)?c[1]:c[0];
-    case 9:return(Math.abs(x%8-4)+Math.abs(y%8-4)<3)?c[1]:c[0];
+    case 9:return(Math.abs(x%12-6)+Math.abs(y%12-6)<4.5)?c[1]:c[0];
     default:return c[0];
   }
 }
@@ -313,22 +316,35 @@ function scale2x(m){
   }
   return o;
 }
+/* Scale3x: triples a pixel picture, rounding off corners the same way */
+function scale3x(m){
+  const h=m.length,w=m[0].length,o=Array.from({length:h*3},()=>new Array(w*3)),at=(x,y)=>m[Math.min(h-1,Math.max(0,y))][Math.min(w-1,Math.max(0,x))];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const E=at(x,y),A=at(x-1,y-1),B=at(x,y-1),C=at(x+1,y-1),D=at(x-1,y),F=at(x+1,y),G=at(x-1,y+1),H=at(x,y+1),I=at(x+1,y+1);
+    const db=D===B&&D!==H&&B!==F,bf=B===F&&B!==D&&F!==H,dh=D===H&&D!==B&&H!==F,hf=H===F&&H!==D&&F!==B,Y=3*y,X=3*x;
+    o[Y][X]=db?D:E;o[Y][X+1]=(db&&E!==C)||(bf&&E!==A)?B:E;o[Y][X+2]=bf?F:E;
+    o[Y+1][X]=(db&&E!==G)||(dh&&E!==A)?D:E;o[Y+1][X+1]=E;o[Y+1][X+2]=(bf&&E!==I)||(hf&&E!==C)?F:E;
+    o[Y+2][X]=dh?D:E;o[Y+2][X+1]=(dh&&E!==I)||(hf&&E!==G)?H:E;o[Y+2][X+2]=hf?F:E;
+  }
+  return o;
+}
+const upscale=(m,z)=>{for(;z%2===0;z/=2)m=scale2x(m);for(;z%3===0;z/=3)m=scale3x(m);return m};
 function genPic(id,L){
   L=L||id;
-  const r=rngOf(id*104729+3),W=40,H=40,pix=new Array(W*H).fill(-1),h=hardOf(L);
-  const put=(cells,ox,oy,z)=>{for(;z>1;z>>=1)cells=scale2x(cells);cells.forEach((row,y)=>row.forEach((v,x)=>{if(v>=0)pix[(oy+y)*W+ox+x]=v}))};
+  const r=rngOf(id*104729+3),W=PW,H=PW,pix=new Array(W*H).fill(-1),h=hardOf(L);
+  const put=(cells,ox,oy,z)=>{upscale(cells,z).forEach((row,y)=>row.forEach((v,x)=>{if(v>=0)pix[(oy+y)*W+ox+x]=v}))};
   let name,mode=id<=3?'giant':[4,8].includes(id%10)?'quad':id%10===6?'giant':'big';
   if(mode==='giant'){
     const m=id<=3?MINIS[[0,1,2][id-1]]:cycPick(MINIS,11,(id/10|0)+3);
-    put(paint(m,r),0,0,4);name='커다란 '+m.name;
+    put(paint(m,r),0,0,6);name='커다란 '+m.name;
   }else if(mode==='quad'){
     const q=(id/10|0)*2+(id%10===8?1:0),a=cycPick(MINIS,23,q),b=r()<.5?a:cycPick(MINIS,37,q+5);
     const ca=paint(a,r),cb=b===a?paint(a,r):paint(b,r);
-    put(ca,0,0,2);put(cb,20,0,2);put(cb,0,20,2);put(ca,20,20,2);
+    put(ca,0,0,3);put(cb,30,0,3);put(cb,0,30,3);put(ca,30,30,3);
     name=a===b?a.name+' 모음':a.name+((a.name.charCodeAt(a.name.length-1)-0xAC00)%28?'과 ':'와 ')+b.name;
   }else{
-    const m=cycPick(BIGS,5,id),cells=paint(m,r),o=cells.length===20?0:4;
-    put(cells,o,o,2);name=m.name;
+    const m=cycPick(BIGS,5,id),cells=paint(m,r),o=(PW-cells.length*3)/2;
+    put(cells,o,o,3);name=m.name;
   }
   const used=new Set(pix.filter(v=>v>=0));
   const cand=shuf(BGS.filter(c=>!used.has(c)),r);
@@ -337,17 +353,17 @@ function genPic(id,L){
   let t=id<=3?0:pats[r()*pats.length|0];
   if(h===2&&t===0&&L>=15)t=1+(r()*3|0);
   if(cand.length<2)t=0;else if(t===6&&cand.length<3)t=1;
-  const w=h===2?2+(r()*2|0):3+(r()*2|0),c=cand.length?cand:[0];
+  const w=h===2?3+(r()*3|0):4+(r()*3|0),c=cand.length?cand:[0];
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(pix[y*W+x]<0)pix[y*W+x]=bgCell(t,x,y,c,w,W,H);
   return{name,pix,W,H};
 }
 /* the whole knitted strip: pictures stacked, the first one at the bottom */
 function genFabric(L){
-  const ids=picIds(L),W=40,H=40*ids.length,pix=new Array(W*H),names=[];
-  ids.forEach((id,k)=>{const P=genPic(id,L),oy=H-40*(k+1);names.push(P.name);P.pix.forEach((v,i)=>pix[oy*W+i]=v)});
+  const ids=picIds(L),W=PW,H=PW*ids.length,pix=new Array(W*H),names=[];
+  ids.forEach((id,k)=>{const P=genPic(id,L),oy=H-PW*(k+1);names.push(P.name);P.pix.forEach((v,i)=>pix[oy*W+i]=v)});
   return{W,H,pix,names,ids};
 }
-const NC=5,DEPTH=4,MAXL=2000;
+const NC=5,DEPTH=6,MAXL=2000,RV=20;
 
 const rngOf=v=>()=>{v=v+0x6D2B79F5|0;let t=Math.imul(v^v>>>15,1|v);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
@@ -465,14 +481,16 @@ function casual(st0,z0,cols0,cap,seed,K){
 const casualScore=(st,z,cols,cap,L)=>{let w=0;for(let k=0;k<6;k++)if(casual(st,z,cols,cap,L*131+k*17+1,2+(k%3)*2))w++;return w};
 function genLevel(L){
   const P=genFabric(L),h=hardOf(L),W=P.W,H=P.H,grid=P.pix,np=P.ids.length,stk=toStacks(grid,W,H),z0=zoneOf(stk);
-  /* longer strips get bigger spools, so the number of spools stays sensible */
-  const f=np===1?1:np*.9,chunks=(L<=2?[100,140,180]:L<=6?[70,90,120,150]:h===2?[20,30,40,50,60]:h===1?[30,40,50,60,80]:L<=30?[50,70,90,110,130]:L<=100?[40,60,80,100,130]:[30,40,60,80,100,120]).map(v=>Math.round(v*f/10)*10);
+  /* big round spools (hundreds of stitches each); harder levels cut them smaller, so more of them are in play at once */
+  const chunks0=L<=2?[200,300,400]:L<=6?[150,200,300,400]:h===2?[120,150,200,300,400]:h===1?[150,200,300,400,600]:[200,300,400,600,800];
   /* how many of six casual games a level should let through: normal ones should rarely be lost by just tapping
      matching colours, hard ones about half, very hard ones about a quarter. The closest of several cuts is kept. */
-  const[lo,hi]=L<=5?[6,6]:[[5,6],[2,4],[1,2]][h],off=sc=>sc<lo?(lo-sc)*2:sc>hi?sc-hi:0;let best=null,bestOff=1e9;
+  const[lo,hi]=L<=5?[6,6]:[[6,6],[3,5],[2,4]][h],off=sc=>sc<lo?(lo-sc)*2:sc>hi?sc-hi:0;let best=null,bestOff=1e9,tight=0;
   for(let att=0;;att++){
-    if(best&&att>=20)return best;
+    if(best&&att>=24)return best;
     const r=rngOf(L*7919+17+att*7907),st=stk.map(a=>a.slice()),z=z0.slice(),cnt=new Map();
+    /* a cut that needs more than six slots is tried again with somewhat smaller spools */
+    const sh=tight<3?1:tight<6?.7:.5,chunks=chunks0.map(v=>Math.max(60,Math.round(v*sh/10)*10)),rv=Math.round(RV*sh),mn=Math.round(100*sh/10)*10;
     grid.forEach(c=>cnt.set(c,(cnt.get(c)||0)+1));
     /* play the strip through once, in the order a player would, and cut spools along the way */
     const spools=[];let act=[],left=W*H;
@@ -486,16 +504,17 @@ function genLevel(L){
       for(const[k,v]of bot){w-=v;if(w<0){c=k;break}}
       const avail=cnt.get(c);
       let n=Math.min(avail,chunks[r()*chunks.length|0]);
-      if(avail-n<20)n=avail;
-      /* a spool asks for about what lies of its colour in the bottom eight rows (at least 24), so it holds plenty
-         of yarn but seldom sits waiting long */
-      {let v=0;st.forEach(a=>{for(let k=0;k<Math.min(a.length,8);k++)if(a[k]===c)v++});if(avail-v>=20)n=Math.min(n,Math.max(v,24))}
+      /* a spool asks for about what lies of its colour in the bottom rows (at least 60), so it holds plenty
+         of yarn but seldom sits waiting long; counts are round tens, the last spool of a colour takes what is left */
+      {let v=0;st.forEach(a=>{for(let k=0;k<Math.min(a.length,rv);k++)if(a[k]===c)v++});if(avail-v>=30)n=Math.min(n,Math.max(v,mn))}
+      n=Math.max(10,Math.floor(n/10)*10);
+      if(avail-n<30)n=avail;
       spools.push({id:spools.length,c,n,cap:n});act.push({c,n});
     }
     /* fold small leftovers into a recent spool of the same colour, so there are fewer tiny spools */
     const big=Math.max(...chunks)*1.4;
     for(let i=spools.length-1;i>0;i--){
-      const sp=spools[i];if(sp.n>=40)continue;
+      const sp=spools[i];if(sp.n>=60)continue;
       for(let j=i-1;j>=Math.max(0,i-6);j--)if(spools[j].c===sp.c&&spools[j].n+sp.n<=big){spools[j].n+=sp.n;spools[j].cap=spools[j].n;spools.splice(i,1);break}
     }
     spools.forEach((sp,i)=>sp.id=i);
@@ -506,9 +525,9 @@ function genLevel(L){
     const slack=h||att>=4?0:1;
     /* a level that needs more slots than its difficulty allows is cut again from a new seed; only after
        several tries does it get an extra slot */
-    const late=att>=6&&!best;
-    let cap=6,cols,ok=false,sw=L<=1?0:h===2?30:h===1?15:0;
-    if(!solve(stk,z0,base,cap-slack)){if(!late)continue;while(cap<8&&!solve(stk,z0,base,cap-slack))cap++}
+    const late=att>=12&&!best;
+    let cap=6,cols,ok=false,sw=L<=1?0:Math.round((h===2?30:h===1?15:0)*Math.max(0,1-att/6));
+    if(!solve(stk,z0,base,cap-slack)){tight++;if(!late)continue;while(cap<8&&!solve(stk,z0,base,cap-slack))cap++}
     /* shuffle, then make sure the level really plays out; normal levels must also forgive quick tapping */
     for(;;){
       cols=base.map(c=>c.slice());
@@ -521,10 +540,10 @@ function genLevel(L){
       if([1,5].every(K=>trial(stk,z0,cols,cap,false,K))&&(h||[1,3].every(K=>trial(stk,z0,cols,cap,true,K)))){ok=true;break}
       if(sw)sw>>=1;else if(late&&cap<8)cap++;else break;
     }
-    const out=()=>({level:L,names:P.names,pics:P.ids,hard:h,W,H,VH:40,stk,z:z0.slice(),cols,slots:new Array(cap).fill(null),cap,score:0,
+    const out=()=>({level:L,names:P.names,pics:P.ids,hard:h,W,H,VH:PW,stk,z:z0.slice(),cols,slots:new Array(cap).fill(null),cap,score:0,
       boost:{hint:3,sort:1,mag:1,slot:1},revived:false,done:0});
     if(ok){const d=off(casualScore(stk,z0,cols,cap,L));if(d<bestOff){bestOff=d;best=out()}if(!bestOff||att>=6&&bestOff<=1)return best}
-    else if(att>=20)return best||out();
+    else if(att>=24)return best||out();
   }
 }
 
@@ -615,7 +634,7 @@ function progress(){
 
 /* ---------- spools UI ---------- */
 /* soft spools: pastel lids, wound yarn, no hard outlines */
-const LT=PAL.map(p=>shade(p[0],.55));
+const LT=PAL.map(p=>shade(p[0],.22));
 const tone3=c=>{const h=PAL[c][0];return`--c:${h};--l:${shade(h,.45)};--d:${shade(h,-.35)};--f:${shade(h,.62)};--fs:${shade(h,.25)};--t:${shade(h,-.55)}`};
 const STR=(x0,x1,y0,y1,step,bow,ns)=>{let a='',b='';for(let y=y0,k=0;y<=y1;y+=step,k++){const d=`M${x0} ${+y.toFixed(1)}Q${(x0+x1)/2} ${+(y+bow).toFixed(1)} ${x1} ${+y.toFixed(1)}`;k%2?b+=d:a+=d}
   const v=ns?' vector-effect="non-scaling-stroke"':'';return`<path${v} d="${a}" fill="none" stroke="var(--l)" stroke-width="2.3" stroke-linecap="round" opacity=".55"/><path${v} d="${b}" fill="none" stroke="var(--d)" stroke-width="1.5" stroke-linecap="round" opacity=".28"/>`};
@@ -686,10 +705,10 @@ function burst(el,c){
   for(let k=0;k<20;k++){const a=k/20*Math.PI*2+Math.random()*.3,v=110+Math.random()*130;parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,r:2.6+Math.random()*3,c:k%3?c:'#fff',t,d:520+Math.random()*320,g:420,star:k%3===0})}
   rings.push({x:cx,y:cy,c,t,d:380});
 }
-/* a stitch reached its spool: the count ticks down, the yarn grows, the spool gives a little squish */
-function arrive(sp,now){
+/* stitches reached their spool: the count ticks down, the yarn grows, the spool gives a little squish */
+function arrive(sp,now,k){
   while(sp.merged)sp=sp.merged;
-  if(sp.vn>sp.n)sp.vn--;
+  sp.vn=Math.max(sp.n,sp.vn-(k||1));
   const i=S.slots.indexOf(sp);if(i<0||sp.fly)return;
   const e=slotEl(i)&&slotEl(i).firstElementChild;
   if(e&&!sp.done){
@@ -699,30 +718,47 @@ function arrive(sp,now){
   if(now-lastBlip>38){lastBlip=now;sfx.blip(1-sp.vn/sp.cap)}
   if(sp.vn<=0&&sp.n<=0&&!sp.done)finishSpool(i);
 }
+/* pulled yarn hangs from where it came off the picture and slithers, rippling, into its spool. Neighbouring
+   strands ripple together, so a spool pulling a whole row looks like a soft sheet of yarn sliding down. */
+const SEG=10;
+function strand(t,now,o){
+  const p=Math.min(1,Math.max(0,(now-t.t)/t.d)),u0=Math.pow(p,1.5),x0=t.x0,y0=t.y0,x1=t.x1,y1=t.y1,dy=Math.abs(y1-y0);
+  const ax=x0+(x1-x0)*.06,ay=y0+Math.max(60,dy*1.05),bx=x1+(x0-x1)*.22,by=y1-Math.max(18,dy*.2),A=t.amp*(1-p*.5),ph=t.ph-now*.0072;
+  for(let i=0;i<=SEG;i++){
+    const u=u0+(1-u0)*i/SEG,v=1-u,e=Math.sin(Math.PI*u)*(1-u*.35);
+    o.push((v*v*v*x0+3*v*v*u*ax+3*v*u*u*bx+u*u*u*x1+A*Math.sin(u*6.3+ph)*e)*dpr,(v*v*v*y0+3*v*v*u*ay+3*v*u*u*by+u*u*u*y1+A*.4*Math.cos(u*5.2+ph)*e)*dpr);
+  }
+  return p;
+}
 function drawFx(now){
   const c=$('fx'),g=c.getContext('2d');
   if(!threads.length&&!parts.length&&!rings.length){if(fxDirty){g.clearRect(0,0,c.width,c.height);fxDirty=false}return}
   g.clearRect(0,0,c.width,c.height);fxDirty=true;
-  const live=[];for(const t of threads){if(now-t.t>=t.d)arrive(t.sp,now);else live.push(t)}threads=live;
-  const seg=[];
+  const live=[],got=new Map();
+  for(const t of threads){if(now-t.t>=t.d)got.set(t.sp,(got.get(t.sp)||0)+1);else live.push(t)}
+  threads=live;got.forEach((k,sp)=>arrive(sp,now,k));
+  /* one path per colour: all its strands are stroked together (yarn, then a soft sheen) */
+  const groups=new Map(),tails=[];
   for(const t of threads){
-    if(t.h)continue;
-    const p=Math.max(0,(now-t.t)/t.d),q=p<.15?0:Math.pow((p-.15)/.85,1.7),u=1-q;
-    const cx=t.x0+(t.x1-t.x0)*.2+t.wb*s*7*u,cy=t.y0+(t.y1-t.y0)*.8,wob=Math.sin(p*10+t.wb*9)*s*1.1*u;
-    seg.push([t,p,q,u*u*t.x0+2*u*q*cx+q*q*t.x1+wob,u*u*t.y0+2*u*q*cy+q*q*t.y1,cx+(t.x1-cx)*q,cy+(t.y1-cy)*q]);
+    if(t.h||now<t.t)continue;
+    let gr=groups.get(t.ci);if(!gr)groups.set(t.ci,gr={c:t.c,l:t.l,s:[]});
+    const o=[],p=strand(t,now,o);gr.s.push(o);
+    if(p<.28)tails.push([t,p,o[0],o[1]]);
   }
-  const W=Math.max(2,s*.55)*dpr;g.lineCap='round';
-  for(const pass of[0,1,2])for(const[t,p,,ax,ay,rx,ry]of seg){
-    g.globalAlpha=p>.88?(1-p)/.12:1;
-    g.beginPath();g.moveTo(ax*dpr,ay*dpr);g.quadraticCurveTo(rx*dpr,ry*dpr,t.x1*dpr,t.y1*dpr);
-    if(!pass){g.strokeStyle='rgba(70,25,50,.22)';g.lineWidth=W+2*dpr}else if(pass===1){g.strokeStyle=t.c;g.lineWidth=W}else{g.strokeStyle=t.l;g.lineWidth=W*.34}
+  const W=Math.max(2,s*.88)*dpr;g.lineCap='round';g.lineJoin='round';
+  for(const pass of[1,2])for(const gr of groups.values()){
+    g.beginPath();
+    for(const o of gr.s){g.moveTo(o[0],o[1]);for(let i=2;i<o.length;i+=2)g.lineTo(o[i],o[i+1])}
+    if(!pass){g.strokeStyle='rgba(70,25,50,.16)';g.lineWidth=W+1.4*dpr}else if(pass===1){g.strokeStyle=gr.c;g.lineWidth=W}else{g.strokeStyle=gr.l;g.lineWidth=W*.22}
     g.stroke();
   }
-  for(const[t,p,q,ax,ay]of seg){
+  /* the stitch itself pops as it comes undone, then becomes yarn */
+  for(const[t,p,x,y]of tails){
     const im=spr[t.ci];if(!im)continue;
-    const k=p<.15?1+.45*Math.sin(p/.15*Math.PI/2):1.45*(1-q*.65),w=px*k,h=im.height*k;
-    g.globalAlpha=p>.88?(1-p)/.12:1;g.drawImage(im,ax*dpr-w/2,ay*dpr-h*.62,w,h);
+    const k=1.3*(1-p/.28*.7),w=px*k,h=im.height*k;
+    g.globalAlpha=1-p/.28*.6;g.drawImage(im,x-w/2,y-h*.6,w,h);
   }
+  g.globalAlpha=1;
   parts=parts.filter(o=>now-o.t<o.d);
   for(const o of parts){
     const a=(now-o.t)/1000,f=(now-o.t)/o.d,x=(o.x+o.vx*a)*dpr,y=(o.y+o.vy*a+.5*o.g*a*a)*dpr,r=o.r*dpr*(1-f*.4);
@@ -746,11 +782,11 @@ function confetti(){
 function thumb(){
   const n=S.pics.length,gap=8,sz=Math.min(160,Math.floor((280-gap*(n-1))/n)),c=$('thumb'),g=c.getContext('2d');
   c.style.width=n*sz+gap*(n-1)+'px';c.style.height=sz+'px';c.width=(n*sz+gap*(n-1))*2;c.height=sz*2;
-  const z=sz*2/40,q=Math.ceil(z),cache={};
+  const cache={};
   S.pics.forEach((id,k)=>{
-    const P=genPic(id,S.level),ox=k*(sz+gap)*2;
+    const P=genPic(id,S.level),ox=k*(sz+gap)*2,N=P.W,z=sz*2/N,q=Math.ceil(z);
     g.save();g.beginPath();g.roundRect(ox,0,sz*2,sz*2,16);g.clip();
-    for(let y=0;y<40;y++)for(let x=0;x<40;x++){const v=P.pix[y*40+x],sp=cache[v]=cache[v]||stitch(PAL[v][0],q);g.drawImage(sp,ox+x*z,y*z-(sp.height-q)*z/q,z,sp.height*z/q)}
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const v=P.pix[y*P.W+x],sp=cache[v+'/'+q]=cache[v+'/'+q]||stitch(PAL[v][0],q);g.drawImage(sp,ox+x*z,y*z-(sp.height-q)*z/q,z,sp.height*z/q)}
     g.restore();
   });
 }
@@ -781,12 +817,14 @@ function pullStep(dt,now){
     if(!sp||sp.fly||sp.done||sp.n<=0)return;
     const pick=pickFor(S.stk,S.z,sp.c,sp.n,(si+.5)/S.cap*S.W);
     if(!pick.length)return;
-    const sr=slotEl(si).getBoundingClientRect(),sx=sr.left+sr.width/2,sy=sr.top+sr.height*.5,col=PAL[sp.c][0];
+    const sr=slotEl(si).getBoundingClientRect(),sx=sr.left+sr.width/2,sy=sr.top+sr.height*.38,col=PAL[sp.c][0];
+    if(sp.ph==null)sp.ph=Math.random()*6.3;
     for(const[x,i]of pick){
       if(!RM){
         const x0=fr.left+(x+.5)*s,y0=fr.top+(S.VH-1-vis[x][i]+.5)*s;
-        threads.push({x0,y0,x1:sx,y1:sy,c:col,l:LT[sp.c],ci:sp.c,t:now+Math.random()*30,d:230+Math.random()*90,sp,wb:Math.random()-.5,h:threads.length>=360});
-        if(Math.random()<.5)puff(x0,y0,col);
+        threads.push({x0,y0,x1:sx+(Math.random()-.5)*sr.width*.3,y1:sy,c:col,l:LT[sp.c],ci:sp.c,t:now+Math.random()*120,d:640+Math.random()*300,sp,
+          amp:s*(2.2+Math.random()*1),ph:sp.ph+x*.11+Math.random()*.5,h:threads.length>=300});
+        if(Math.random()<.12)puff(x0,y0,col);
       }
       S.stk[x].splice(i,1);vis[x].splice(i,1);S.z[x]--;
     }
@@ -868,7 +906,7 @@ function newLevel(L){
   try{localStorage.setItem(KEY,String(L))}catch(e){}
   saveState();
   if(L===1)toast('맨 앞 실패를 톡 누르면 칸에 올라가 같은 색 실을 풀어 감아요',4500);
-  else if(L===2)toast('아래 네 줄 안에 있는 색은 바로 풀려요. 실이 빠지면 위 실이 내려와 채워요',4200);
+  else if(L===2)toast('그림 맨 아래쪽에 보이는 색은 바로 풀려요. 실이 빠지면 위 실이 내려와 채워요',4200);
   else if(L===3)toast('칸이 다 찼는데 풀 실이 없으면 실패예요. 막히면 힌트!',4000);
   else if(S.hard)toast(S.hard===2?'매우 어려운 레벨! 실패 순서를 잘 보고 칸을 아껴 쓰세요':'어려운 레벨이에요. 아무거나 누르면 칸이 막혀요',2800);
 }
