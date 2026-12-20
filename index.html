@@ -6,7 +6,7 @@
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
 <meta name="theme-color" content="#ffd3de">
-<meta name="yarn-toktok-build" content="20261220203954">
+<meta name="yarn-toktok-build" content="20261220205645">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -155,15 +155,25 @@ body::before,body::after{content:"";position:fixed;left:0;right:0;z-index:0;poin
 /* the pink bars stay pink at the screen's edges (the app paints that pink behind the phone's bars), but each level
    gives them their own soft pink-on-pink weave and binds their hem with a tape of that level's cloth, stitched in its
    thread colour */
-body::before{top:0;height:var(--bandT,96px);filter:drop-shadow(0 2px 2.5px rgba(15,25,50,.3));background:
-  repeating-linear-gradient(90deg,var(--thread) 0 7px,transparent 7px 12px) 0 calc(100% - 6px)/100% 2px no-repeat,
-  linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) 0 calc(100% - 12px)/100% 1.5px no-repeat,
-  linear-gradient(var(--fab0),var(--fab1) 70%,var(--fab2)) 0 100%/100% 13px no-repeat,
+/* the hem is a round twisted cord of the level's cloth colour, lit from above and casting a shadow on the cloth; a
+   row of raised stitches just inside holds it on */
+body::before{top:0;height:var(--bandT,96px);filter:drop-shadow(0 3px 2px rgba(10,20,45,.38)) drop-shadow(0 6px 6px rgba(10,20,45,.18));background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 6px,transparent 6px 12px) 3px calc(100% - 20px)/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,var(--pinkd) 0 6px,transparent 6px 12px) 3px calc(100% - 18px)/100% 2.5px no-repeat,
+  repeating-linear-gradient(90deg,rgba(130,40,75,.35) 0 6px,transparent 6px 12px) 4px calc(100% - 16.5px)/100% 1.5px no-repeat,
+  linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.12) 28%,transparent 45%,rgba(0,0,0,.08) 70%,rgba(0,0,0,.36)) 0 100%/100% 13px no-repeat,
+  repeating-linear-gradient(-60deg,rgba(255,255,255,.22) 0 2.5px,transparent 2.5px 5px,rgba(0,0,0,.2) 5px 7.5px,transparent 7.5px 10px) 0 100%/100% 13px no-repeat,
+  linear-gradient(var(--fab1),var(--fab1)) 0 100%/100% 13px no-repeat,
+  linear-gradient(transparent,rgba(150,60,95,.22)) 0 calc(100% - 13px)/100% 7px no-repeat,
   var(--bpat),#ffd3de}
-body::after{bottom:0;height:var(--bandB,96px);filter:drop-shadow(0 -2px 2.5px rgba(15,25,50,.26));background:
-  repeating-linear-gradient(90deg,var(--thread) 0 7px,transparent 7px 12px) 0 5px/100% 2px no-repeat,
-  linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) 0 0/100% 1.5px no-repeat,
-  linear-gradient(var(--fab0),var(--fab1) 70%,var(--fab2)) 0 0/100% 13px no-repeat,
+body::after{bottom:0;height:var(--bandB,96px);filter:drop-shadow(0 -2px 2px rgba(10,20,45,.32)) drop-shadow(0 -5px 6px rgba(10,20,45,.14));background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 6px,transparent 6px 12px) 3px 18px/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,var(--pinkd) 0 6px,transparent 6px 12px) 3px 19px/100% 2.5px no-repeat,
+  repeating-linear-gradient(90deg,rgba(130,40,75,.35) 0 6px,transparent 6px 12px) 4px 21.5px/100% 1.5px no-repeat,
+  linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.12) 28%,transparent 45%,rgba(0,0,0,.08) 70%,rgba(0,0,0,.36)) 0 0/100% 13px no-repeat,
+  repeating-linear-gradient(-60deg,rgba(255,255,255,.22) 0 2.5px,transparent 2.5px 5px,rgba(0,0,0,.2) 5px 7.5px,transparent 7.5px 10px) 0 0/100% 13px no-repeat,
+  linear-gradient(var(--fab1),var(--fab1)) 0 0/100% 13px no-repeat,
+  linear-gradient(rgba(150,60,95,.2),transparent) 0 13px/100% 6px no-repeat,
   var(--bpat),#ffd3de}
 body{--bpat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='16'%3E%3Cpath d='M3 1q1 8 8 12M19 1q-1 8-8 12' fill='none' stroke='%23ffc3d2' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/22px 16px}
 body.f1{--bpat:repeating-linear-gradient(90deg,rgba(232,120,155,.14) 0 2.5px,transparent 2.5px 9px)}
@@ -174,7 +184,7 @@ body.f5{--bpat:repeating-linear-gradient(45deg,rgba(232,120,155,.15) 0 2px,trans
 body.f6{--bpat:radial-gradient(circle,rgba(255,255,255,.8) 1.6px,transparent 2.2px) 0 0/12px 12px,radial-gradient(circle,rgba(232,120,155,.18) 3px,transparent 3.6px) 6px 6px/24px 24px}
 body.f7{--bpat:repeating-linear-gradient(0deg,rgba(232,120,155,.12) 0 2px,transparent 2px 6px),repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 6px)}
 #app{position:relative;z-index:1}
-#art{margin-top:22px}
+#art{margin-top:30px}
 
 /* round denim buttons with a stitched ring */
 .ib{background:radial-gradient(circle at 38% 30%,var(--fab0),var(--fab1) 55%,var(--fab2));color:#fff6e8;box-shadow:0 3px 0 var(--fab3),0 6px 10px rgba(20,30,60,.25),inset 0 0 0 4px rgba(0,0,0,.08);position:relative}
@@ -208,6 +218,31 @@ body.f7{--bpat:repeating-linear-gradient(0deg,rgba(232,120,155,.12) 0 2px,transp
 #bm .o{background:linear-gradient(#ffb3a8,#ff8576);box-shadow:0 4px 0 #d0564a,0 8px 12px rgba(120,30,20,.18)}
 .bb.on .o{filter:brightness(1.08) saturate(1.2);outline:3px solid #fff;outline-offset:2px}
 .bb b{background:#ff3f62;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+
+
+/* depth everywhere: the rod is a turned wooden dowel with yarn-ball ends, stitches are raised threads, patches and
+   pockets have a lit edge */
+.rod{height:14px;background:linear-gradient(#fff4e0 0,#f6d3a2 22%,#e2a86c 55%,#b77a43 85%,#8f5a2c);box-shadow:0 4px 4px rgba(60,30,10,.35),0 9px 12px rgba(15,25,50,.25)}
+.rod::after{content:"";position:absolute;left:10px;right:10px;top:3px;height:2px;border-radius:2px;background:rgba(255,255,255,.55)}
+.rod i{top:-6px;width:24px;height:24px;background:
+  radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,0) 30%),
+  repeating-linear-gradient(55deg,rgba(255,255,255,.18) 0 2px,transparent 2px 4.5px),
+  repeating-linear-gradient(-35deg,rgba(0,0,0,.12) 0 1.5px,transparent 1.5px 5px),
+  radial-gradient(circle at 40% 35%,#ffb3cf,var(--accent) 55%,#a51f53);box-shadow:0 3px 4px rgba(60,10,30,.4),inset 0 -2px 3px rgba(0,0,0,.25)}
+.rod i:first-child{left:-10px}.rod i:last-child{right:-10px}
+.ib::after,.lvl::after,.sl::before,.bb .o::after,.card::before{filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.sl::before{filter:drop-shadow(0 1px 0 rgba(0,0,0,.55)) drop-shadow(0 -1px 0 rgba(255,255,255,.12))}
+.ib{box-shadow:0 4px 0 var(--fab3),0 7px 10px rgba(20,30,60,.3),inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 4px rgba(0,0,0,.25)}
+.lvl{box-shadow:0 4px 0 #7a4a24,0 7px 10px rgba(80,40,10,.25),inset 0 2px 1px rgba(255,235,205,.45),inset 0 -3px 4px rgba(80,40,10,.25)}
+.lvl.h1,.lvl.h2{box-shadow:0 4px 0 #7a4a24,0 7px 10px rgba(80,40,10,.25),inset 0 2px 1px rgba(255,235,205,.45),inset 0 -3px 4px rgba(80,40,10,.25)}
+.pts>span:first-child{box-shadow:inset 0 2px 4px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.6)}
+#bh .o,#bo .o,#bm .o{background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,0) 45%,rgba(0,0,0,.08))}
+#bh .o{box-shadow:0 5px 0 #d39a1f,0 9px 12px rgba(120,60,20,.25),inset 0 2px 1px rgba(255,255,255,.6),inset 0 -3px 3px rgba(0,0,0,.12)}
+#bo .o{box-shadow:0 5px 0 #3f8fc4,0 9px 12px rgba(20,60,120,.25),inset 0 2px 1px rgba(255,255,255,.6),inset 0 -3px 3px rgba(0,0,0,.12)}
+#bm .o{box-shadow:0 5px 0 #d0564a,0 9px 12px rgba(120,30,20,.25),inset 0 2px 1px rgba(255,255,255,.6),inset 0 -3px 3px rgba(0,0,0,.12)}
+#bh .o{background-color:#ffd25e}#bo .o{background-color:#95d2fa}#bm .o{background-color:#ff9a8c}
+.sl{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.18)}
+.frame{box-shadow:0 5px 0 #b98b58,0 14px 24px rgba(15,25,50,.4),inset 0 2px 1px rgba(255,255,255,.7),inset 0 -2px 3px rgba(120,80,40,.25)}
 
 /* windows: cream canvas with a stitched border */
 .card{position:relative}
@@ -718,7 +753,7 @@ function sizeArt(){
   sizeFx();rc=null;sizeBands();
 }
 /* the pink trim at the top reaches just below the header, the one at the bottom just above the boosters */
-function sizeBands(){const r=document.documentElement.style,h=document.querySelector('header').getBoundingClientRect(),b=document.querySelector('.boosts').getBoundingClientRect();r.setProperty('--bandT',Math.round(h.bottom+17)+'px');r.setProperty('--bandB',Math.round(innerHeight-b.top+14)+'px')}
+function sizeBands(){const r=document.documentElement.style,h=document.querySelector('header').getBoundingClientRect(),b=document.querySelector('.boosts').getBoundingClientRect();r.setProperty('--bandT',Math.round(h.bottom+24)+'px');r.setProperty('--bandB',Math.round(innerHeight-b.top+16)+'px')}
 /* the effects layer covers the whole screen; twice the CSS pixels is sharp enough for moving yarn and much lighter
    than 3x. A phone that cannot keep up while many ropes are out steps down to 1.5x, then 1x (see loop) */
 function sizeFx(){fxr=Math.min([2,1.5,1][fxq],dpr);const f=$('fx');f.width=Math.round(innerWidth*fxr);f.height=Math.round(innerHeight*fxr);fxDirty=false}
