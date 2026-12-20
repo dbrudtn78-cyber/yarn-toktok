@@ -6,7 +6,7 @@
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
 <meta name="theme-color" content="#ffd3de">
-<meta name="yarn-toktok-build" content="20261220194424">
+<meta name="yarn-toktok-build" content="20261220203954">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -663,7 +663,7 @@ function genLevel(L){
 const KEY='yarn-toktok-level',SK='yarn-toktok-sound',ST='yarn-toktok-state';
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TICK=RM?.04:.14;
-let parts=[],rings=[],lastBlip=0,pullT=0,S=null,s=8,dpr=1,px=8,spr=[],vis=[],dirty=true,ribbons=[],arrivals=[],pulled=[],dcol=new Set(),mcol=new Set(),lastFx=0,fxDirty=false,magMode=false,flying=0,stuck=0,lastTick=0,lastT=0,snd=true,ac=null,tt=0,fxr=1,fxq=0,fe=16,slowT=0,rc=null,progDue=false,lastProg=0;
+let parts=[],rings=[],lastBlip=0,pullT=0,S=null,s=8,dpr=1,px=8,spr=[],vis=[],dirty=true,ribbons=[],arrivals=[],pulled=[],dcol=new Set(),mcol=new Set(),lastFx=0,fxDirty=false,magMode=false,flying=0,stuck=0,lastTick=0,lastT=0,snd=true,ac=null,tt=0,fk=1,fxr=1,fxq=0,fe=16,slowT=0,rc=null,progDue=false,lastProg=0;
 /* ---------- sound ---------- */
 function A(){if(!snd)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
 function tone(f,d,type,v,f2,at){const a=A();if(!a)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2||f,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.03)}
@@ -1034,7 +1034,11 @@ function rects(now){
   }
   return rc;
 }
+/* once no spool is left waiting, the level is as good as won: the spools on the slots wind faster and faster, up to
+   four times their pace, so the end does not drag */
+function finale(dt){fk=!flying&&!S.cols.some(c=>c.length)?Math.min(4,fk+dt*2.5):1}
 function pullStep(dt,now){
+  finale(dt);
   if(RM)return pullStepRM(dt);
   const R=rects(now),fr=R.fr,yb=fr.top+S.VH*s;let got=0;
   const at=(x,j)=>[fr.left+(x+.5)*s,fr.top+(S.VH-1-vis[x][j]+.5)*s];
@@ -1064,10 +1068,10 @@ function pullStep(dt,now){
     /* every rope that has reached the spool reels in at the same time, each at its own steady pace; with more
        ropes each one goes a little slower, so the spool speeds up gently (RB*sqrt(ropes) stitches a second)
        instead of rushing */
-    const ready=pt.filter(k=>k.r&&!k.r.gone&&now-k.r.born>=220),rr=RB/Math.sqrt(Math.max(1,ready.length));
+    const ready=pt.filter(k=>k.r&&!k.r.gone&&now-k.r.born>=220),rr=fk*RB/Math.sqrt(Math.max(1,ready.length));
     for(const k of ready){
       const r=k.r;
-      r.bud=Math.min(2,r.bud+rr*dt);
+      r.bud=Math.min(2*fk,r.bud+rr*dt);
       while(r.bud>=1&&sp.n>0){
         const n0=nextStitch(r,k,sp.c);if(!n0)break;
         const[bx,bk]=n0,[X,Y]=at(bx,bk);
@@ -1084,7 +1088,7 @@ function pullStep(dt,now){
 }
 /* reduced motion: no ribbons, counts change at once */
 function pullStepRM(dt){
-  pullT+=dt;if(pullT<TICK)return;pullT=0;
+  pullT+=dt;if(pullT<TICK/fk)return;pullT=0;
   let got=0;
   S.slots.forEach((sp,si)=>{
     if(!sp||sp.fly||sp.done||sp.n<=0)return;
@@ -1112,8 +1116,21 @@ function checkMerge(c){
   });
   updSlots();sfx.merge();buzz(25);popScore(slotEl(ti),'합체!');
 }
+/* near the end of a level: once every spool still waiting fits in the free slots, they go up by themselves, one
+   after another, so the player does not have to tap them all */
+let autoT=0;
+function autoFill(){
+  if(autoT||!S||S.done)return;
+  let left=0;for(const c of S.cols)left+=c.length;
+  if(!left||left>S.slots.filter(x=>!x).length)return;
+  if(magMode){magMode=false;document.body.classList.remove('mag');renderBoost()}
+  toast('남은 실패를 모두 칸에 올려요',1600);
+  const lv=S.level,step=()=>{autoT=0;if(!S||S.done||S.level!==lv)return;const ci=S.cols.findIndex(c=>c.length);if(ci>=0&&take(ci,0))autoT=setTimeout(step,RM?60:170)};
+  step();
+}
 function checkEnd(dt){
   if(S.done)return;
+  autoFill();
   const pend=S.slots.some(x=>x&&(x.fly||x.done||x.n<=0));
   if(!leftOf(S.stk)){if(!pend&&!flying&&S.slots.every(x=>!x))win();return}
   if(pend||flying||S.slots.includes(null)){stuck=0;return}
@@ -1165,7 +1182,7 @@ function newLevel(L){
     keep(L,genLevel(L));
   }
   if(want===L){want=0;$('toast').classList.remove('on')}
-  S=structuredClone(lvCache.get(L));prefetch(L+1);magMode=false;document.body.classList.remove('mag');ribbons=[];arrivals=[];pulled=[];mcol.clear();dcol.clear();parts=[];rings=[];stuck=0;hideAll();render();
+  clearTimeout(autoT);autoT=0;fk=1;S=structuredClone(lvCache.get(L));prefetch(L+1);magMode=false;document.body.classList.remove('mag');ribbons=[];arrivals=[];pulled=[];mcol.clear();dcol.clear();parts=[];rings=[];stuck=0;hideAll();render();
   try{localStorage.setItem(KEY,String(L))}catch(e){}
   saveState();
   if(L===1)toast('맨 앞 실패를 톡 누르면 칸에 올라가 같은 색 실을 풀어 감아요',4500);
