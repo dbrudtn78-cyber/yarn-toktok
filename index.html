@@ -6,7 +6,7 @@
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
 <meta name="theme-color" content="#ffd3de">
-<meta name="yarn-toktok-build" content="20261220192438">
+<meta name="yarn-toktok-build" content="20261220193214">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -151,17 +151,22 @@ body.f6{--fab0:#a08cc4;--fab1:#6c5a90;--fab2:#4d3f6c;--fab3:#3a2f52;--thread:#ff
 /* linen, cocoa */
 body.f7{--fab0:#a88672;--fab1:#7a5a46;--fab2:#5a4032;--fab3:#432f25;--thread:#ffe2a6;
   --pat:repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px)}
-body::before,body::after{content:"";position:fixed;left:0;right:0;z-index:0;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(20,30,60,.28))}
-body::before{top:0;height:var(--bandT,96px);background:
-  repeating-linear-gradient(90deg,var(--pinkd) 0 9px,transparent 9px 15px) 0 calc(100% - 15px)/100% 2px no-repeat,
-  radial-gradient(circle at 50% 0,#ffd3de 8px,transparent 8.6px) 0 100%/18px 10px repeat-x,
-  linear-gradient(#ffd3de,#ffd3de) 0 0/100% calc(100% - 10px) no-repeat}
-body::after{bottom:0;height:var(--bandB,96px);filter:drop-shadow(0 -3px 3px rgba(20,30,60,.24));background:
-  repeating-linear-gradient(90deg,var(--pinkd) 0 9px,transparent 9px 15px) 0 17px/100% 2px no-repeat,
-  radial-gradient(circle at 50% 100%,#ffd3de 8px,transparent 8.6px) 0 0/18px 10px repeat-x,
-  linear-gradient(#ffd3de,#ffd3de) 0 10px/100% calc(100% - 10px) no-repeat}
+body::before,body::after{content:"";position:fixed;left:0;right:0;z-index:0;pointer-events:none}
+/* a folded hem: a slightly deeper strip with a crease, stitched down along the middle */
+body::before{top:0;height:var(--bandT,96px);filter:drop-shadow(0 2px 2.5px rgba(15,25,50,.3));background:
+  repeating-linear-gradient(90deg,var(--pinkd) 0 7px,transparent 7px 12px) 0 calc(100% - 5px)/100% 2px no-repeat,
+  linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) 0 calc(100% - 11px)/100% 1px no-repeat,
+  linear-gradient(rgba(200,90,125,.35),rgba(200,90,125,.35)) 0 calc(100% - 12px)/100% 1px no-repeat,
+  linear-gradient(#f9c4d2,#f4b5c6) 0 100%/100% 12px no-repeat,
+  #ffd3de}
+body::after{bottom:0;height:var(--bandB,96px);filter:drop-shadow(0 -2px 2.5px rgba(15,25,50,.26));background:
+  repeating-linear-gradient(90deg,var(--pinkd) 0 7px,transparent 7px 12px) 0 5px/100% 2px no-repeat,
+  linear-gradient(rgba(200,90,125,.35),rgba(200,90,125,.35)) 0 11px/100% 1px no-repeat,
+  linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) 0 12px/100% 1px no-repeat,
+  linear-gradient(#f4b5c6,#f9c4d2) 0 0/100% 11px no-repeat,
+  #ffd3de}
 #app{position:relative;z-index:1}
-#art{margin-top:14px}
+#art{margin-top:22px}
 
 /* round denim buttons with a stitched ring */
 .ib{background:radial-gradient(circle at 38% 30%,var(--fab0),var(--fab1) 55%,var(--fab2));color:#fff6e8;box-shadow:0 3px 0 var(--fab3),0 6px 10px rgba(20,30,60,.25),inset 0 0 0 4px rgba(0,0,0,.08);position:relative}
@@ -705,7 +710,7 @@ function sizeArt(){
   sizeFx();rc=null;sizeBands();
 }
 /* the pink trim at the top reaches just below the header, the one at the bottom just above the boosters */
-function sizeBands(){const r=document.documentElement.style,h=document.querySelector('header').getBoundingClientRect(),b=document.querySelector('.boosts').getBoundingClientRect();r.setProperty('--bandT',Math.round(h.bottom+16)+'px');r.setProperty('--bandB',Math.round(innerHeight-b.top+12)+'px')}
+function sizeBands(){const r=document.documentElement.style,h=document.querySelector('header').getBoundingClientRect(),b=document.querySelector('.boosts').getBoundingClientRect();r.setProperty('--bandT',Math.round(h.bottom+17)+'px');r.setProperty('--bandB',Math.round(innerHeight-b.top+14)+'px')}
 /* the effects layer covers the whole screen; twice the CSS pixels is sharp enough for moving yarn and much lighter
    than 3x. A phone that cannot keep up while many ropes are out steps down to 1.5x, then 1x (see loop) */
 function sizeFx(){fxr=Math.min([2,1.5,1][fxq],dpr);const f=$('fx');f.width=Math.round(innerWidth*fxr);f.height=Math.round(innerHeight*fxr);fxDirty=false}
