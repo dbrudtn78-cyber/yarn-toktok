@@ -6,7 +6,7 @@
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
 <meta name="theme-color" content="#ffd3de">
-<meta name="yarn-toktok-build" content="20261220211813">
+<meta name="yarn-toktok-build" content="20261220213118">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -85,11 +85,12 @@ header{display:flex;align-items:center;gap:10px;padding-top:13px}
 .flyer{position:fixed;left:0;top:0;z-index:60;pointer-events:none;transform-origin:50% 50%}
 .flyer .ss{width:100%;height:100%}
 
-#grid{flex:1;min-height:0;overflow:hidden;margin-bottom:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-top:10px}
-.col{display:flex;flex-direction:column;align-items:center;gap:var(--rg,4px)}
+#grid{flex:1;min-height:0;overflow:hidden;margin-bottom:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-top:10px}
+.col{display:flex;flex-direction:column;align-items:center}
+.col>*+*{margin-top:var(--rg,4px)}
 .fs{width:min(66px,100%,var(--fsh,200px)*.8);aspect-ratio:64/80;border:0;background:none;padding:0;cursor:pointer;flex:none}
 .fs:active{transform:scale(.94)}
-.bs{width:min(52px,84%);aspect-ratio:60/50;flex:none}
+.bs{width:calc(min(52px,84%)*var(--bsk,1));aspect-ratio:60/50;flex:none}
 body.mag .bs,body.mag .fs{cursor:pointer;animation:wig .6s infinite}
 @keyframes wig{50%{transform:rotate(-5deg)}}
 .pulse{animation:pulse .7s 4}
@@ -759,14 +760,27 @@ function sizeArt(){
   sizeFx();rc=null;sizeBands();fitRows();
 }
 /* the pink trim at the top reaches just below the header, the one at the bottom just above the boosters */
-/* only spools that fit whole are shown; the next one slides up into view from behind the row's edge */
-function fitRows(){const g=$('grid');if(!g)return;g.style.setProperty('--rg','4px');g.style.removeProperty('--fsh');
-  /* on a short screen the front spools shrink a little so they never hang over the cord */
-  const f=g.querySelector('.fs'),r0=g.getBoundingClientRect().bottom-2;if(f){const fb=f.getBoundingClientRect();if(fb.bottom>r0)g.style.setProperty('--fsh',Math.max(40,r0-fb.top)+'px')}const c=[...g.children].reduce((a,b)=>b.children.length>(a?a.children.length:0)?b:a,null);if(!c||!c.children.length)return;const r=g.getBoundingClientRect().bottom-2;let n=0;
-  let last=0;for(const e of c.children){const b=e.getBoundingClientRect().bottom;if(b>r)break;last=b;n++}
-  /* the rows that fit share what is left over, so the last one does not leave a gap above the cord */
-  if(n>1&&n<c.children.length)g.style.setProperty('--rg',4+Math.min(12,(r-last)/n)+'px');
-  const st=$('rowcut')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'rowcut'}));st.textContent=`#grid .col>:nth-child(n+${Math.max(2,n+1)}){visibility:hidden}`}
+/* only spools that fit whole above the cord are shown; the next one slides up into view from behind the edge. The
+   back rows may sit a little closer (their pictures have empty margins at the top) or get a little smaller, so one
+   more row fits, and the rows share what is left over, so there is no gap above the cord */
+function fitRows(){
+  const g=$('grid');if(!g)return;const st=g.style;st.removeProperty('--rg');st.removeProperty('--fsh');st.removeProperty('--bsk');
+  const lim=g.getBoundingClientRect().bottom,f=g.querySelector('.fs');let n=7,gap=4,k=1;
+  if(f){
+    let fb=f.getBoundingClientRect();
+    /* on a short screen the front spools shrink a little so they never hang over the cord */
+    if(fb.bottom>lim){st.setProperty('--fsh',Math.max(40,lim-fb.top)+'px');fb=f.getBoundingClientRect()}
+    const b=g.querySelector('.bs');
+    if(b){
+      const bh=b.getBoundingClientRect().height,room=lim-fb.bottom,G=-4,most=Math.max(...[...g.children].map(c=>c.children.length))-1;
+      n=Math.max(0,Math.floor(room/(bh+G)));
+      if(n<most){const k1=(room/(n+1)-G)/bh;if(k1>=.9){n++;k=Math.min(1,k1)}}
+      const m=Math.min(n,most);if(m)gap=Math.min(n<most?14:4,G+(room-m*(bh*k+G))/m);
+    }
+  }
+  st.setProperty('--rg',gap.toFixed(1)+'px');if(k<1)st.setProperty('--bsk',k.toFixed(3));
+  const css=$('rowcut')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'rowcut'}));css.textContent=`#grid .col>:nth-child(n+${n+2}){visibility:hidden}`;
+}
 function sizeBands(){const r=document.documentElement.style,h=document.querySelector('header').getBoundingClientRect(),b=document.querySelector('.boosts').getBoundingClientRect();r.setProperty('--bandT',Math.round(h.bottom+24)+'px');r.setProperty('--bandB',Math.round(innerHeight-b.top+16)+'px')}
 /* the effects layer covers the whole screen; twice the CSS pixels is sharp enough for moving yarn and much lighter
    than 3x. A phone that cannot keep up while many ropes are out steps down to 1.5x, then 1x (see loop) */
