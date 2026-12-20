@@ -6,7 +6,7 @@
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
 <meta name="theme-color" content="#ffd3de">
-<meta name="yarn-toktok-build" content="20261220213118">
+<meta name="yarn-toktok-build" content="20261220214819">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -281,7 +281,7 @@ body.f7{--bpat:repeating-linear-gradient(0deg,rgba(232,120,155,.12) 0 2px,transp
  <linearGradient id="gF" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
  <radialGradient id="gT" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
  <radialGradient id="gSh2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0b1426" stop-opacity=".5"/><stop offset=".55" stop-color="#0b1426" stop-opacity=".22"/><stop offset="1" stop-color="#0b1426" stop-opacity="0"/></radialGradient>
- <linearGradient id="gCy" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".1" stop-color="#000" stop-opacity=".06"/><stop offset=".24" stop-color="#fff" stop-opacity=".26"/><stop offset=".32" stop-color="#fff" stop-opacity=".46"/><stop offset=".42" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity=".04"/><stop offset=".9" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+ <linearGradient id="gCy" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".1" stop-color="#000" stop-opacity=".06"/><stop offset=".24" stop-color="#fff" stop-opacity=".26"/><stop offset=".32" stop-color="#fff" stop-opacity=".34"/><stop offset=".42" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity=".04"/><stop offset=".9" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
  <linearGradient id="gAO" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".16" stop-color="#000" stop-opacity="0"/><stop offset=".84" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
  <linearGradient id="gLs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".22" stop-color="#fff" stop-opacity=".3"/><stop offset=".34" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset=".85" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
  <linearGradient id="gTd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".1"/><stop offset=".45" stop-color="#000" stop-opacity="0"/></linearGradient>
@@ -320,7 +320,7 @@ body.f7{--bpat:repeating-linear-gradient(0deg,rgba(232,120,155,.12) 0 2px,transp
 
 <script id="gen">
 /*GEN-BEGIN*/
-const PAL=[['#55b8f5','하늘'],['#3f6fe0','파랑'],['#ff8fb8','분홍'],['#ff5468','빨강'],['#ff9a3d','주황'],['#ffd23f','노랑'],['#8fd94f','연두'],['#3fb56a','초록'],['#9c7cf0','보라'],['#fff4e6','하양'],['#3b2a40','검정'],['#b9784a','갈색'],['#ffc49a','살구'],['#5fd6c0','민트']];
+const PAL=[["#4fb8f0","하늘"],["#2456cc","파랑"],["#ff85c0","분홍"],["#f03a3e","빨강"],["#ff8212","주황"],["#ffdc3c","노랑"],["#98e04a","연두"],["#2f9e4c","초록"],["#b04ed0","보라"],["#fbfaf6","하양"],["#3a2c42","검정"],["#7a5230","갈색"],["#ffbcaa","살구"],["#6fe6d2","민트"]];
 /* big motifs: 16x16 (centred) or 20x20; each pixel = 2x2 stitches.  minis: 10x10 */
 const STD={'.':-1,k:10,a:-2,b:-3,w:9,p:2,r:3,y:5,g:7,l:6,o:4,n:11,s:0,u:1,v:8,e:12,m:13};
 const BIGS=[
@@ -844,7 +844,7 @@ function progress(){
 /* ---------- spools UI ---------- */
 /* soft spools: pastel lids, wound yarn, no hard outlines */
 const LT=PAL.map(p=>shade(p[0],.22));
-const tone3=c=>{const h=PAL[c][0];return`--c:${h};--l:${shade(h,.45)};--d:${shade(h,-.35)};--f:${shade(h,.62)};--fs:${shade(h,.25)};--t:${shade(h,-.55)}`};
+const tone3=c=>{const h=PAL[c][0];return`--c:${h};--l:${shade(h,.32)};--d:${shade(h,-.35)};--f:${shade(h,.38)};--fs:${shade(h,.14)};--t:${shade(h,-.55)}`};
 const STR=(x0,x1,y0,y1,step,bow,ns)=>{let a='',b='';const m=(x0+x1)/2,f=v=>+v.toFixed(1);for(let y=y0;y<=y1;y+=step){const g=y+step*.5;a+=`M${x0} ${f(y)}Q${m} ${f(y+bow)} ${x1} ${f(y)}`;b+=`M${x0} ${f(g)}Q${m} ${f(g+bow)} ${x1} ${f(g)}`}
   const v=ns?' vector-effect="non-scaling-stroke"':'';return`<path${v} d="${b}" fill="none" stroke="var(--d)" stroke-width="1.3" stroke-linecap="round" opacity=".42"/><path${v} d="${a}" fill="none" stroke="var(--l)" stroke-width="2.4" stroke-linecap="round" opacity=".62"/>`};
 const LID=(cx,cy,rx,ry,h)=>{const d=`M${cx-rx} ${cy}v${h}a${rx} ${ry} 0 0 0 ${2*rx} 0v${-h}`,e=`M${cx-rx} ${cy}a${rx} ${ry} 0 0 0 ${2*rx} 0`,b=`M${cx-rx+.5} ${cy+h}a${rx-.5} ${ry} 0 0 0 ${2*rx-1} 0`;
@@ -1320,7 +1320,10 @@ document.addEventListener('animationend',e=>{const c=e.target.classList;if(c){c.
 let rz=0;const ro=new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(sizeArt,60)});ro.observe($('art'));
 
 /* the level in progress is kept on the device, so closing the app or reloading the page resumes it */
-function saveState(){if(!S||S.done==='win')return;try{localStorage.setItem(ST,JSON.stringify(S,(k,v)=>k==='merged'||k==='pt'?undefined:v))}catch(e){}}
+/* times on the spools (when the number was last written, the last squish...) count from this page's start, so they
+   mean nothing after a reload and are not saved */
+const NOSAVE=new Set(['merged','pt','tt','kt','vt','kv','bt','last']);
+function saveState(){if(!S||S.done==='win')return;try{localStorage.setItem(ST,JSON.stringify(S,(k,v)=>NOSAVE.has(k)?undefined:v))}catch(e){}}
 setInterval(saveState,8000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveState()});
 addEventListener('pagehide',saveState);
@@ -1347,7 +1350,7 @@ function start(d){
   sndIcon();
   if(!resumable(d))try{const L=parseInt(localStorage.getItem(KEY),10),x=JSON.parse(localStorage.getItem(ST)||'null');if(resumable(x)&&x.level===L&&x.done!=='win')d=x}catch(e){}
   if(resumable(d)){
-    S=d;S.z=zoneOf(S.stk);S.slots=S.slots.map(x=>x&&x.n>0?Object.assign(x,{fly:false,done:false,vn:x.n,inb:0,ra:0,bud:0}):null);S.cap=S.slots.length;
+    S=d;S.z=zoneOf(S.stk);S.slots=S.slots.map(x=>{if(!x||x.n<=0)return null;for(const k of NOSAVE)delete x[k];return Object.assign(x,{fly:false,done:false,vn:x.n,inb:0,ra:0,bud:0})});S.cap=S.slots.length;
     if(S.done==='lose')S.done=0;
     render();prefetch(S.level+1);if(S.done==='win')win();
   }else{
