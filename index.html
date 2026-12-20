@@ -6,7 +6,7 @@
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
 <meta name="theme-color" content="#ffd3de">
-<meta name="yarn-toktok-build" content="20261220210932">
+<meta name="yarn-toktok-build" content="20261220211813">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -704,7 +704,7 @@ function genLevel(L){
 const KEY='yarn-toktok-level',SK='yarn-toktok-sound',ST='yarn-toktok-state';
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TICK=RM?.04:.14;
-let parts=[],rings=[],lastBlip=0,pullT=0,S=null,s=8,dpr=1,px=8,spr=[],vis=[],dirty=true,ribbons=[],arrivals=[],pulled=[],dcol=new Set(),mcol=new Set(),lastFx=0,fxDirty=false,magMode=false,flying=0,stuck=0,lastTick=0,lastT=0,snd=true,ac=null,tt=0,fk=1,fxr=1,fxq=0,fe=16,slowT=0,rc=null,progDue=false,lastProg=0;
+let parts=[],rings=[],lastBlip=0,pullT=0,S=null,s=8,dpr=1,px=8,spr=[],vis=[],dirty=true,ribbons=[],pulled=[],dcol=new Set(),mcol=new Set(),lastFx=0,fxDirty=false,magMode=false,flying=0,stuck=0,lastTick=0,lastT=0,snd=true,ac=null,tt=0,fk=1,fxr=1,fxq=0,fe=16,slowT=0,rc=null,progDue=false,lastProg=0;
 /* ---------- sound ---------- */
 function A(){if(!snd)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
 function tone(f,d,type,v,f2,at){const a=A();if(!a)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2||f,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.03)}
@@ -905,12 +905,12 @@ function burst(el,c){
   for(let k=0;k<20;k++){const a=k/20*Math.PI*2+Math.random()*.3,v=110+Math.random()*130;parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,r:2.6+Math.random()*3,c:k%3?c:'#fff',t,d:520+Math.random()*320,g:420,star:k%3===0})}
   rings.push({x:cx,y:cy,c,t,d:380});
 }
-/* stitches reached their spool; they are counted by tickCount at one steady pace */
+/* stitches left the picture for this spool; they are counted by tickCount at one steady pace */
 function arrive(sp,now,k){while(sp.merged)sp=sp.merged;sp.inb=(sp.inb||0)+(k||1)}
-/* the number on a spool follows the stitches that reached it, smoothed over a third of a second, so it runs down
-   as fast as the yarn comes in but never in a jerk */
+/* the number on a spool follows the stitches pulled for it, smoothed over a tenth of a second, so it runs down
+   right away and as fast as the picture unravels, but never in a jerk */
 function tickCount(dt,now){
-  const f=1-Math.exp(-dt/.3);
+  const f=1-Math.exp(-dt/.1);
   S.slots.forEach(sp=>{
     if(!sp||sp.fly||sp.done)return;
     if(!(sp.inb>0)){sp.ra=0;if(sp.vt!==sp.vn||sp.kv!==kOf(sp)){const i=S.slots.indexOf(sp),e=i>=0&&slotEl(i)&&slotEl(i).firstElementChild;if(e)paintSpool(sp,e,now)}return}
@@ -940,9 +940,9 @@ function countDown(sp,now,k){
    A spool pulls its colour from every patch of the reachable rows where it lies, all at the same time: each patch
    (at most SEGW columns wide) gets its own rope. The rope starts at the stitch being pulled, inside the picture,
    runs down over the fabric, hangs in a soft curve and goes into the spool. It is a twisted cord about one stitch
-   thick, crimped like unravelled knitting; the crimps and the twist travel along it toward the spool at FLOW px/s,
-   a stitch reaches the spool when the yarn would, and when a patch is used up the rope's tail follows at the same
-   speed. Each rope unravels its patch sideways, lowest row first, one stitch per column per sweep. */
+   thick, crimped like unravelled knitting; the crimps and the twist travel along it toward the spool at FLOW px/s.
+   The spool counts a stitch as soon as it leaves the picture (no wait for the yarn to get there); when a patch is
+   used up the rope's tail follows at the yarn's speed, and when the spool is full its tails zip in before it pops. Each rope unravels its patch sideways, lowest row first, one stitch per column per sweep. */
 const RB=26,MAXR=12,SEGW=8,FLOW=240,DK=PAL.map(p=>shade(p[0],-.32)),CL=PAL.map(p=>shade(p[0],.4));
 function patches(c){
   const runs=[];let cur=null;
@@ -956,8 +956,10 @@ function patches(c){
   for(const k of runs){const w=k.b-k.a+1,m=Math.ceil(w/SEGW);for(let i=0;i<m;i++){const a=k.a+Math.round(w*i/m),b=k.a+Math.round(w*(i+1)/m)-1;out.push({a,b,n:b-a+1})}}
   return out;
 }
-/* how far the tail of a finished rope has slid toward the spool (0..1) */
-const drained=(r,now)=>r.gone?Math.min(1,(now-r.gone)*FLOW/1000/Math.max(1,r.full)):0;
+/* how far the tail of a finished rope has slid toward the spool, in px: at the yarn's pace, then (once its spool
+   is full, from r.zip on) at r.zv px/ms */
+const tailOf=(r,now)=>{if(!r.gone)return 0;const z=r.zip&&now>r.zip;return((z?r.zip:now)-r.gone)*FLOW/1000+(z?(now-r.zip)*r.zv:0)};
+const drained=(r,now)=>r.gone?Math.min(1,tailOf(r,now)/Math.max(1,r.full)):0;
 function ropeGeo(r,now){
   const u0=drained(r,now),u1=Math.min(1,(now-r.born)/240);
   if(u0>=u1-.01)return null;
@@ -973,7 +975,7 @@ function ropeGeo(r,now){
   }
   if(!u0&&u1>=1)r.full=acc[N];
   /* a slow sway along the whole rope, plus crimps that travel with the yarn */
-  const len=acc[N],sw=s*1.4,cr=s*.5,lam=s*3.4,head=r.gone?(now-r.gone)*FLOW/1000:0,P=[];
+  const len=acc[N],sw=s*1.4,cr=s*.5,lam=s*3.4,head=tailOf(r,now),P=[];
   for(let i=0;i<=N;i++){
     const u=u0+(u1-u0)*i/N,e=Math.sin(Math.PI*Math.min(1,u*1.1)),dd=acc[i]+head-r.flow;
     const w=sw*Math.sin(u*4.2+r.ph-now*.004)*e+cr*Math.sin(dd/lam*6.283)*Math.min(1,acc[i]/(s*3),(len-acc[i])/(s*2));
@@ -992,7 +994,7 @@ function drawRope(g,r,now,dt){
   g.strokeStyle=r.d;g.lineWidth=(w+Math.max(1.2,s*.3))*D;g.stroke(line);
   g.strokeStyle=r.c;g.lineWidth=w*D;g.stroke(line);
   /* the twist: light slanted strokes across the cord, moving toward the spool */
-  const gap=Math.max(3.2,w*.9),head=r.gone?(now-r.gone)*FLOW/1000:0,off=(((r.flow-head)%gap)+gap)%gap,len=acc[N],tw=new Path2D();
+  const gap=Math.max(3.2,w*.9),head=tailOf(r,now),off=(((r.flow-head)%gap)+gap)%gap,len=acc[N],tw=new Path2D();
   let i=1;
   for(let d=off;d<len;d+=gap){
     while(i<N&&acc[i]<d)i++;
@@ -1005,9 +1007,8 @@ function drawRope(g,r,now,dt){
 }
 function drawFx(now){
   const c=$('fx'),g=c.getContext('2d'),dt=Math.min(.05,(now-lastFx)/1000||0);lastFx=now;
-  if(!ribbons.length&&!arrivals.length&&!pulled.length&&!parts.length&&!rings.length){if(fxDirty){g.clearRect(0,0,c.width,c.height);fxDirty=false}return}
+  if(!ribbons.length&&!pulled.length&&!parts.length&&!rings.length){if(fxDirty){g.clearRect(0,0,c.width,c.height);fxDirty=false}return}
   g.clearRect(0,0,c.width,c.height);fxDirty=true;
-  if(arrivals.length){const got=new Map();arrivals=arrivals.filter(a=>{if(now<a.t)return true;got.set(a.sp,(got.get(a.sp)||0)+1);return false});got.forEach((k,sp)=>arrive(sp,now,k))}
   /* a rope's start glides from stitch to stitch, never jumps */
   const f=1-Math.exp(-dt*14);
   ribbons=ribbons.filter(r=>drained(r,now)<1);
@@ -1063,7 +1064,8 @@ function take(ci,k){
 }
 function finishSpool(si){
   const sp=S.slots[si];if(!sp||sp.done)return;sp.done=true;sp.vn=0;
-  const now=performance.now();ribbons.forEach(r=>{if(r.sp===sp&&!r.gone)r.gone=now});
+  /* the yarn still on its way zips in while the spool pops */
+  const now=performance.now();ribbons.forEach(r=>{if(r.sp!==sp||r.zip)return;if(!r.gone)r.gone=now;r.zv=Math.max(FLOW/1000,Math.max(1,r.full)*(1-drained(r,now))/260);r.zip=now});
   const el=slotEl(si),e=el&&el.firstElementChild;e&&e.classList.add('done');
   sfx.done();buzz(15);if(el){popScore(el,'+'+sp.cap);burst(el,PAL[sp.c][0])}
   setTimeout(()=>{if(S.slots[si]===sp){S.slots[si]=null;renderSlot(si)}},RM?40:240);
@@ -1130,7 +1132,7 @@ function pullStep(dt,now){
         r.seen.add(bx);
         S.stk[bx].splice(bk,1);vis[bx].splice(bk,1);S.z[bx]=Math.min(DEPTH,S.stk[bx].length);mcol.add(bx);dcol.add(bx);
         r.px=bx;r.last=now;r.tox=X;r.toy=Y;
-        arrivals.push({sp,t:now+r.full/FLOW*1000});pulled.push({x:X,y:Y,ci:sp.c,t:now});
+        arrive(sp,now,1);pulled.push({x:X,y:Y,ci:sp.c,t:now});
         if(Math.random()<.03)puff(X,Y,r.c);
         sp.n--;r.bud--;S.score++;got++;sp.last=now;
       }
@@ -1234,7 +1236,7 @@ function newLevel(L){
     keep(L,genLevel(L));
   }
   if(want===L){want=0;$('toast').classList.remove('on')}
-  clearTimeout(autoT);autoT=0;fk=1;S=structuredClone(lvCache.get(L));prefetch(L+1);magMode=false;document.body.classList.remove('mag');ribbons=[];arrivals=[];pulled=[];mcol.clear();dcol.clear();parts=[];rings=[];stuck=0;hideAll();render();
+  clearTimeout(autoT);autoT=0;fk=1;S=structuredClone(lvCache.get(L));prefetch(L+1);magMode=false;document.body.classList.remove('mag');ribbons=[];pulled=[];mcol.clear();dcol.clear();parts=[];rings=[];stuck=0;hideAll();render();
   try{localStorage.setItem(KEY,String(L))}catch(e){}
   saveState();
   if(L===1)toast('맨 앞 실패를 톡 누르면 칸에 올라가 같은 색 실을 풀어 감아요',4500);
@@ -1252,7 +1254,7 @@ function loop(t){
   }
   if(S&&spr.length){
     if(!S.done){pullStep(dt,t);if(!RM)tickCount(dt,t);checkEnd(dt);
-      /* safety net: a spool whose last stitches were pulled finishes even if its yarn animation never arrived */
+      /* safety net: a spool whose last stitches were pulled finishes even if its count never ran down */
       S.slots.forEach((sp,i)=>{if(sp&&!sp.done&&!sp.fly&&sp.n<=0&&t-(sp.last||0)>2500)finishSpool(i)})}
     if(progDue&&t-lastProg>100){progDue=false;lastProg=t;progress()}
     fall(dt);
