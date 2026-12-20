@@ -6,7 +6,7 @@
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
 <meta name="theme-color" content="#ffd3de">
-<meta name="yarn-toktok-build" content="20261220224338">
+<meta name="yarn-toktok-build" content="20261220230400">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -142,7 +142,9 @@ body.mag .bs,body.mag .fs{cursor:pointer;animation:wig .6s infinite}
 .card h2{font-size:32px;line-height:1.05;margin:14px 0 8px;font-weight:400}
 .card p{margin:0 0 8px;color:var(--soft)}
 .btn{display:block;width:100%;min-height:52px;margin-top:12px;border:0;border-radius:20px;background:linear-gradient(#ff8fb8,var(--accent) 55%);color:#fff;font-size:19px;box-shadow:0 4px 0 #c92e66;cursor:pointer}
-.btn.alt{background:#fffaf4;color:#5b2b45;box-shadow:0 4px 0 #e6c3ad}
+.btn.alt{position:relative;background:radial-gradient(130% 130% at 50% 0%,var(--fab0,#6f93c4),var(--fab1,#40628f) 70%);color:#fff6e8;text-shadow:0 1px 0 rgba(0,0,0,.3);box-shadow:0 4px 0 var(--fab3,#1f3556),inset 0 1px 0 rgba(255,255,255,.25)}
+/* the second choice is a patch of the level's cloth, stitched in its thread colour, so it stands out on the cream card */
+.btn.alt::after{content:"";position:absolute;inset:5px;border:2px dashed var(--thread,#f2b84b);border-radius:15px;opacity:.8;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ---------- look: denim and sewn-on patches ----------
@@ -737,21 +739,25 @@ function genLevel(L){
 const KEY='yarn-toktok-level',SK='yarn-toktok-sound',ST='yarn-toktok-state';
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TICK=RM?.04:.14;
-let vol=1,vib=true,parts=[],rings=[],lastBlip=0,pullT=0,S=null,s=8,dpr=1,px=8,spr=[],vis=[],dirty=true,ribbons=[],pulled=[],dcol=new Set(),mcol=new Set(),lastFx=0,fxDirty=false,magMode=false,flying=0,stuck=0,lastTick=0,lastT=0,snd=true,ac=null,tt=0,fk=1,fxr=1,fxq=0,fe=16,slowT=0,rc=null,progDue=false,lastProg=0;
+let vol=1,vib=true,parts=[],rings=[],lastBlip=0,pullT=0,S=null,s=8,dpr=1,px=8,spr=[],vis=[],dirty=true,ribbons=[],pulled=[],dcol=new Set(),mcol=new Set(),lastFx=0,fxDirty=false,magMode=false,flying=0,stuck=0,lastTick=0,lastT=0,snd=true,ac=null,bus=null,tt=0,fk=1,fxr=1,fxq=0,fe=16,slowT=0,rc=null,progDue=false,lastProg=0;
 /* ---------- sound ---------- */
-function A(){if(!snd)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
-function tone(f,d,type,v,f2,at){const a=A();if(!a)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2||f,t+d);const k=v*vol*vol;if(k<.0003)return;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.03)}
+/* every effect goes through a compressor, so they can be loud enough to hear over music without clipping when
+   several play at once */
+function A(){if(!snd)return null;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();bus=ac.createDynamicsCompressor();bus.threshold.value=-6;bus.knee.value=4;bus.ratio.value=8;bus.attack.value=.002;bus.release.value=.18;const out=ac.createGain();out.gain.value=.8;bus.connect(out).connect(ac.destination)}if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
+function tone(f,d,type,v,f2,at){const a=A();if(!a)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2||f,t+d);const k=v*vol*vol;if(k<.0003)return;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bus||a.destination);o.start(t);o.stop(t+d+.03)}
+/* levels are peak gains at full volume: taps and fanfares near -5 dB, the frequent count-down blips and button plinks
+   around -13 dB, so they come through over music without wearing on the ear */
 const sfx={
-  pick:()=>tone(440,.12,'sine',.15,820),
-  tick:()=>tone(1100+Math.random()*300,.03,'triangle',.025),
-  coin:()=>{tone(1568,.05,'triangle',.03,2093);tone(2349,.07,'sine',.018,2793,.035)},
-  blip:f=>{const b=560+760*Math.min(1,Math.max(0,f));tone(b,.05,'sine',.04,b*1.25)},
-  bad:()=>tone(190,.14,'square',.035,140),
-  merge:()=>[523,784,1047,1319].forEach((f,i)=>tone(f,.13,'triangle',.12,f*1.02,i*.05)),
-  done:()=>{tone(320,.12,'sine',.1,960);[1047,1319,1568].forEach((f,i)=>tone(f,.17,'triangle',.08,f*1.01,.04+i*.045))},
-  win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.24,'triangle',.12,f,i*.09)),
-  lose:()=>[392,330,262].forEach((f,i)=>tone(f,.26,'sine',.1,f*.97,i*.14)),
-  boost:()=>[500,700,900].forEach((f,i)=>tone(f,.08,'sine',.08,f,i*.05))
+  pick:()=>tone(440,.12,'sine',.55,820),
+  tick:()=>tone(1100+Math.random()*300,.035,'triangle',.2),
+  coin:()=>{tone(1568,.06,'triangle',.24,2093);tone(2349,.08,'sine',.14,2793,.035)},
+  blip:f=>{const b=560+760*Math.min(1,Math.max(0,f));tone(b,.055,'sine',.22,b*1.25)},
+  bad:()=>tone(190,.14,'square',.2,140),
+  merge:()=>[523,784,1047,1319].forEach((f,i)=>tone(f,.13,'triangle',.4,f*1.02,i*.05)),
+  done:()=>{tone(320,.12,'sine',.45,960);[1047,1319,1568].forEach((f,i)=>tone(f,.17,'triangle',.32,f*1.01,.04+i*.045))},
+  win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.24,'triangle',.4,f,i*.09)),
+  lose:()=>[392,330,262].forEach((f,i)=>tone(f,.26,'sine',.45,f*.97,i*.14)),
+  boost:()=>[500,700,900].forEach((f,i)=>tone(f,.08,'sine',.35,f,i*.05))
 };
 /* in the Android app the page gets a small bridge for vibration */
 const buzz=n=>{if(!vib)return;try{window.AndroidApp?window.AndroidApp.vibrate(n||8):navigator.vibrate&&navigator.vibrate(n||8)}catch(e){}};
