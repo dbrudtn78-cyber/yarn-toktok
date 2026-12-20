@@ -6,7 +6,7 @@
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
 <meta name="theme-color" content="#ffd3de">
-<meta name="yarn-toktok-build" content="20261220205645">
+<meta name="yarn-toktok-build" content="20261220210932">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -85,9 +85,9 @@ header{display:flex;align-items:center;gap:10px;padding-top:13px}
 .flyer{position:fixed;left:0;top:0;z-index:60;pointer-events:none;transform-origin:50% 50%}
 .flyer .ss{width:100%;height:100%}
 
-#grid{flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-top:10px}
-.col{display:flex;flex-direction:column;align-items:center;gap:4px}
-.fs{width:min(66px,100%);aspect-ratio:64/80;border:0;background:none;padding:0;cursor:pointer;flex:none}
+#grid{flex:1;min-height:0;overflow:hidden;margin-bottom:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-top:10px}
+.col{display:flex;flex-direction:column;align-items:center;gap:var(--rg,4px)}
+.fs{width:min(66px,100%,var(--fsh,200px)*.8);aspect-ratio:64/80;border:0;background:none;padding:0;cursor:pointer;flex:none}
 .fs:active{transform:scale(.94)}
 .bs{width:min(52px,84%);aspect-ratio:60/50;flex:none}
 body.mag .bs,body.mag .fs{cursor:pointer;animation:wig .6s infinite}
@@ -279,6 +279,12 @@ body.f7{--bpat:repeating-linear-gradient(0deg,rgba(232,120,155,.12) 0 2px,transp
  <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".28" stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
  <linearGradient id="gF" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
  <radialGradient id="gT" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gSh2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0b1426" stop-opacity=".5"/><stop offset=".55" stop-color="#0b1426" stop-opacity=".22"/><stop offset="1" stop-color="#0b1426" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gCy" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".1" stop-color="#000" stop-opacity=".06"/><stop offset=".24" stop-color="#fff" stop-opacity=".26"/><stop offset=".32" stop-color="#fff" stop-opacity=".46"/><stop offset=".42" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity=".04"/><stop offset=".9" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+ <linearGradient id="gAO" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".16" stop-color="#000" stop-opacity="0"/><stop offset=".84" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+ <linearGradient id="gLs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".22" stop-color="#fff" stop-opacity=".3"/><stop offset=".34" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset=".85" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+ <linearGradient id="gTd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".1"/><stop offset=".45" stop-color="#000" stop-opacity="0"/></linearGradient>
+ <linearGradient id="gHo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".05"/></linearGradient>
  <clipPath id="cY"><path d="M6.5 16C5 25 5 37 6.5 46H43.5C45 37 45 25 43.5 16Z"/></clipPath>
 </defs></svg>
 <canvas id="fx"></canvas>
@@ -750,9 +756,17 @@ function sizeArt(){
   const c=$('fab');c.style.width=S.W*s+'px';c.style.height=S.VH*s+'px';c.width=S.W*px;c.height=S.VH*px;
   spr=PAL.map(p=>stitch(p[0],px));
   dirty=true;
-  sizeFx();rc=null;sizeBands();
+  sizeFx();rc=null;sizeBands();fitRows();
 }
 /* the pink trim at the top reaches just below the header, the one at the bottom just above the boosters */
+/* only spools that fit whole are shown; the next one slides up into view from behind the row's edge */
+function fitRows(){const g=$('grid');if(!g)return;g.style.setProperty('--rg','4px');g.style.removeProperty('--fsh');
+  /* on a short screen the front spools shrink a little so they never hang over the cord */
+  const f=g.querySelector('.fs'),r0=g.getBoundingClientRect().bottom-2;if(f){const fb=f.getBoundingClientRect();if(fb.bottom>r0)g.style.setProperty('--fsh',Math.max(40,r0-fb.top)+'px')}const c=[...g.children].reduce((a,b)=>b.children.length>(a?a.children.length:0)?b:a,null);if(!c||!c.children.length)return;const r=g.getBoundingClientRect().bottom-2;let n=0;
+  let last=0;for(const e of c.children){const b=e.getBoundingClientRect().bottom;if(b>r)break;last=b;n++}
+  /* the rows that fit share what is left over, so the last one does not leave a gap above the cord */
+  if(n>1&&n<c.children.length)g.style.setProperty('--rg',4+Math.min(12,(r-last)/n)+'px');
+  const st=$('rowcut')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'rowcut'}));st.textContent=`#grid .col>:nth-child(n+${Math.max(2,n+1)}){visibility:hidden}`}
 function sizeBands(){const r=document.documentElement.style,h=document.querySelector('header').getBoundingClientRect(),b=document.querySelector('.boosts').getBoundingClientRect();r.setProperty('--bandT',Math.round(h.bottom+24)+'px');r.setProperty('--bandB',Math.round(innerHeight-b.top+16)+'px')}
 /* the effects layer covers the whole screen; twice the CSS pixels is sharp enough for moving yarn and much lighter
    than 3x. A phone that cannot keep up while many ropes are out steps down to 1.5x, then 1x (see loop) */
@@ -817,13 +831,16 @@ function progress(){
 /* soft spools: pastel lids, wound yarn, no hard outlines */
 const LT=PAL.map(p=>shade(p[0],.22));
 const tone3=c=>{const h=PAL[c][0];return`--c:${h};--l:${shade(h,.45)};--d:${shade(h,-.35)};--f:${shade(h,.62)};--fs:${shade(h,.25)};--t:${shade(h,-.55)}`};
-const STR=(x0,x1,y0,y1,step,bow,ns)=>{let a='',b='';for(let y=y0,k=0;y<=y1;y+=step,k++){const d=`M${x0} ${+y.toFixed(1)}Q${(x0+x1)/2} ${+(y+bow).toFixed(1)} ${x1} ${+y.toFixed(1)}`;k%2?b+=d:a+=d}
-  const v=ns?' vector-effect="non-scaling-stroke"':'';return`<path${v} d="${a}" fill="none" stroke="var(--l)" stroke-width="2.3" stroke-linecap="round" opacity=".55"/><path${v} d="${b}" fill="none" stroke="var(--d)" stroke-width="1.5" stroke-linecap="round" opacity=".28"/>`};
-const LID=(cx,cy,rx,ry,h)=>{const d=`M${cx-rx} ${cy}v${h}a${rx} ${ry} 0 0 0 ${2*rx} 0v${-h}`;return`<path d="${d}" fill="var(--fs)"/><path d="${d}" fill="url(#gF)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--f)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#gT)"/>`};
+const STR=(x0,x1,y0,y1,step,bow,ns)=>{let a='',b='';const m=(x0+x1)/2,f=v=>+v.toFixed(1);for(let y=y0;y<=y1;y+=step){const g=y+step*.5;a+=`M${x0} ${f(y)}Q${m} ${f(y+bow)} ${x1} ${f(y)}`;b+=`M${x0} ${f(g)}Q${m} ${f(g+bow)} ${x1} ${f(g)}`}
+  const v=ns?' vector-effect="non-scaling-stroke"':'';return`<path${v} d="${b}" fill="none" stroke="var(--d)" stroke-width="1.3" stroke-linecap="round" opacity=".42"/><path${v} d="${a}" fill="none" stroke="var(--l)" stroke-width="2.4" stroke-linecap="round" opacity=".62"/>`};
+const LID=(cx,cy,rx,ry,h)=>{const d=`M${cx-rx} ${cy}v${h}a${rx} ${ry} 0 0 0 ${2*rx} 0v${-h}`,e=`M${cx-rx} ${cy}a${rx} ${ry} 0 0 0 ${2*rx} 0`,b=`M${cx-rx+.5} ${cy+h}a${rx-.5} ${ry} 0 0 0 ${2*rx-1} 0`;
+  return`<path d="${d}" fill="var(--fs)"/><path d="${d}" fill="url(#gLs)"/><path d="${b}" fill="none" stroke="var(--t)" stroke-width="1" opacity=".35"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--f)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#gTd)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#gT)"/><ellipse cx="${cx}" cy="${cy+.3}" rx="${rx-3}" ry="${ry-1.3}" fill="none" stroke="var(--d)" stroke-width=".8" opacity=".16"/><path d="${e}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/>`};
+const HOLE=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--t)" opacity=".5"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#gHo)"/><path d="M${cx-rx+.6} ${cy+.2}a${rx-.6} ${ry-.3} 0 0 0 ${2*rx-1.2} 0" fill="none" stroke="#fff" stroke-width=".8" opacity=".55"/>`;
+const BODY=d=>`<path d="${d}" fill="url(#gCy)"/><path d="${d}" fill="url(#gAO)"/>`;
 const BF='M11 22C8 34 8 50 11 61.5a21 6 0 0 0 42 0C56 50 56 34 53 22Z',BK='M7.5 18C6.5 25 6.5 31 7.5 36a22.5 6.5 0 0 0 45 0C53.5 31 53.5 25 52.5 18Z',BS='M6.5 16C5 25 5 37 6.5 46H43.5C45 37 45 25 43.5 16Z';
-const FRONT=`<svg viewBox="0 0 64 80" aria-hidden="true"><ellipse cx="32" cy="72" rx="30" ry="7.5" fill="url(#gSh)"/>${LID(32,61,27,8.5,4.5)}<path d="${BF}" fill="var(--c)"/>${STR(10,54,26,59,3.4,5.5)}<path d="M12 31Q32 45 52 55M12 50Q31 38 52 29" fill="none" stroke="var(--l)" stroke-width="1.6" stroke-linecap="round" opacity=".35"/><path d="${BF}" fill="url(#gB)"/>${LID(32,19,27,9,5)}<ellipse cx="32" cy="19.5" rx="5.5" ry="2.4" fill="var(--fs)"/><path d="M13 15.5q8-5.5 17-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>`;
-const BACK=`<svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="44" rx="28" ry="6" fill="url(#gSh)"/><path d="${BK}" fill="var(--c)"/>${STR(7,53,25,37,3,4.5)}<path d="${BK}" fill="url(#gB)"/>${LID(30,16,25.5,9,3.5)}<ellipse cx="30" cy="16.4" rx="5.5" ry="2.3" fill="var(--fs)"/><path d="M11 12.5q7-5 16-5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>`;
-const SLOT=`<svg viewBox="0 0 50 60" aria-hidden="true"><ellipse cx="25" cy="54" rx="23" ry="5.5" fill="url(#gSh)"/>${LID(25,46,20.5,6.5,4)}<rect x="19.5" y="13" width="11" height="34" rx="2" fill="var(--fs)"/><rect x="19.5" y="13" width="11" height="34" rx="2" fill="url(#gF)"/><g class="wy"><path d="${BS}" fill="var(--c)"/><g clip-path="url(#cY)"><g class="st">${STR(6,44,7,47,3,0,1)}</g></g><path d="${BS}" fill="url(#gB)"/></g>${LID(25,13,20.5,7,4)}<ellipse cx="25" cy="13.3" rx="4.5" ry="1.9" fill="var(--fs)"/><path d="M9.5 10q6-4.5 13.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>`;
+const FRONT=`<svg viewBox="0 0 64 80" aria-hidden="true"><ellipse cx="32" cy="72" rx="31" ry="7.5" fill="url(#gSh2)"/><ellipse cx="32" cy="69.5" rx="22" ry="3.6" fill="#0b1426" opacity=".22"/>${LID(32,61,27,8.5,5)}<path d="${BF}" fill="var(--c)"/>${STR(10,54,25.5,60,4.1,5.5)}<path d="M12 31Q32 45 52 55M12 50Q31 38 52 29" fill="none" stroke="var(--l)" stroke-width="1.5" stroke-linecap="round" opacity=".3"/>${BODY(BF)}${LID(32,19,27,9,5.5)}${HOLE(32,19.4,5.6,2.5)}<path d="M12.5 15.8q7.5-5.6 16.5-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>`;
+const BACK=`<svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="44" rx="29" ry="6" fill="url(#gSh2)"/><path d="${BK}" fill="var(--c)"/>${STR(7,53,24.5,38,3.7,4.5)}${BODY(BK)}${LID(30,16,25.5,9,4)}${HOLE(30,16.4,5.4,2.3)}<path d="M11 12.6q7-5.1 15.5-5.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;
+const SLOT=`<svg viewBox="0 0 50 60" aria-hidden="true"><ellipse cx="25" cy="54" rx="24" ry="5.5" fill="url(#gSh2)"/>${LID(25,46,20.5,6.5,4.5)}<rect x="19.5" y="13" width="11" height="34" rx="2" fill="var(--fs)"/><rect x="19.5" y="13" width="11" height="34" rx="2" fill="url(#gCy)"/><rect x="19.5" y="13" width="11" height="34" fill="url(#gAO)"/><g class="wy"><path d="${BS}" fill="var(--c)"/><g clip-path="url(#cY)"><g class="st">${STR(6,44,7,47,3.7,0,1)}</g></g>${BODY(BS)}</g>${LID(25,13,20.5,7,4.5)}${HOLE(25,13.3,4.6,2)}<path d="M9.5 10.2q6-4.6 13-5.1" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" opacity=".85"/>`;
 const frontSVG=sp=>FRONT+`<text class="num" x="32" y="47">${sp.n}</text></svg>`;
 const backSVG=sp=>BACK+`<text class="num" x="30" y="21.5">${sp.n}</text></svg>`;
 const slotSVG=sp=>SLOT+`<text class="num" x="25" y="36">${sp.vn??sp.n}</text></svg>`;
