@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
-<meta name="yarn-toktok-build" content="20261219174951">
+<meta name="yarn-toktok-build" content="20261220013924">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -31,10 +31,10 @@ button{font:inherit;color:inherit}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 
-header{display:flex;align-items:center;gap:10px}
+header{display:flex;align-items:center;gap:10px;padding-top:6px}
 .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
 .lvl{position:relative;background:linear-gradient(#fffdf9,var(--panel));border-radius:99px;padding:4px 26px;font-size:19px;box-shadow:0 3px 0 var(--edge)}
-.lvl em{position:absolute;left:50%;top:-11px;translate:-50% 0;white-space:nowrap;font-style:normal;font-size:11px;line-height:1;padding:3px 8px;border-radius:99px;color:#fff;background:#9c6cf0;box-shadow:0 2px 0 #6f48b8}
+.lvl em{position:absolute;left:50%;top:-9px;translate:-50% 0;white-space:nowrap;font-style:normal;font-size:11px;line-height:1;padding:3px 8px;border-radius:99px;color:#fff;background:#9c6cf0;box-shadow:0 2px 0 #6f48b8}
 .lvl.h1{background:#f1e6ff;box-shadow:0 3px 0 #c9b0f0}
 .lvl.h2{background:#ffe1e6;box-shadow:0 3px 0 #f0a5b4}.lvl.h2 em{background:#ff4f6d;box-shadow:0 2px 0 #c22c48}
 .score{display:flex;align-items:center;gap:6px;font-size:17px}
