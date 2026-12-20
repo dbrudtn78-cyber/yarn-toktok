@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
-<meta name="yarn-toktok-build" content="20261220190245">
+<meta name="theme-color" content="#ffd3de">
+<meta name="yarn-toktok-build" content="20261220192438">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -31,13 +32,13 @@ button{font:inherit;color:inherit}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 
-header{display:flex;align-items:center;gap:10px;padding-top:6px}
+header{display:flex;align-items:center;gap:10px;padding-top:13px}
 .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
 .lvl{position:relative;background:linear-gradient(#fffdf9,var(--panel));border-radius:99px;padding:4px 26px;font-size:19px;box-shadow:0 3px 0 var(--edge)}
-.lvl em{position:absolute;left:50%;top:-9px;translate:-50% 0;white-space:nowrap;font-style:normal;font-size:11px;line-height:1;padding:3px 8px;border-radius:99px;color:#fff;background:#9c6cf0;box-shadow:0 2px 0 #6f48b8}
+.lvl em{position:absolute;left:50%;top:-15px;z-index:1;translate:-50% 0;white-space:nowrap;font-style:normal;font-size:11px;line-height:1;padding:3px 8px;border-radius:99px;color:#fff;background:#9c6cf0;box-shadow:0 2px 0 #6f48b8}
 .lvl.h1{background:#f1e6ff;box-shadow:0 3px 0 #c9b0f0}
 .lvl.h2{background:#ffe1e6;box-shadow:0 3px 0 #f0a5b4}.lvl.h2 em{background:#ff4f6d;box-shadow:0 2px 0 #c22c48}
-.score{width:100%;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);align-items:center;gap:6px;font-size:17px}
+.score{width:100%;display:grid;grid-template-columns:minmax(max-content,1fr) minmax(44px,110px) minmax(max-content,1fr);align-items:center;gap:6px;font-size:17px}
 /* the star and number hug the bar; an invisible copy holding the level's highest score keeps their room fixed, so the bar never moves */
 .pts{justify-self:end;display:grid;justify-items:end;align-items:center}
 .pts>span{grid-area:1/1;display:flex;align-items:center;gap:5px}
@@ -46,7 +47,7 @@ header{display:flex;align-items:center;gap:10px;padding-top:6px}
 #sc{white-space:nowrap}
 .pc{font-size:13px;color:var(--soft);white-space:nowrap}
 #fab.more{-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
-.prog{width:clamp(72px,26vw,110px);height:9px;border-radius:9px;background:var(--panel);box-shadow:inset 0 2px 2px rgba(91,43,69,.15);overflow:hidden}
+.prog{width:100%;height:9px;border-radius:9px;background:var(--panel);box-shadow:inset 0 2px 2px rgba(91,43,69,.15);overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(#ff8fb8,var(--accent));border-radius:9px;transition:width .3s}
 .ib{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:linear-gradient(#fffdf9,var(--panel));box-shadow:0 3px 0 var(--edge),0 6px 10px rgba(120,40,70,.14);display:grid;place-items:center;cursor:pointer}
 .ib svg,.bb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
@@ -119,6 +120,86 @@ body.mag .bs,body.mag .fs{cursor:pointer;animation:wig .6s infinite}
 .btn{display:block;width:100%;min-height:52px;margin-top:12px;border:0;border-radius:20px;background:linear-gradient(#ff8fb8,var(--accent) 55%);color:#fff;font-size:19px;box-shadow:0 4px 0 #c92e66;cursor:pointer}
 .btn.alt{background:#fffaf4;color:#5b2b45;box-shadow:0 4px 0 #e6c3ad}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---------- look: denim and sewn-on patches ----------
+   The play area is denim with a twill weave; the top bar and the bottom dock are pink knit trim sewn on with a
+   scalloped hem, the same pink as the strips the app paints behind the phone's status and navigation bars, so the
+   screen runs edge to edge without a seam. Buttons are patches stitched with thread; the round ones are denim. */
+:root,:root[data-theme=dark]{color-scheme:light;--pinkd:#e9799c}
+/* every level is played on a different cloth, all of them soft, darkish and woven so the yarn stands out */
+body{--fab0:#6f93c4;--fab1:#40628f;--fab2:#2b4770;--fab3:#1f3556;--thread:#f2b84b;
+  --pat:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1.5px,transparent 1.5px 4.5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 1px,transparent 1px 6px);
+  background:var(--pat),radial-gradient(130% 90% at 50% 45%,var(--fab1),var(--fab2))}
+/* corduroy, moss */
+body.f1{--fab0:#9aa86a;--fab1:#6a7944;--fab2:#4c5830;--fab3:#3a4424;--thread:#f6dfa0;
+  --pat:repeating-linear-gradient(90deg,rgba(255,255,255,.075) 0 2px,rgba(255,255,255,.02) 2px 4px,rgba(0,0,0,.13) 4px 6.5px,transparent 6.5px 7px)}
+/* tweed, plum, with flecks */
+body.f2{--fab0:#a67590;--fab1:#774862;--fab2:#552f45;--fab3:#3f2233;--thread:#ffc9a0;
+  --pat:radial-gradient(circle,rgba(255,220,170,.22) 1px,transparent 1.6px) 0 0/13px 11px,radial-gradient(circle,rgba(170,220,255,.16) 1px,transparent 1.6px) 6px 5px/17px 15px,radial-gradient(circle,rgba(0,0,0,.2) 1.2px,transparent 1.8px) 3px 8px/9px 12px,repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+/* gingham, sea green */
+body.f3{--fab0:#6fa3a3;--fab1:#3f7272;--fab2:#2c5555;--fab3:#1f3f3f;--thread:#ffe08a;
+  --pat:linear-gradient(90deg,rgba(255,255,255,.075) 50%,transparent 50%) 0 0/30px 30px,linear-gradient(rgba(255,255,255,.075) 50%,transparent 50%) 0 0/30px 30px,repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+/* tartan, wine */
+body.f4{--fab0:#b06a74;--fab1:#7c3944;--fab2:#5a2731;--fab3:#431c24;--thread:#ffd99a;
+  --pat:linear-gradient(90deg,transparent 0 20px,rgba(0,0,0,.2) 20px 34px,transparent 34px 46px,rgba(255,214,150,.2) 46px 48px,transparent 48px) 0 0/64px 64px,linear-gradient(transparent 0 20px,rgba(0,0,0,.2) 20px 34px,transparent 34px 46px,rgba(255,214,150,.2) 46px 48px,transparent 48px) 0 0/64px 64px,repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+/* quilt, indigo, stitched diamonds */
+body.f5{--fab0:#7d88c0;--fab1:#46528a;--fab2:#323b68;--fab3:#252c4f;--thread:#ffd27a;
+  --pat:repeating-linear-gradient(45deg,transparent 0 9px,rgba(255,255,255,.16) 9px 10.5px,transparent 10.5px 20px,rgba(255,255,255,.16) 20px 21.5px,transparent 21.5px 31px),repeating-linear-gradient(-45deg,transparent 0 30px,rgba(255,255,255,.13) 30px 31.5px),repeating-linear-gradient(45deg,transparent 0 30px,rgba(255,255,255,.13) 30px 31.5px)}
+/* felt, lavender, polka dots */
+body.f6{--fab0:#a08cc4;--fab1:#6c5a90;--fab2:#4d3f6c;--fab3:#3a2f52;--thread:#fff0a8;
+  --pat:radial-gradient(circle,rgba(255,255,255,.13) 3.5px,transparent 4px) 0 0/28px 28px,radial-gradient(circle,rgba(255,255,255,.13) 3.5px,transparent 4px) 14px 14px/28px 28px,radial-gradient(circle,rgba(0,0,0,.06) 1px,transparent 1.5px) 0 0/5px 5px}
+/* linen, cocoa */
+body.f7{--fab0:#a88672;--fab1:#7a5a46;--fab2:#5a4032;--fab3:#432f25;--thread:#ffe2a6;
+  --pat:repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px)}
+body::before,body::after{content:"";position:fixed;left:0;right:0;z-index:0;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(20,30,60,.28))}
+body::before{top:0;height:var(--bandT,96px);background:
+  repeating-linear-gradient(90deg,var(--pinkd) 0 9px,transparent 9px 15px) 0 calc(100% - 15px)/100% 2px no-repeat,
+  radial-gradient(circle at 50% 0,#ffd3de 8px,transparent 8.6px) 0 100%/18px 10px repeat-x,
+  linear-gradient(#ffd3de,#ffd3de) 0 0/100% calc(100% - 10px) no-repeat}
+body::after{bottom:0;height:var(--bandB,96px);filter:drop-shadow(0 -3px 3px rgba(20,30,60,.24));background:
+  repeating-linear-gradient(90deg,var(--pinkd) 0 9px,transparent 9px 15px) 0 17px/100% 2px no-repeat,
+  radial-gradient(circle at 50% 100%,#ffd3de 8px,transparent 8.6px) 0 0/18px 10px repeat-x,
+  linear-gradient(#ffd3de,#ffd3de) 0 10px/100% calc(100% - 10px) no-repeat}
+#app{position:relative;z-index:1}
+#art{margin-top:14px}
+
+/* round denim buttons with a stitched ring */
+.ib{background:radial-gradient(circle at 38% 30%,var(--fab0),var(--fab1) 55%,var(--fab2));color:#fff6e8;box-shadow:0 3px 0 var(--fab3),0 6px 10px rgba(20,30,60,.25),inset 0 0 0 4px rgba(0,0,0,.08);position:relative}
+.ib::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px dashed var(--thread);opacity:.85;pointer-events:none}
+.ib svg{position:relative;z-index:1}
+/* the level is a stitched leather tag */
+.lvl{background:linear-gradient(#c98c58,#a86b3b);color:#fff3df;text-shadow:0 1px 0 rgba(80,40,10,.45);box-shadow:0 3px 0 #7a4a24,0 5px 8px rgba(80,40,10,.2)}
+.lvl::after{content:"";position:absolute;inset:3px 5px;border-radius:99px;border:1.6px dashed rgba(255,233,200,.75);pointer-events:none}
+.lvl.h1,.lvl.h2{background:linear-gradient(#c98c58,#a86b3b);box-shadow:0 3px 0 #7a4a24,0 5px 8px rgba(80,40,10,.2)}
+/* score on a denim chip */
+.pts>span:first-child{background:var(--fab2);color:#fff6e8;border-radius:99px;padding:1px 10px 1px 3px;box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.ptg{padding:1px 10px 1px 3px}
+.prog{background:rgba(91,43,69,.14)}
+.prog i{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 4px,transparent 4px 8px),linear-gradient(#ff8fb8,var(--accent))}
+
+/* the picture hangs in a pale wooden frame */
+.frame{background:linear-gradient(#f6e2c4,#e9c99d);box-shadow:0 5px 0 #b98b58,0 14px 24px rgba(15,25,50,.35)}
+
+/* slots are denim pockets with a stitched edge */
+.sl{background:rgba(12,25,50,.34);box-shadow:inset 0 3px 7px rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.12);position:relative}
+.sl::before{content:"";position:absolute;inset:3px;border-radius:13px;border:1.6px dashed rgba(242,184,75,.6);pointer-events:none}
+.plus{box-shadow:0 4px 0 #c92e66,0 7px 12px rgba(20,30,60,.3)}
+
+/* boosters are fabric patches on the pink dock */
+.boosts{padding-top:12px}
+.bb{color:var(--ink)}
+.bb .o{position:relative;border-radius:18px}
+.bb .o::after{content:"";position:absolute;inset:5px;border-radius:13px;border:2px dashed rgba(91,43,69,.32);pointer-events:none}
+#bh .o{background:linear-gradient(#ffe48f,#ffc94a);box-shadow:0 4px 0 #d39a1f,0 8px 12px rgba(120,60,20,.18)}
+#bo .o{background:linear-gradient(#b5e3ff,#7cc6f5);box-shadow:0 4px 0 #3f8fc4,0 8px 12px rgba(20,60,120,.18)}
+#bm .o{background:linear-gradient(#ffb3a8,#ff8576);box-shadow:0 4px 0 #d0564a,0 8px 12px rgba(120,30,20,.18)}
+.bb.on .o{filter:brightness(1.08) saturate(1.2);outline:3px solid #fff;outline-offset:2px}
+.bb b{background:#ff3f62;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+
+/* windows: cream canvas with a stitched border */
+.card{position:relative}
+.card::before{content:"";position:absolute;inset:8px;border-radius:21px;border:2px dashed rgba(91,43,69,.18);pointer-events:none}
+.mod{background:rgba(20,30,55,.55)}
 </style>
 </head>
 <body>
@@ -621,8 +702,10 @@ function sizeArt(){
   const c=$('fab');c.style.width=S.W*s+'px';c.style.height=S.VH*s+'px';c.width=S.W*px;c.height=S.VH*px;
   spr=PAL.map(p=>stitch(p[0],px));
   dirty=true;
-  sizeFx();rc=null;
+  sizeFx();rc=null;sizeBands();
 }
+/* the pink trim at the top reaches just below the header, the one at the bottom just above the boosters */
+function sizeBands(){const r=document.documentElement.style,h=document.querySelector('header').getBoundingClientRect(),b=document.querySelector('.boosts').getBoundingClientRect();r.setProperty('--bandT',Math.round(h.bottom+16)+'px');r.setProperty('--bandB',Math.round(innerHeight-b.top+12)+'px')}
 /* the effects layer covers the whole screen; twice the CSS pixels is sharp enough for moving yarn and much lighter
    than 3x. A phone that cannot keep up while many ropes are out steps down to 1.5x, then 1x (see loop) */
 function sizeFx(){fxr=Math.min([2,1.5,1][fxq],dpr);const f=$('fx');f.width=Math.round(innerWidth*fxr);f.height=Math.round(innerHeight*fxr);fxDirty=false}
@@ -725,6 +808,7 @@ function renderBoost(){
   $('bm').classList.toggle('on',magMode);
 }
 function render(){
+  for(let i=1;i<8;i++)document.body.classList.toggle('f'+i,i===(S.level-1)%8);
   const lv=$('lv');lv.textContent=`레벨 ${S.level}`;lv.className='lvl'+(S.hard?' h'+S.hard:'');if(S.hard)lv.insertAdjacentHTML('beforeend',`<em>${S.hard===2?'매우 어려움':'어려움'}</em>`);
   vis=homes();renderSlots();renderGrid();renderBoost();sizeArt();$('scg').textContent=(S.W*S.H).toLocaleString('ko-KR');progress();
 }
