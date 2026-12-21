@@ -16,8 +16,8 @@ android {
         applicationId = "com.yarntoktok.game"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.1.1"
         // GitHub "owner/repo" the app downloads newer game pages from (see gradle.properties)
         val repo = (project.findProperty("updateRepo") as String?).orEmpty()
         require(repo.isEmpty() || Regex("^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$").matches(repo)) { "updateRepo must look like owner/repo" }
