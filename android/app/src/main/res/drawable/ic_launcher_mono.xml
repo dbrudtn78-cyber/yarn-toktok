@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- themed-icon silhouette: three spools, the middle one taller, inside the 66dp safe zone -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M30,72v5a24,7 0 0,0 48,0v-5zM35,37C32,47 32,62 35,72.5a19,5.5 0 0,0 38,0C76,62 76,47 73,37zM30,35v5a24,7.5 0 0,0 48,0v-5zM30,35a24,7.5 0 1,0 48,0a24,7.5 0 1,0 -48,0z"/>
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.8" android:strokeLineCap="round"
-        android:pathData="M73.2,58C81,57 85,63 82.5,69C80.5,74 77,75 77.5,79.5C78,83 81.5,84.5 84,83"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M41,31h26a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1v34h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-26a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2h1v-34h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M23,42h14a1.5,1.5 0 0,1 1.5,1.5v2a1.5,1.5 0 0,1 -1.5,1.5h-0.5v22h0.5a1.5,1.5 0 0,1 1.5,1.5v2a1.5,1.5 0 0,1 -1.5,1.5h-14a1.5,1.5 0 0,1 -1.5,-1.5v-2a1.5,1.5 0 0,1 1.5,-1.5h0.5v-22h-0.5a1.5,1.5 0 0,1 -1.5,-1.5v-2a1.5,1.5 0 0,1 1.5,-1.5z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M71,42h14a1.5,1.5 0 0,1 1.5,1.5v2a1.5,1.5 0 0,1 -1.5,1.5h-0.5v22h0.5a1.5,1.5 0 0,1 1.5,1.5v2a1.5,1.5 0 0,1 -1.5,1.5h-14a1.5,1.5 0 0,1 -1.5,-1.5v-2a1.5,1.5 0 0,1 1.5,-1.5h0.5v-22h-0.5a1.5,1.5 0 0,1 -1.5,-1.5v-2a1.5,1.5 0 0,1 1.5,-1.5z"/>
 </vector>

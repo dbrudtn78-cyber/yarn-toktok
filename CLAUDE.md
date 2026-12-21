@@ -21,4 +21,6 @@ Hooks the app calls: `window.__save`, `window.__back`, `window.__newVersion`; th
 - `cd android && python3 tools/build_assets.py && gradle assembleRelease bundleRelease` (AGP 8.13, compileSdk 36, JDK 17+).
 - Bump `versionCode`/`versionName` in `android/app/build.gradle.kts`.
 - Copy the signed APK to `get/yarn-toktok.apk` and push: friends download it from `https://raw.githubusercontent.com/dbrudtn78-cyber/yarn-toktok/main/get/yarn-toktok.apk` (KakaoTalk cannot send APK files).
+- Launcher icon: `android/icon/*.svg` are the sources (adaptive layers on a 108dp canvas, the 72dp middle is the visible part; `store.svg` is the 512px Play icon). Re-render with `node android/tools/render_icon.js` (Playwright), then convert the layers to WebP in `res/mipmap-*/ic_launcher_{fg,bg}.webp`.
+- App name: `values/strings.xml` (English, "Yarn Toktok") and `values-ko/strings.xml` ("털실 톡톡").
 - The signing key is not in the repo. Ask the user to upload their `signing-key-KEEP-SAFE.zip` and unzip it into `android/keystore/`. A different key means the app cannot be updated in place.
