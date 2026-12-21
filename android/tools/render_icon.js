@@ -1,4 +1,4 @@
-// renders each SVG to PNG at the given pixel sizes, keeping transparency
+// renders SVGs to PNG keeping transparency. usage: node render_icon.js '[["icon/foreground.svg","out.png",432], ...]' (432px = xxxhdpi 108dp)
 const {chromium}=require('playwright');const fs=require('fs');
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
 const jobs=JSON.parse(process.argv[2]);
