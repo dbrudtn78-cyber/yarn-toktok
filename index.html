@@ -6,7 +6,7 @@
 <title>털실 톡톡</title>
 <meta name="claude:search" content="털실 톡톡은 여러 장의 뜨개 픽셀 그림이 이어진 긴 천을 아래부터 풀어내는 실 정리 퍼즐 게임입니다. 맨 앞 숫자 실패를 눌러 칸에 올리면 그림 맨 아래쪽에서 같은 색 실을 자동으로 감고, 빈자리에는 위 실이 줄마다 내려와 채웁니다. 같은 색 실패 세 개가 모이면 합쳐지고, 레벨마다 보통·어려움·매우 어려움 난이도가 붙는 2000개 레벨이 있습니다. 분홍 니트 배경에 통통한 실패와 뜨개 질감의 귀여운 디자인입니다.">
 <meta name="theme-color" content="#ffd3de">
-<meta name="yarn-toktok-build" content="20261221122731">
+<meta name="yarn-toktok-build" content="20261221232806">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2) format('woff2');font-display:block}
 :root{color-scheme:light dark;
@@ -92,6 +92,9 @@ header{display:flex;align-items:center;gap:10px;padding-top:13px}
 .plus{flex:0 0 46px;height:46px;border:0;border-radius:16px;background:linear-gradient(#ff8fb8,var(--accent) 60%);color:#fff;box-shadow:0 4px 0 #c92e66,0 7px 12px rgba(201,46,102,.25);text-shadow:0 2px 0 rgba(150,20,70,.35);font-size:30px;line-height:1;cursor:pointer;position:relative}
 .plus b{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--accent);font-size:12px;font-weight:400;display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.2)}
 .plus:disabled{opacity:.4;cursor:default}
+
+/* a slot keeps its size when a spool lands in it (the spool is a little taller), so nothing around it moves */
+.sl{min-height:0;align-content:center}
 
 /* spools: chunky cartoon bobbins drawn in SVG */
 .ss,.fs,.bs{position:relative}
@@ -279,6 +282,22 @@ body.f7{--bpat:repeating-linear-gradient(0deg,rgba(232,120,155,.12) 0 2px,transp
 #bh .o{background-color:#ffd25e}#bo .o{background-color:#95d2fa}#bm .o{background-color:#ff9a8c}
 .sl{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.18)}
 .frame{box-shadow:0 5px 0 #b98b58,0 14px 24px rgba(15,25,50,.4),inset 0 2px 1px rgba(255,255,255,.7),inset 0 -2px 3px rgba(120,80,40,.25)}
+
+/* an unfolded foldable or a small tablet: nearly square, so the picture and its slots go on the left and the waiting
+   spools get the whole height on the right (sizeArt uses the same query, see WIDE) */
+@media (min-width:640px) and (min-height:600px) and (min-aspect-ratio:3/4){
+ #app{max-width:920px;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,1fr) auto;gap:8px 22px}
+ header,.boosts{grid-column:1/-1}
+ header{width:100%;max-width:560px;justify-self:center}
+ /* the picture and its slots sit in the middle of the free height */
+ #art{grid-column:1;grid-row:3;margin-top:14px}
+ #slots{grid-column:1;grid-row:4;margin-top:26px}
+ .rod{left:-6px;right:-6px}
+ .sl{max-width:58px}
+ #grid{grid-column:2;grid-row:2/6;padding-top:32px}
+ .fs{width:min(76px,100%,var(--fsh,200px)*.8)}
+ .bs{width:calc(min(60px,86%)*var(--bsk,1))}
+}
 
 /* windows: cream canvas with a stitched border */
 .card{position:relative}
@@ -816,10 +835,13 @@ function stitch(col,P){
   }
   return c;
 }
+/* the two-panel layout of an unfolded phone; its tall spool panel has room for more waiting rows */
+const WIDE=matchMedia('(min-width:640px) and (min-height:600px) and (min-aspect-ratio:3/4)');let wide=WIDE.matches;
 function sizeArt(){
   if(!S)return;
-  const aw=$('art').clientWidth-34,bh=Math.max(150,innerHeight*(innerHeight<700?.32:.4));
-  s=Math.max(3,Math.floor(Math.min(aw/S.W,bh/S.VH)));
+  if(wide!==WIDE.matches){wide=WIDE.matches;renderGrid()}
+  const aw=$('art').clientWidth-34,bh=Math.max(150,wide?innerHeight-364:innerHeight*(innerHeight<700?.32:.4));
+  s=Math.min(aw/S.W,bh/S.VH);s=Math.max(3,wide?Math.floor(s*2)/2:Math.floor(s));
   dpr=Math.min(3,window.devicePixelRatio||1);px=Math.max(2,Math.round(s*dpr));
   const c=$('fab');c.style.width=S.W*s+'px';c.style.height=S.VH*s+'px';c.width=S.W*px;c.height=S.VH*px;
   spr=PAL.map(p=>stitch(p[0],px));
@@ -971,7 +993,7 @@ function updSlots(){
   });
 }
 function colHTML(col){
-  return col.slice(0,8).map((sp,k)=>k?`<div class="bs" data-k="${k}" style="${tone3(sp.c)}" role="img" aria-label="${PAL[sp.c][1]} 실 ${sp.n}">${backSVG(sp)}</div>`
+  return col.slice(0,wide?12:8).map((sp,k)=>k?`<div class="bs" data-k="${k}" style="${tone3(sp.c)}" role="img" aria-label="${PAL[sp.c][1]} 실 ${sp.n}">${backSVG(sp)}</div>`
     :`<button class="fs" data-k="0" style="${tone3(sp.c)}" aria-label="${PAL[sp.c][1]} 실 ${sp.n}">${frontSVG(sp)}</button>`).join('');
 }
 function renderGrid(){$('grid').innerHTML=S.cols.map((col,i)=>`<div class="col" data-c="${i}">${colHTML(col)}</div>`).join('')}
@@ -1421,6 +1443,7 @@ $('rv').addEventListener('click',()=>{S.revived=true;S.done=0;stuck=0;hideAll();
 $('lr').addEventListener('click',()=>go(S.level));
 document.addEventListener('animationend',e=>{const c=e.target.classList;if(c){c.remove('no');if(e.animationName==='pulse')c.remove('pulse')}});
 let rz=0;const ro=new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(sizeArt,60)});ro.observe($('art'));
+addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(sizeArt,60)});
 
 /* the level in progress is kept on the device, so closing the app or reloading the page resumes it */
 /* times on the spools (when the number was last written, the last squish...) count from this page's start, so they

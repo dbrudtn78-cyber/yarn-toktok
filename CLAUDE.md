@@ -24,3 +24,5 @@ Hooks the app calls: `window.__save`, `window.__back`, `window.__newVersion`; th
 - Launcher icon: `android/icon/*.svg` are the sources (adaptive layers on a 108dp canvas, the 72dp middle is the visible part; `store.svg` is the 512px Play icon). Re-render with `android/tools/render_icon.js` (Playwright; usage in its first line), then convert the layers to WebP in `res/mipmap-*/ic_launcher_{fg,bg}.webp`.
 - App name: `values/strings.xml` (English, "Yarn Toktok") and `values-ko/strings.xml` ("털실 톡톡").
 - The signing key is not in the repo. Ask the user to upload their `signing-key-KEEP-SAFE.zip` and unzip it into `android/keystore/`. A different key means the app cannot be updated in place.
+
+- Unfolded foldables and tablets (at least 640x600 and nearly square or wider) use a two-panel layout: picture and slots left, spools right. The CSS media query and the `WIDE` query in the script must stay identical. Check both 411x930 and 750x832 after layout changes.
