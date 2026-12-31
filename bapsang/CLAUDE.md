@@ -28,11 +28,13 @@ Reply to the owner in Korean.
   All others keep the drawing from `src/dish.js`, which is also the fallback when a photo does not load.
 - `build.py` checks that files and credits exist and puts a hash of each photo in the page, so a changed photo is
   fetched again. The phone loads photos from raw.githubusercontent.com and keeps them for offline use.
-- Only photos whose licence allows it (so far CC BY 2.0 and CC BY-SA 2.0 from Flickr, found through the open YFCC100M
-  and Open Images data). The credit list in the app's "me" screen is a licence condition: never remove it.
+- Only photos whose licence allows it: CC BY, CC BY-SA, CC0 or public domain, so far from Flickr (found through the open
+  YFCC100M and Open Images data) and Wikimedia Commons (its categories of Korean dishes are the best source). The credit list in the app's "me" screen is a licence condition: never remove it.
 - Look at every photo before adding it, with its original title: it must really be that dish or the same kind of dish.
   If nothing fits, leave the drawing.
-- Wikimedia Commons refuses automated downloads without a contact in the User-Agent. Ask the owner before giving one.
+- Wikimedia Commons wants a contact in the User-Agent. The owner approved the public address of this repository for
+  Wikimedia only; never an e-mail address. One request at a time, obey Retry-After, and take the 500 or 960 px
+  thumbnail from upload.wikimedia.org: originals are refused.
 
 ## Shipping a change (no new APK)
 1. Edit `src/` or `data/`, then `python3 tools/build.py`.
