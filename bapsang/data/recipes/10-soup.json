@@ -2,7 +2,7 @@
  {
   "id": "chamchi-kimchi-jjigae",
   "name": "참치 김치찌개",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "고기 없이 참치캔 하나로 끓이는 칼칼한 김치찌개",
   "time": 30,
@@ -114,7 +114,7 @@
  {
   "id": "doenjang-jjigae",
   "name": "된장찌개",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "두부와 애호박을 듬뿍 넣은 구수한 집밥 기본 찌개",
   "time": 25,
@@ -221,7 +221,7 @@
  {
   "id": "chadol-doenjang-jjigae",
   "name": "차돌박이 된장찌개",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "차돌박이 기름에 된장을 볶아 고깃집처럼 진한 맛",
   "time": 20,
@@ -327,7 +327,7 @@
  {
   "id": "sundubu-jjigae",
   "name": "순두부찌개",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "파기름에 고춧가루를 볶아 얼큰하고 몽글몽글 부드러운 찌개",
   "time": 20,
@@ -448,7 +448,7 @@
  {
   "id": "budae-jjigae",
   "name": "부대찌개",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "햄과 소시지, 라면 사리까지 푸짐한 얼큰 전골",
   "time": 25,
@@ -577,7 +577,7 @@
  {
   "id": "gochujang-jjigae",
   "name": "고추장찌개",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "돼지고기와 감자를 넣어 걸쭉하고 달큰하게 끓인 찌개",
   "time": 30,
@@ -695,7 +695,7 @@
  {
   "id": "cheonggukjang-jjigae",
   "name": "청국장찌개",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "김치와 두부를 넣어 구수하게 끓인 건강 찌개",
   "time": 30,
@@ -815,7 +815,7 @@
  {
   "id": "spam-jjageuli",
   "name": "스팸 짜글이",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "스팸 한 캔을 자작하게 끓여 밥에 쓱쓱 비벼 먹는 찌개",
   "time": 25,
@@ -925,7 +925,7 @@
  {
   "id": "dwaeji-jjageuli",
   "name": "돼지고기 짜글이",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "돼지고기와 감자를 자작하게 졸인 진한 밥도둑 찌개",
   "time": 35,
@@ -1044,7 +1044,7 @@
  {
   "id": "sogogi-miyeokguk",
   "name": "소고기 미역국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "참기름에 달달 볶아 푹 끓인 생일날의 그 국",
   "time": 45,
@@ -1131,7 +1131,7 @@
  {
   "id": "chamchi-miyeokguk",
   "name": "참치 미역국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "소고기 없이도 감칠맛 나는 간단 미역국",
   "time": 35,
@@ -1216,7 +1216,7 @@
  {
   "id": "gyeran-guk",
   "name": "계란국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "달걀과 대파만 있으면 10분, 속 편한 맑은 국",
   "time": 10,
@@ -1299,7 +1299,7 @@
  {
   "id": "kongnamul-guk",
   "name": "콩나물국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "아삭한 콩나물로 끓인 시원하고 맑은 해장국",
   "time": 15,
@@ -1390,7 +1390,7 @@
  {
   "id": "hwangtae-bugeoguk",
   "name": "황태 북엇국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "들기름에 볶은 황태로 뽀얗게 우린 속풀이 국",
   "time": 30,
@@ -1494,7 +1494,7 @@
  {
   "id": "sogogi-muguk",
   "name": "소고기 뭇국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "무의 단맛과 소고기 국물이 어우러진 맑고 시원한 국",
   "time": 30,
@@ -1588,7 +1588,7 @@
  {
   "id": "eomuk-tang",
   "name": "어묵탕",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "무를 넣어 시원한 국물에 어묵이 통통, 포장마차 그 맛",
   "time": 25,
@@ -1687,7 +1687,7 @@
  {
   "id": "gamja-guk",
   "name": "감자국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "포슬포슬한 감자가 든 순하고 담백한 아침 국",
   "time": 25,
@@ -1779,7 +1779,7 @@
  {
   "id": "sigeumchi-doenjangguk",
   "name": "시금치 된장국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "달큰한 시금치를 넣어 구수하게 끓인 된장국",
   "time": 20,
@@ -1857,7 +1857,7 @@
  {
   "id": "baechu-doenjangguk",
   "name": "배추 된장국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "푹 익어 달큰한 배추와 구수한 된장의 편안한 국",
   "time": 25,
@@ -1945,7 +1945,7 @@
  {
   "id": "tteokguk",
   "name": "떡국",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "소고기 국물에 쫄깃한 떡, 설날이 아니어도 든든한 한 그릇",
   "time": 35,
@@ -2055,7 +2055,7 @@
  {
   "id": "mandu-guk",
   "name": "만둣국",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "냉동 만두로 15분, 달걀 풀어 든든한 한 그릇",
   "time": 15,
@@ -2153,7 +2153,7 @@
  {
   "id": "kimchi-kongnamulguk",
   "name": "김치 콩나물국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "신김치와 콩나물로 끓인 얼큰 시원한 해장국",
   "time": 20,
@@ -2250,7 +2250,7 @@
  {
   "id": "ojingeo-muguk",
   "name": "오징어 뭇국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "오징어와 무로 끓여 칼칼하고 시원한 바닷가식 국",
   "time": 25,
@@ -2350,7 +2350,7 @@
  {
   "id": "dak-gomtang",
   "name": "닭곰탕",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "soup",
   "desc": "닭다리살을 푹 삶아 결대로 찢어 넣은 뽀얀 보양 국물",
   "time": 50,
@@ -2444,7 +2444,7 @@
  {
   "id": "sundubu-gyerantang",
   "name": "순두부 계란탕",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "순두부와 달걀을 풀어 후루룩 넘어가는 순한 맑은 탕",
   "time": 10,
@@ -2540,7 +2540,7 @@
  {
   "id": "tomato-gyeranguk",
   "name": "토마토 계란국",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "볶은 토마토의 새콤함에 달걀이 몽글몽글, 중국집식 국",
   "time": 15,
@@ -2642,7 +2642,7 @@
  {
   "id": "millefeuille-nabe",
   "name": "밀푀유나베",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "배추·깻잎·소고기를 겹겹이 쌓아 끓이는 근사한 전골",
   "time": 35,

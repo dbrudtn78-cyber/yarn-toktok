@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">둘이 밥상</string>
+    <string name="app_name">오늘 뭐 먹지</string>
     <string name="timer_channel">요리 타이머</string>
     <string name="timer_done">타이머가 끝났어요</string>
 </resources>

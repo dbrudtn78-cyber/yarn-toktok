@@ -9,7 +9,9 @@ Exit code 0 when there are no errors."""
 import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATS = ["국·찌개", "볶음·구이", "조림·찜", "전·부침", "밥·덮밥", "면·분식", "반찬", "간편식"]
+MAIN = ["찌개·탕", "돼지고기", "소고기", "닭·오리", "생선·해물", "두부·달걀·전", "밥·덮밥", "면·분식", "브런치·간편식"]  # decides the meal
+SIDE = ["국·스프", "나물·무침", "볶음·구이", "조림·찜", "전·부침", "달걀·두부", "김치·절임", "샐러드·간식"]  # goes with it
+CATS = MAIN + SIDE
 ROLES = ["main", "soup", "side"]
 TOOLS = ["냄비", "프라이팬", "전자레인지", "에어프라이어", "밥솥"]
 TAGS = ["국물", "매콤", "안매운", "든든", "가벼운", "밥도둑", "술안주", "도시락", "아침", "야식", "아이입맛", "다이어트",
@@ -82,6 +84,8 @@ def check_file(path, ING, seen_id, seen_name):
         seen_name[r["name"]] = base
         if r["cat"] not in CATS: E(f"cat must be one of {CATS}")
         if r["role"] not in ROLES: E(f"role must be one of {ROLES}")
+        want = ("soup",) if r["cat"] == "국·스프" else ("side",) if r["cat"] in SIDE else ("main", "soup") if r["cat"] == "찌개·탕" else ("main",)
+        if r["role"] not in want: E(f"role of a {r['cat']} dish must be {' or '.join(want)}")
         if not (isinstance(r["desc"], str) and 8 <= len(r["desc"]) <= 44): E("desc: 8 to 44 characters")
         if not (isinstance(r["time"], int) and 3 <= r["time"] <= 180): E("time: minutes, 3 to 180")
         if r["level"] not in (1, 2, 3): E("level: 1, 2 or 3")

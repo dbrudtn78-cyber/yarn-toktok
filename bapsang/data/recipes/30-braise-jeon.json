@@ -2,7 +2,7 @@
  {
   "id": "dubu-jorim",
   "name": "두부조림",
-  "cat": "조림·찜",
+  "cat": "달걀·두부",
   "role": "side",
   "desc": "노릇하게 부친 두부에 매콤짭짤한 양념이 쏙 밴 밥반찬",
   "time": 25,
@@ -218,7 +218,7 @@
  {
   "id": "mechurial-jangjorim",
   "name": "메추리알 장조림",
-  "cat": "조림·찜",
+  "cat": "달걀·두부",
   "role": "side",
   "desc": "한 번 만들어 두면 든든한 짭조름한 밑반찬",
   "time": 25,
@@ -310,7 +310,7 @@
  {
   "id": "godeungeo-mu-jorim",
   "name": "고등어 무조림",
-  "cat": "조림·찜",
+  "cat": "생선·해물",
   "role": "main",
   "desc": "양념 밴 달큰한 무가 더 맛있는 매콤한 생선조림",
   "time": 40,
@@ -428,7 +428,7 @@
  {
   "id": "galchi-jorim",
   "name": "갈치조림",
-  "cat": "조림·찜",
+  "cat": "생선·해물",
   "role": "main",
   "desc": "부드러운 갈치살에 칼칼한 양념, 밥 두 공기는 기본",
   "time": 35,
@@ -554,7 +554,7 @@
  {
   "id": "dak-bokkeumtang",
   "name": "닭볶음탕",
-  "cat": "조림·찜",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "매콤달콤한 국물에 포슬한 감자까지 푸짐한 닭요리",
   "time": 50,
@@ -681,7 +681,7 @@
  {
   "id": "jjimdak",
   "name": "찜닭",
-  "cat": "조림·찜",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "짭조름한 간장 양념에 쫄깃한 당면까지, 집에서 만드는 찜닭",
   "time": 55,
@@ -824,7 +824,7 @@
  {
   "id": "kimchi-deunggalbi-jjim",
   "name": "김치 등갈비찜",
-  "cat": "조림·찜",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "푹 익은 김치에 뼈에서 쏙 빠지는 부드러운 등갈비",
   "time": 90,
@@ -934,7 +934,7 @@
  {
   "id": "ttukbaegi-gyeran-jjim",
   "name": "뚝배기 계란찜",
-  "cat": "조림·찜",
+  "cat": "달걀·두부",
   "role": "side",
   "desc": "식당처럼 봉긋하게 부푼 보들보들 계란찜",
   "time": 15,
@@ -1023,7 +1023,7 @@
  {
   "id": "microwave-gyeran-jjim",
   "name": "전자레인지 계란찜",
-  "cat": "조림·찜",
+  "cat": "달걀·두부",
   "role": "side",
   "desc": "냄비 없이 5분, 그릇 하나로 끝내는 계란찜",
   "time": 7,
@@ -1102,7 +1102,7 @@
  {
   "id": "kimchi-jeon",
   "name": "김치전",
-  "cat": "전·부침",
+  "cat": "두부·달걀·전",
   "role": "main",
   "desc": "비 오는 날 생각나는 바삭하고 매콤한 김치전",
   "time": 20,
@@ -1443,7 +1443,7 @@
  {
   "id": "haemul-pajeon",
   "name": "해물파전",
-  "cat": "전·부침",
+  "cat": "두부·달걀·전",
   "role": "main",
   "desc": "쪽파 듬뿍, 오징어와 새우가 씹히는 바삭한 파전",
   "time": 30,
@@ -1765,7 +1765,7 @@
  {
   "id": "suyuk",
   "name": "수육",
-  "cat": "조림·찜",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "된장 푼 물에 푹 삶아 야들야들한 돼지 수육",
   "time": 80,
@@ -1877,7 +1877,7 @@
  {
   "id": "dakbong-ganjang-jorim",
   "name": "닭봉 간장조림",
-  "cat": "조림·찜",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "달콤짭짤 윤기 자르르, 손으로 들고 먹는 닭봉",
   "time": 40,
@@ -2093,7 +2093,7 @@
  {
   "id": "kkongchi-kimchi-jjim",
   "name": "꽁치 김치찜",
-  "cat": "조림·찜",
+  "cat": "생선·해물",
   "role": "main",
   "desc": "통조림 하나로 푸짐하게, 뼈째 먹는 칼칼한 김치찜",
   "time": 30,
@@ -2207,7 +2207,7 @@
  {
   "id": "samgyeopsal-kimchi-jjim",
   "name": "삼겹살 김치찜",
-  "cat": "조림·찜",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "길게 찢은 김치에 삼겹살 한 점, 밥이 술술 넘어가요",
   "time": 50,
@@ -2314,7 +2314,7 @@
  {
   "id": "albaechu-daepae-jjim",
   "name": "알배추 대패삼겹 찜",
-  "cat": "조림·찜",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "물 조금에 쪄 낸 달큰한 배추와 고기, 속 편한 한 끼",
   "time": 25,
@@ -2420,7 +2420,7 @@
  {
   "id": "corn-cheese",
   "name": "콘치즈",
-  "cat": "반찬",
+  "cat": "샐러드·간식",
   "role": "side",
   "desc": "톡톡 터지는 옥수수에 치즈가 쭉, 횟집에서 먹던 그 맛",
   "time": 15,
@@ -2701,7 +2701,7 @@
  {
   "id": "dubu-gyeran-buchim",
   "name": "두부 계란 부침",
-  "cat": "전·부침",
+  "cat": "달걀·두부",
   "role": "side",
   "desc": "달걀옷을 입혀 보들보들 고소한 두부 부침",
   "time": 20,

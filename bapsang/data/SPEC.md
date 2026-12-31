@@ -1,4 +1,4 @@
-# Recipe data spec (둘이 밥상)
+# Recipe data spec (오늘 뭐 먹지)
 
 The app is for a couple where the wife is just starting to cook, to save on food costs. Every recipe is for
 **exactly 2 servings**, uses ordinary Korean supermarket ingredients, and must work when followed literally by a
@@ -14,8 +14,8 @@ A JSON array of recipe objects, UTF-8, two-space or one-space indentation as in 
 |---|---|
 | `id` | unique, lowercase romanised words joined by `-` (`dubu-jorim`) |
 | `name` | the dish name as given in your list (you may make it slightly more specific, not longer than 14 characters) |
-| `cat` | `국·찌개` `볶음·구이` `조림·찜` `전·부침` `밥·덮밥` `면·분식` `반찬` `간편식` |
-| `role` | `main` (a meal by itself or with rice), `soup` (국/찌개/탕), `side` (반찬) |
+| `cat` | A main dish, by what people feel like eating: `찌개·탕` `돼지고기` `소고기` `닭·오리` `생선·해물` `두부·달걀·전` `밥·덮밥` `면·분식` `브런치·간편식`. Something to go with it: `국·스프` `나물·무침` `볶음·구이` `조림·찜` `전·부침` `달걀·두부` `김치·절임` `샐러드·간식` |
+| `role` | `main` (a meal by itself or with rice), `soup` (every `국·스프`, and the stews of `찌개·탕`), `side` (every other 반찬) |
 | `desc` | one appetising line, 8–44 characters, no full stop |
 | `time` | total minutes including waiting (marinating, simmering) |
 | `level` | 1 = 왕초보 (cut, then boil or stir-fry), 2 = 쉬움 (some timing or shaping), 3 = 조금 손이 가요 |

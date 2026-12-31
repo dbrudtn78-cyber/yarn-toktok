@@ -2,7 +2,7 @@
  {
   "id": "sogogi-beoseot-jeongol",
   "name": "소고기 버섯전골",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "세 가지 버섯과 불고기가 우러난 달큰한 국물",
   "time": 30,
@@ -49,7 +49,7 @@
  {
   "id": "mandu-jeongol",
   "name": "만두전골",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "냉동 만두로 차리는 얼큰하고 푸짐한 전골",
   "time": 25,
@@ -92,7 +92,7 @@
  {
   "id": "dubu-jeongol",
   "name": "두부전골",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "노릇하게 부친 두부에 칼칼한 국물이 스며들어요",
   "time": 35,
@@ -136,7 +136,7 @@
  {
   "id": "ttukbaegi-bulgogi",
   "name": "뚝배기 불고기",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "달큰한 국물에 당면까지, 밥 말아 먹는 불고기",
   "time": 45,
@@ -178,7 +178,7 @@
  {
   "id": "sukiyaki",
   "name": "스키야키",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "달콤짭짤한 간장 소스에 자작하게 익힌 소고기",
   "time": 35,
@@ -220,7 +220,7 @@
  {
   "id": "shabu-shabu",
   "name": "샤브샤브",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "채소 듬뿍 담가 먹고 칼국수로 마무리하는 외식 메뉴",
   "time": 35,
@@ -262,7 +262,7 @@
  {
   "id": "malatang",
   "name": "마라탕",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "얼얼하고 고소한 국물, 집에서는 재료가 두 배",
   "time": 45,
@@ -305,7 +305,7 @@
  {
   "id": "jjamppong-tang",
   "name": "짬뽕탕",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "냉동 해물 한 봉지로 끓이는 불맛 나는 얼큰 국물",
   "time": 35,
@@ -351,7 +351,7 @@
  {
   "id": "dak-hanmari",
   "name": "닭한마리",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "맑은 닭 국물에 매콤새콤한 양념장, 칼국수까지",
   "time": 80,
@@ -399,7 +399,7 @@
  {
   "id": "gamja-soup",
   "name": "감자스프",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "믹서 없이 포크로 으깨 만드는 포근한 스프",
   "time": 35,
@@ -438,7 +438,7 @@
  {
   "id": "yangsongi-soup",
   "name": "양송이스프",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "잘게 다진 버섯이 씹히는 경양식집 크림 스프",
   "time": 30,
@@ -477,7 +477,7 @@
  {
   "id": "danhobak-soup",
   "name": "단호박스프",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "전자레인지로 익혀 으깨는 달콤한 노란 스프",
   "time": 35,
@@ -514,7 +514,7 @@
  {
   "id": "tomato-yachae-soup",
   "name": "토마토 야채스프",
-  "cat": "국·찌개",
+  "cat": "국·스프",
   "role": "soup",
   "desc": "냉장고 채소를 푹 끓인 새콤하고 가벼운 한 그릇",
   "time": 45,
@@ -554,7 +554,7 @@
  {
   "id": "cream-stew",
   "name": "크림스튜",
-  "cat": "국·찌개",
+  "cat": "찌개·탕",
   "role": "main",
   "desc": "닭고기와 채소를 우유에 폭 끓인 포근한 저녁",
   "time": 45,
@@ -597,7 +597,7 @@
  {
   "id": "kodari-jorim",
   "name": "코다리조림",
-  "cat": "조림·찜",
+  "cat": "생선·해물",
   "role": "main",
   "desc": "쫀득한 코다리와 양념 밴 무, 밥이 술술 들어가요",
   "time": 45,
@@ -642,7 +642,7 @@
  {
   "id": "gajami-jorim",
   "name": "가자미조림",
-  "cat": "조림·찜",
+  "cat": "생선·해물",
   "role": "main",
   "desc": "살이 도톰하고 부드러운 가자미를 간장 양념에 자작하게",
   "time": 35,
@@ -683,7 +683,7 @@
  {
   "id": "dubu-kimchi-jjim",
   "name": "두부 김치찜",
-  "cat": "조림·찜",
+  "cat": "두부·달걀·전",
   "role": "main",
   "desc": "들기름 향 밴 김치로 두부를 싸 먹는 고기 없는 찜",
   "time": 50,
@@ -722,7 +722,7 @@
  {
   "id": "mukeunji-dakjjim",
   "name": "묵은지 닭찜",
-  "cat": "조림·찜",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "푹 익은 묵은지를 쭉 찢어 닭고기에 돌돌 감아 먹어요",
   "time": 65,
@@ -765,7 +765,7 @@
  {
   "id": "ganjang-deunggalbi-jjim",
   "name": "간장 등갈비찜",
-  "cat": "조림·찜",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "맵지 않게 달큰한 간장 양념, 뼈가 쏙 빠지는 등갈비",
   "time": 100,
@@ -810,7 +810,7 @@
  {
   "id": "la-galbi-jjim",
   "name": "LA갈비찜",
-  "cat": "조림·찜",
+  "cat": "소고기",
   "role": "main",
   "desc": "얇은 LA갈비라 한결 빨리 되는 특별한 날 갈비찜",
   "time": 105,
@@ -853,7 +853,7 @@
  {
   "id": "kongnamul-haemuljjim",
   "name": "콩나물 해물찜",
-  "cat": "조림·찜",
+  "cat": "생선·해물",
   "role": "main",
   "desc": "아삭한 콩나물과 탱글한 해물에 매콤 양념 듬뿍",
   "time": 35,
@@ -899,7 +899,7 @@
  {
   "id": "sogogi-mu-jorim",
   "name": "소고기 무조림",
-  "cat": "조림·찜",
+  "cat": "소고기",
   "role": "main",
   "desc": "부드러운 소고기와 간장 국물 머금은 달큰한 무",
   "time": 60,
@@ -1128,7 +1128,7 @@
  {
   "id": "dwaejigogi-chashu",
   "name": "돼지고기 차슈",
-  "cat": "조림·찜",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "간장에 윤기 나게 조린 고기, 덮밥도 라면도 근사하게",
   "time": 105,
@@ -1169,7 +1169,7 @@
  {
   "id": "rose-jjimdak",
   "name": "로제 찜닭",
-  "cat": "조림·찜",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "뼈 없는 닭다리살과 쫄깃한 떡에 매콤한 크림소스",
   "time": 45,

@@ -2,7 +2,7 @@
  {
   "id": "kimchi-jeyuk-bokkeum",
   "name": "김치 제육볶음",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "신김치를 같이 볶아 느끼함 없이 칼칼한 제육",
   "time": 30,
@@ -45,7 +45,7 @@
  {
   "id": "cheese-dakgalbi",
   "name": "치즈 닭갈비",
-  "cat": "볶음·구이",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "쫄깃한 떡과 매콤한 닭을 치즈에 푹 찍어 먹는 재미",
   "time": 45,
@@ -92,7 +92,7 @@
  {
   "id": "daepae-kimchi-bokkeum",
   "name": "대패삼겹 김치볶음",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "얇은 고기라 금방 익는 밥도둑 김치볶음",
   "time": 20,
@@ -131,7 +131,7 @@
  {
   "id": "samgyeopsal-minari-bokkeum",
   "name": "삼겹살 미나리볶음",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "고소한 삼겹살에 향긋한 미나리를 듬뿍 넣은 볶음",
   "time": 20,
@@ -171,7 +171,7 @@
  {
   "id": "dwaeji-gochu-japchae",
   "name": "돼지고기 고추잡채",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "아삭한 피망과 부드러운 고기를 휘리릭 볶은 중식",
   "time": 25,
@@ -215,7 +215,7 @@
  {
   "id": "dwaeji-saenggang-gui",
   "name": "돼지고기 생강구이",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "생강 향 은은한 단짠 소스의 일본식 백반 메뉴",
   "time": 25,
@@ -255,7 +255,7 @@
  {
   "id": "deungsim-donkkaseu",
   "name": "등심 돈까스",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "기름 몇 숟가락으로 바삭하게 굽는 수제 돈까스",
   "time": 40,
@@ -296,7 +296,7 @@
  {
   "id": "chicken-kkaseu",
   "name": "치킨까스",
-  "cat": "볶음·구이",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "에어프라이어로 바삭하게, 달콤한 머스타드 소스까지",
   "time": 35,
@@ -337,7 +337,7 @@
  {
   "id": "tangsuyuk",
   "name": "탕수육",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "팬에 구워 바삭한 고기에 새콤달콤 소스를 듬뿍",
   "time": 50,
@@ -381,7 +381,7 @@
  {
   "id": "kkanpunggi",
   "name": "깐풍기",
-  "cat": "볶음·구이",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "마늘과 고추 향이 확 올라오는 새콤매콤 닭튀김",
   "time": 45,
@@ -428,7 +428,7 @@
  {
   "id": "yuringi",
   "name": "유린기",
-  "cat": "볶음·구이",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "바삭한 닭에 새콤한 간장 소스를 끼얹은 산뜻한 요리",
   "time": 40,
@@ -475,7 +475,7 @@
  {
   "id": "dak-gangjeong",
   "name": "닭강정",
-  "cat": "볶음·구이",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "에어프라이어로 구워 매콤달콤 소스에 버무린 간식",
   "time": 45,
@@ -520,7 +520,7 @@
  {
   "id": "buffalo-wing",
   "name": "버팔로윙",
-  "cat": "볶음·구이",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "새콤매콤한 버터 소스를 입힌 맥주 안주",
   "time": 40,
@@ -562,7 +562,7 @@
  {
   "id": "chicken-cream-steak",
   "name": "치킨 크림 스테이크",
-  "cat": "볶음·구이",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "바삭한 닭다리살에 버섯 크림소스를 끼얹은 외식 메뉴",
   "time": 40,
@@ -606,7 +606,7 @@
  {
   "id": "curry-chicken-gui",
   "name": "카레 치킨구이",
-  "cat": "볶음·구이",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "카레와 요거트에 재워 촉촉하고 향긋한 닭구이",
   "time": 50,
@@ -645,7 +645,7 @@
  {
   "id": "sogogi-gaji-bokkeum",
   "name": "소고기 가지볶음",
-  "cat": "볶음·구이",
+  "cat": "소고기",
   "role": "main",
   "desc": "말랑한 가지와 불고기를 굴소스에 볶은 든든한 반찬",
   "time": 20,
@@ -688,7 +688,7 @@
  {
   "id": "sogogi-maneuljjong-bokkeum",
   "name": "소고기 마늘쫑볶음",
-  "cat": "볶음·구이",
+  "cat": "소고기",
   "role": "main",
   "desc": "아삭한 마늘쫑과 짭짤한 소고기, 도시락에도 딱",
   "time": 25,
@@ -729,7 +729,7 @@
  {
   "id": "sogogi-broccoli-bokkeum",
   "name": "소고기 브로콜리볶음",
-  "cat": "볶음·구이",
+  "cat": "소고기",
   "role": "main",
   "desc": "굴소스 향 가득한 고기와 아삭한 브로콜리 한 접시",
   "time": 25,
@@ -771,7 +771,7 @@
  {
   "id": "sogogi-sukju-bokkeum",
   "name": "소고기 숙주볶음",
-  "cat": "볶음·구이",
+  "cat": "소고기",
   "role": "main",
   "desc": "센불에 빠르게 볶아 아삭함이 살아 있는 볶음",
   "time": 15,
@@ -811,7 +811,7 @@
  {
   "id": "chadol-buchu-bokkeum",
   "name": "차돌박이 부추볶음",
-  "cat": "볶음·구이",
+  "cat": "소고기",
   "role": "main",
   "desc": "고소한 차돌박이에 부추를 듬뿍 넣어 후다닥 볶은 요리",
   "time": 15,
@@ -850,7 +850,7 @@
  {
   "id": "la-galbi-gui",
   "name": "LA갈비구이",
-  "cat": "볶음·구이",
+  "cat": "소고기",
   "role": "main",
   "desc": "달콤짭짤 양념에 재워 팬에 굽는 특별한 날의 갈비",
   "time": 125,
@@ -894,7 +894,7 @@
  {
   "id": "sogogi-steak",
   "name": "소고기 스테이크",
-  "cat": "볶음·구이",
+  "cat": "소고기",
   "role": "main",
   "desc": "마늘 버터를 끼얹어 겉은 바삭 속은 촉촉하게",
   "time": 40,
@@ -932,7 +932,7 @@
  {
   "id": "tteok-galbi",
   "name": "떡갈비",
-  "cat": "볶음·구이",
+  "cat": "소고기",
   "role": "main",
   "desc": "다진 고기를 치대 빚어 달콤한 간장 소스를 바른 구이",
   "time": 35,
@@ -978,7 +978,7 @@
  {
   "id": "doenjang-moksal-gui",
   "name": "된장 목살구이",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "된장에 재워 잡내 없이 구수한 목살 한 접시",
   "time": 45,
@@ -1019,7 +1019,7 @@
  {
   "id": "budae-bokkeum",
   "name": "부대볶음",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "햄과 김치, 라면사리를 한 팬에 볶은 푸짐한 안주",
   "time": 25,
@@ -1062,7 +1062,7 @@
  {
   "id": "bacon-sukju-bokkeum",
   "name": "베이컨 숙주볶음",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "짭짤한 베이컨과 아삭한 숙주를 휘리릭 볶은 요리",
   "time": 15,
@@ -1100,7 +1100,7 @@
  {
   "id": "bacon-paengi-mari",
   "name": "베이컨 팽이말이",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "베이컨에 팽이버섯을 돌돌 말아 구운 한입 안주",
   "time": 30,
@@ -1137,7 +1137,7 @@
  {
   "id": "dakgaseumsal-steak",
   "name": "닭가슴살 스테이크",
-  "cat": "볶음·구이",
+  "cat": "닭·오리",
   "role": "main",
   "desc": "촉촉하게 구워 발사믹 소스를 곁들인 가벼운 한 접시",
   "time": 40,
@@ -1179,7 +1179,7 @@
  {
   "id": "hoegwayuk",
   "name": "회과육",
-  "cat": "볶음·구이",
+  "cat": "돼지고기",
   "role": "main",
   "desc": "삶은 삼겹살을 두반장에 다시 볶은 쓰촨식 고기볶음",
   "time": 70,

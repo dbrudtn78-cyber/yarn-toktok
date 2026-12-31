@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="duri-bapsang-build" content="20260101000000">
-<title>둘이 밥상</title>
-<meta name="claude:search" content="둘이 밥상은 두 사람이 먹을 집밥을 고르고 만드는 요리 앱이에요. 2인분 레시피 가운데 오늘 메뉴를 추천받고, 한 단계씩 넘기는 요리 모드와 타이머로 따라 만들고, 일주일 식단과 장보기 목록, 냉장고 재료 재고를 관리해요. 초록 체크 식탁보 위에 위에서 내려다본 그릇 그림이 놓인 밝은 화면이에요. 레시피 앱, 식단 플래너, 냉장고 재고 관리 앱이라고도 할 수 있어요.">
+<title>오늘 뭐 먹지</title>
+<meta name="claude:search" content="오늘 뭐 먹지는 두 사람이 먹을 집밥을 고르고 만드는 요리 앱이에요. 2인분 레시피를 메인 메뉴와 반찬·국으로 나눠 오늘의 메인을 추천받고, 한 단계씩 넘기는 요리 모드와 타이머로 따라 만들고, 일주일 식단과 장보기 목록, 냉장고 재료 재고를 관리해요. 초록 체크 식탁보 위에 음식 사진과 그릇 그림이 놓인 밝은 화면이에요. 레시피 앱, 식단 플래너, 냉장고 재고 관리 앱이라고도 할 수 있어요.">
 <style>
 @font-face{font-family:"Bagel Fat One";src:url(bagel.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Pretendard;src:url(pretendard.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -55,6 +55,15 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;strok
 .btn.sm{min-height:38px;padding:0 14px;border-radius:12px;font-size:14px}
 .btn.wide{width:100%}
 .btn[disabled]{opacity:.45}
+/* mains on one side, what goes with them on the other */
+.grp{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0;padding:4px;border-radius:18px;background:var(--mint)}
+.grp button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;font:400 18px/1 var(--fd);color:var(--leaf2)}
+.grp button small{font:700 12.5px/1 var(--fb);font-variant-numeric:tabular-nums;opacity:.8}
+.grp button[aria-pressed=true]{background:var(--leaf);color:#fff}
+.gh{font:400 20px/1.2 var(--fd);margin:14px 0 0;grid-column:1/-1}
+.gh:first-child{margin-top:0}
+.gh small{font:600 13px/1 var(--fb);color:var(--ink2);margin-left:3px}
+.sec>h2 button{float:right;min-height:32px;margin:-4px -6px 0 0;padding:0 8px;font:700 13.5px/32px var(--fb);color:var(--leaf2)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:36px;padding:0 14px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}

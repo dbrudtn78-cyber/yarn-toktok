@@ -1,4 +1,4 @@
-# 둘이 밥상 (duri-bapsang)
+# 오늘 뭐 먹지 (duri-bapsang; its first name was 둘이 밥상)
 
 A cooking app for two: recipes for 2 servings, daily picks, a week plan, a shopping list and a fridge stock that
 goes down as dishes are cooked. It lives in this `bapsang/` folder of the yarn-toktok repository but is a separate app
@@ -14,6 +14,10 @@ Reply to the owner in Korean.
   `data/SPEC.md` has the rules for writing them and `python3 tools/check.py` enforces them (build.py runs it).
 - `src/dish.js` draws every dish from its `look` (vessel, base colour, toppings). A new topping needs an entry there,
   in `TOPS` in `tools/check.py` and in `data/SPEC.md`.
+- Every dish has a `cat`: one of `MAIN` (찌개·탕, 돼지고기, …: what decides the meal) or `SIDE` (국·스프, 나물·무침, …: goes
+  with it). The lists are in `src/app.js` and `tools/check.py`. The owner wants the two kept apart: today's pick, the
+  week plan and the ideas on the home screen are mains only; the menu screen has a tab for each; only a search or an
+  ingredient shows both, under two headings.
 - Saved data is one localStorage key, `duri-bapsang-v1`. Keep old saves loading: do not rename recipe ids or
   ingredient names (stock, plans and history refer to them).
 - Fonts (`bagel.woff2`, `pretendard.woff2`) sit beside the page; the app has its own copies inside the APK.

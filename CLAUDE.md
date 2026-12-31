@@ -28,4 +28,4 @@ Hooks the app calls: `window.__save`, `window.__back`, `window.__newVersion`; th
 - Unfolded foldables and tablets (at least 640x600 and nearly square or wider) use a two-panel layout: picture and slots left, spools right. The CSS media query and the `WIDE` query in the script must stay identical. Check both 411x930 and 750x832 after layout changes.
 
 ## The other app in this repository
-`bapsang/` is a separate app (둘이 밥상, a cooking app; package `com.duribapsang.app`) that only shares this repository and the signing key. Its own notes are in `bapsang/CLAUDE.md`. The game's scripts and checks do not touch it, and nothing in it is loaded by the game.
+`bapsang/` is a separate app (오늘 뭐 먹지, formerly 둘이 밥상, a cooking app; package `com.duribapsang.app`) that only shares this repository and the signing key. Its own notes are in `bapsang/CLAUDE.md`. The game's scripts and checks do not touch it, and nothing in it is loaded by the game.
