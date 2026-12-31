@@ -18,12 +18,26 @@ Reply to the owner in Korean.
   ingredient names (stock, plans and history refer to them).
 - Fonts (`bagel.woff2`, `pretendard.woff2`) sit beside the page; the app has its own copies inside the APK.
 
+## Dish photos
+- A dish with an entry in `data/photos.json` (`{"id":{"by":author,"lic":licence,"url":source page}}`) shows a photo:
+  `photo/<id>.webp` (4:3, 800x600 or 640x480) on the big screens and `photo/s/<id>.webp` (240x240) in lists.
+  All others keep the drawing from `src/dish.js`, which is also the fallback when a photo does not load.
+- `build.py` checks that files and credits exist and puts a hash of each photo in the page, so a changed photo is
+  fetched again. The phone loads photos from raw.githubusercontent.com and keeps them for offline use.
+- Only photos whose licence allows it (so far CC BY 2.0 and CC BY-SA 2.0 from Flickr, found through the open YFCC100M
+  and Open Images data). The credit list in the app's "me" screen is a licence condition: never remove it.
+- Look at every photo before adding it, with its original title: it must really be that dish or the same kind of dish.
+  If nothing fits, leave the drawing.
+- Wikimedia Commons refuses automated downloads without a contact in the User-Agent. Ask the owner before giving one.
+
 ## Shipping a change (no new APK)
 1. Edit `src/` or `data/`, then `python3 tools/build.py`.
 2. Commit and push to `main`. Phones fetch `bapsang/index.html` from raw.githubusercontent.com at launch and every
    15 minutes on resume, and take it only if its stamp is later.
+   New or changed photos have to be pushed in the same commit.
 3. Check `https://raw.githubusercontent.com/dbrudtn78-cyber/yarn-toktok/main/bapsang/index.html` shows the new stamp.
-4. Update the preview artifact (slug `9e7b5db9-27b8-471c-9d9a-87e1fb54c396`) with `index.html`.
+4. Update the preview artifact (slug `9e7b5db9-27b8-471c-9d9a-87e1fb54c396`) with the four files that
+   `python3 tools/preview.py <folder>` writes.
 New recipes show up in the app under "새로 들어온 메뉴" for two weeks.
 
 ## What the page can ask of the phone (`window.AndroidApp`, see `MainActivity.Bridge`)
