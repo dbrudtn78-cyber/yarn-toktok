@@ -1,0 +1,45 @@
+# 둘이 밥상 (duri-bapsang)
+
+A cooking app for two: recipes for 2 servings, daily picks, a week plan, a shopping list and a fridge stock that
+goes down as dishes are cooked. It lives in this `bapsang/` folder of the yarn-toktok repository but is a separate app
+(package `com.duribapsang.app`, its own Android project in `bapsang/android`). Nothing here is shared with the game.
+
+Reply to the owner in Korean.
+
+## How it is put together
+- `index.html` is BUILT, never edited by hand: `python3 tools/build.py` inlines `src/dish.js`, `src/app.js` and all
+  recipe data into `src/app.html` and stamps `<meta name="duri-bapsang-build">`. The page must start with
+  `<!DOCTYPE html>`, end with `</html>` and keep `<script id="data"`: the phone app refuses anything else.
+- `data/ingredients.json` is the dictionary (unit, usual pack, fridge days). `data/recipes/*.json` are the recipes;
+  `data/SPEC.md` has the rules for writing them and `python3 tools/check.py` enforces them (build.py runs it).
+- `src/dish.js` draws every dish from its `look` (vessel, base colour, toppings). A new topping needs an entry there,
+  in `TOPS` in `tools/check.py` and in `data/SPEC.md`.
+- Saved data is one localStorage key, `duri-bapsang-v1`. Keep old saves loading: do not rename recipe ids or
+  ingredient names (stock, plans and history refer to them).
+- Fonts (`bagel.woff2`, `pretendard.woff2`) sit beside the page; the app has its own copies inside the APK.
+
+## Shipping a change (no new APK)
+1. Edit `src/` or `data/`, then `python3 tools/build.py`.
+2. Commit and push to `main`. Phones fetch `bapsang/index.html` from raw.githubusercontent.com at launch and every
+   15 minutes on resume, and take it only if its stamp is later.
+3. Check `https://raw.githubusercontent.com/dbrudtn78-cyber/yarn-toktok/main/bapsang/index.html` shows the new stamp.
+4. Update the preview artifact (slug `9e7b5db9-27b8-471c-9d9a-87e1fb54c396`) with `index.html`.
+New recipes show up in the app under "새로 들어온 메뉴" for two weeks.
+
+## What the page can ask of the phone (`window.AndroidApp`, see `MainActivity.Bridge`)
+`level()`, `vibrate(ms)`, `keepAwake(bool)`, `share(text)`, `openUrl(url)`, `setTimer(seconds,label)` (clock app),
+`alarm(seconds,label)` / `cancelAlarm()` / `notifyAllowed()` (the cooking timer rings by notification when the app is
+not on screen). The page also defines `window.__back()`, `window.__save()` and `window.__newVersion()` for the app.
+Requests to other https sites are allowed, so a later page can embed a video without a new APK. Anything that needs
+a new bridge method needs a new APK, which the owner wants to avoid: check `AndroidApp.level()` before relying on one.
+
+## Building the APK
+- `python3 tools/build.py && cd android && python3 tools/build_assets.py && gradle assembleRelease`
+  (AGP 8.13, compileSdk 36, JDK 17+). Signed with the same key as the game: `android/keystore/` (never commit).
+- Bump `versionCode`/`versionName` in `android/app/build.gradle.kts`.
+- Copy the APK to `get/duri-bapsang.apk` and push: the install link is
+  `https://raw.githubusercontent.com/dbrudtn78-cyber/yarn-toktok/main/bapsang/get/duri-bapsang.apk`.
+- `android/gradle.properties` lists two update addresses. The first is a repository of its own
+  (`dbrudtn78-cyber/duri-bapsang`) that does not exist yet; if the owner creates it, publish `index.html` at its root
+  and phones move over by themselves.
+- Icon sources are `android/icon/*.svg`; re-render with `android/tools/render_icon.js` and convert to WebP.

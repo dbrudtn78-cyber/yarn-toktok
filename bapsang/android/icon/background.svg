@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- green gingham tablecloth -->
+  <rect width="108" height="108" fill="#1F6B47"/>
+  <g fill="#124A31" opacity=".6">
+    <rect x="0" y="0" width="108" height="13.5"/><rect x="0" y="27" width="108" height="13.5"/><rect x="0" y="54" width="108" height="13.5"/><rect x="0" y="81" width="108" height="13.5"/>
+    <rect x="0" y="0" width="13.5" height="108"/><rect x="27" y="0" width="13.5" height="108"/><rect x="54" y="0" width="13.5" height="108"/><rect x="81" y="0" width="13.5" height="108"/>
+  </g>
+</svg>

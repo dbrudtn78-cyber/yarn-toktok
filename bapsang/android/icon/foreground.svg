@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- a bowl of rice for two, seen from above: one fried egg with two yolks. Everything stays inside the 66dp safe zone. -->
+  <defs>
+    <radialGradient id="rim" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E4E9E2"/></radialGradient>
+    <radialGradient id="yolk" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#FFE07A"/><stop offset=".55" stop-color="#FFC83A"/><stop offset="1" stop-color="#F2A318"/></radialGradient>
+  </defs>
+  <g transform="translate(54 54) scale(.86) translate(-54 -54)">
+  <ellipse cx="55.5" cy="57.5" rx="31" ry="30.5" fill="#0C2E1E" opacity=".32"/>
+  <circle cx="54" cy="54" r="30" fill="url(#rim)"/>
+  <circle cx="54" cy="54" r="26.2" fill="none" stroke="#7FA6C9" stroke-width="1.1" opacity=".8"/>
+  <circle cx="54" cy="54" r="23.5" fill="#F7F2E6"/>
+  <circle cx="54" cy="54" r="23.5" fill="none" stroke="#D9D2BE" stroke-width="1"/>
+  <g fill="#fff" stroke="#E3DCC8" stroke-width=".4">
+    <ellipse cx="38" cy="47" rx="2.2" ry="1.2" transform="rotate(-30 38 47)"/><ellipse cx="41" cy="65" rx="2.2" ry="1.2" transform="rotate(40 41 65)"/><ellipse cx="70" cy="62" rx="2.2" ry="1.2" transform="rotate(-50 70 62)"/><ellipse cx="68" cy="43" rx="2.2" ry="1.2" transform="rotate(20 68 43)"/><ellipse cx="54" cy="72" rx="2.2" ry="1.2" transform="rotate(8 54 72)"/><ellipse cx="52" cy="35" rx="2.2" ry="1.2" transform="rotate(-12 52 35)"/>
+  </g>
+  <path d="M54 37.5c6-3.5 15-.5 16.5 6.5 1 4.5 4.5 6.5 3.5 12-1.2 6.5-7.5 10.5-13 9.5-4.5-.8-6.5 2.5-11.5 1.5-6-1.2-10.5-6.5-10-12.5.4-4.5-1-7.5 2-11.5 3.2-4.2 8-3 12.5-5.5z" fill="#fff" stroke="#E9E2CF" stroke-width=".8"/>
+  <circle cx="47.5" cy="54.5" r="7.2" fill="url(#yolk)"/>
+  <circle cx="61.5" cy="50.5" r="7.2" fill="url(#yolk)"/>
+  <ellipse cx="45.2" cy="52" rx="2.2" ry="1.4" fill="#fff" opacity=".75" transform="rotate(-30 45.2 52)"/>
+  <ellipse cx="59.2" cy="48" rx="2.2" ry="1.4" fill="#fff" opacity=".75" transform="rotate(-30 59.2 48)"/>
+  <g fill="none" stroke="#3E9A52" stroke-width="1.5">
+    <circle cx="66" cy="65" r="1.9"/><circle cx="40.5" cy="42.5" r="1.9"/><circle cx="57" cy="66.5" r="1.7"/>
+  </g>
+  </g>
+</svg>
