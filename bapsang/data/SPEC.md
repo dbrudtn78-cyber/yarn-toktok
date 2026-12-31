@@ -88,7 +88,8 @@ The app draws every dish from above, in its vessel, from `look`:
   scallion sesame flake(고춧가루) chili-red chili-green tofu egg(풀어 익힌 달걀/지단) egg-fried egg-half(삶은 달걀 반쪽) egg-roll
   kimchi meat(돼지·소고기) chicken ham(햄·스팸·베이컨·소시지) mushroom zucchini carrot onion potato cabbage greens(잎채소·나물)
   sprout(콩나물·숙주) cucumber radish tomato corn noodle rice tteok fishcake shrimp squid clam fish(whole grilled fish) salmon(slices) seaweed(김) miyeok cheese butter
-  dumpling gimbap toast jeon(부침개) cutlet(돈까스) steak sauce-red sauce-white sauce-brown
+  dumpling gimbap toast jeon(부침개) cutlet(돈까스) steak wrap(또띠아롤·월남쌈) mussel(홍합)
+  riceball(주먹밥·무스비) skewer(꼬치) pancake(핫케이크) avocado broccoli pineapple sauce-red sauce-white sauce-brown
 
 ## Check your work
 

@@ -3,7 +3,7 @@ stamped with the build time (the app only takes a page whose stamp is later than
 
   python3 tools/build.py            check the recipes, build, stamp
   python3 tools/build.py --only 00  build with only the recipe files whose name starts with 00 (for quick UI work)"""
-import datetime, glob, json, os, re, subprocess, sys
+import datetime, glob, hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
@@ -26,7 +26,19 @@ used = {i["n"] for r in recipes for i in r["ing"] + r["sauce"]}
 missing = used - ing.keys()
 assert not missing, f"ingredients not in the dictionary: {missing}"
 
-data = json.dumps({"ing": ing, "recipes": recipes}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+# photos: data/photos.json says whose photo it is and under which licence; photo/<id>.webp (800x600) and photo/s/<id>.webp (240x240)
+# are the files. A recipe without one keeps its drawing. r.p is a content hash, so a replaced photo is fetched again.
+credits, pj = [], os.path.join(ROOT, "data/photos.json")
+photos = json.load(open(pj, encoding="utf-8")) if os.path.exists(pj) else {}
+for r in recipes:
+    m, f = photos.get(r["id"]), os.path.join(ROOT, "photo", r["id"] + ".webp")
+    if not m:
+        continue
+    assert os.path.exists(f) and os.path.exists(os.path.join(ROOT, "photo/s", r["id"] + ".webp")), f"photo files missing: {r['id']}"
+    assert m["by"] and m["lic"] and m["url"].startswith("https://"), f"photo credit incomplete: {r['id']}"
+    r["p"] = hashlib.sha1(open(f, "rb").read()).hexdigest()[:6]
+    credits.append([r["id"], m["by"], m["lic"], m["url"]])
+data = json.dumps({"ing": ing, "recipes": recipes, "credits": credits}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 html = rd("src/app.html")
 for name in ("dish.js", "app.js"):
     mark = f"/*JS:{name}*/"
@@ -39,4 +51,4 @@ html, n = re.subn(r'(<meta name="duri-bapsang-build" content=")\d{14}(">)', r"\g
 assert n == 1, "build stamp not found"
 assert html.startswith("<!DOCTYPE html>") and html.rstrip().endswith("</html>")
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
-print(f"build {now}: {len(recipes)} recipes, {len(ing)} ingredients, {len(html) // 1024} KB")
+print(f"build {now}: {len(recipes)} recipes ({len(credits)} with photos), {len(ing)} ingredients, {len(html) // 1024} KB")

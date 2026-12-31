@@ -19,7 +19,8 @@ TOPS = ["salmon", "scallion", "sesame", "flake", "chili-red", "chili-green", "to
         "kimchi", "meat", "chicken", "ham", "mushroom", "zucchini", "carrot", "onion", "potato", "cabbage", "greens",
         "sprout", "cucumber", "radish", "tomato", "corn", "noodle", "rice", "tteok", "fishcake", "shrimp", "squid",
         "clam", "fish", "seaweed", "miyeok", "cheese", "butter", "dumpling", "gimbap", "toast", "jeon", "cutlet",
-        "steak", "sauce-red", "sauce-white", "sauce-brown"]
+        "steak", "wrap", "mussel", "riceball", "skewer", "pancake", "avocado", "broccoli", "pineapple",
+        "sauce-red", "sauce-white", "sauce-brown"]
 GROUPS = ["채소", "고기", "해산물", "달걀·유제품", "두부·콩", "가공식품", "면·떡", "양념"]
 KEYS = {"id", "name", "cat", "role", "desc", "time", "level", "cost", "spicy", "tools", "tags", "ing", "sauce", "steps",
         "tip", "keep", "yt", "look"}

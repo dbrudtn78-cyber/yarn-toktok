@@ -52,7 +52,7 @@ function load(){
   for(const n in st.stock)if(!ING[n]||!ING[n].u)delete st.stock[n];
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-const ui={tab:'home',detail:null,me:false,cook:null,modal:null,q:'',cat:'',f:{},sort:'rec',pick:null,shuf:0,seen:[],pOpen:false,swap:false};
+const ui={tab:'home',detail:null,me:false,cook:null,modal:null,q:'',cat:'',f:{},sort:'rec',pick:null,shuf:0,seen:[],pOpen:false,swap:false,lim:40,rest:[]};
 
 /* ---------- ingredients, stock ---------- */
 const items=r=>[...r.ing,...r.sauce];
@@ -75,7 +75,7 @@ const lastCooked=id=>{const c=st.cooked.find(x=>x.id===id);return c?(Date.now()-
 const isNew=r=>st.news&&st.news.ids.includes(r.id);
 const stocked=()=>Object.keys(st.stock).length>0;
 /* enough for a dinner on its own: a main dish, or a hearty stew (a light soup like 계란국 is something to add, not the meal) */
-const meal=r=>r.role==='main'||r.role==='soup'&&/(찌개|짜글이|떡국|만둣국|곰탕|전골|나베)$/.test(r.name);
+const meal=r=>r.role==='main'||r.role==='soup'&&/(찌개|짜글이|떡국|만둣국|곰탕|전골|나베|들깨탕)$/.test(r.name);
 const keyIng=r=>(r.ing.find(i=>ING[i.n]&&!ING[i.n].base)||{}).n;
 
 /* ---------- shopping ---------- */
@@ -103,7 +103,7 @@ function autoFill(){
   planned().forEach(r=>{keys[keyIng(r)]=1});
   for(const d of week()){const k=dkey(d);if((st.plan[k]||[]).length){prev=BYID[st.plan[k][0]]?BYID[st.plan[k][0]].cat:'';continue}
     let best=null,bs=-1e9;
-    for(const r of RECIPES){if(!meal(r)||r.cat==='간편식'||!okFor(r)||used.has(r.id))continue;
+    for(const r of RECIPES){if(!meal(r)||r.cat==='간편식'||/죽$/.test(r.name)||!okFor(r)||used.has(r.id))continue;
       let s=rnd(seed+r.id)+cover(r,virt).ratio*.9-r.cost/40000-(r.level-1)*.1;
       if(r.cat===prev)s-=.7;s-=(cats[r.cat]||0)*.35+(keys[keyIng(r)]||0)*.9;const lc=lastCooked(r.id);if(lc<7)s-=1.5;
       if(s>bs){bs=s;best=r}}
@@ -117,7 +117,18 @@ function autoFill(){
 
 /* ---------- small pieces of markup ---------- */
 const tint=r=>'t'+CATS.indexOf(r.cat)%4;
-const art=r=>`<span class="art ${tint(r)}">${Dish.svg(r.look,r.id)}</span>`;
+/* a real photo where there is one (r.p, set by the build), else the drawing. Photos sit beside the page; inside the phone app,
+   which carries only the page and fonts, they come from GitHub and the ones already seen are kept for offline use. */
+const PH=window.AndroidApp?'https://raw.githubusercontent.com/dbrudtn78-cyber/yarn-toktok/main/bapsang/photo/':'photo/';
+const pic=(r,big)=>r.p?`<img class="ph" data-ph="${r.id}" src="${PH}${big?'':'s/'}${r.id}.webp?v=${r.p}" alt="" loading="${big?'eager':'lazy'}" decoding="async"${window.AndroidApp?' crossorigin="anonymous"':''}>`:Dish.svg(r.look,r.id);
+const art=r=>`<span class="art ${tint(r)}${r.p?' hasph':''}">${pic(r)}</span>`;
+const pstore=()=>window.AndroidApp&&window.caches?caches.open('bapsang-photo').catch(()=>null):Promise.resolve(null);
+document.addEventListener('load',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.ph||!t.src.startsWith('https://raw.'))return;const u=t.src;
+  pstore().then(async c=>{if(!c||await c.match(u))return;const q=await fetch(u);if(q.ok){await c.delete(u,{ignoreSearch:true});await c.put(u,q)}}).catch(()=>{})},true);
+document.addEventListener('error',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.ph)return;const rr=BYID[t.dataset.ph],u=t.src;
+  const draw=()=>{if(!t.isConnected)return;const h=t.closest('.hasph');if(h)h.classList.remove('hasph');t.outerHTML=Dish.svg(rr.look,rr.id)};
+  if(t.dataset.off||u.startsWith('blob:'))return draw();t.dataset.off=1;
+  pstore().then(c=>c&&c.match(u)).then(q=>q?q.blob():null).then(b=>{if(b)t.src=URL.createObjectURL(b);else draw()}).catch(draw)},true);
 function sbadge(r,c){if(!stocked())return'';c=c||cover(r);return c.ready?`<span class="badge go">재료 다 있어요</span>`:c.ok?`<span class="badge">재료 ${c.ok}/${c.need}</span>`:''}
 const mini=r=>`<button class="mini" data-a="open" data-id="${r.id}">${art(r)}<b>${esc(r.name)}</b><small>${mins(r.time)} · ${won(r.cost)}</small>${sbadge(r)}</button>`;
 function row(r){const c=cover(r);return`<button class="row" data-a="${ui.pick?'pickadd':'open'}" data-id="${r.id}">${art(r)}<span class="tx"><span class="nm"><b>${esc(r.name)}</b><i></i><span class="num">${r.cost.toLocaleString('ko-KR')}원</span></span><span class="mt"><span>${mins(r.time)}</span><span>${LEVEL[r.level]}</span>${r.spicy>=2?'<span class="hv">'+SPICY[r.spicy]+'</span>':''}${sbadge(r,c)}${isNew(r)?'<span class="badge new">새 메뉴</span>':''}${st.fav[r.id]?'<span class="badge no">찜</span>':''}</span></span></button>`}
@@ -128,7 +139,7 @@ function heroPick(){
   const k=dkey(today()),pl=(st.plan[k]||[]).map(i=>BYID[i]).filter(Boolean);
   if(pl.length&&!ui.shuf)return{r:pl.find(r=>r.role!=='side')||pl[0],planned:true};
   const hr=new Date().getHours(),has=Object.keys(st.stock).length>=3,ur=urgent();let best=null,bs=-1e9;
-  for(const r of RECIPES){if(!meal(r)||!okFor(r)||ui.seen.includes(r.id))continue;
+  for(const r of RECIPES){if(!meal(r)||/죽$/.test(r.name)||!okFor(r)||ui.seen.includes(r.id))continue;
     let s=rnd(k+'#'+ui.shuf+'#'+r.id)-r.cost/50000-(r.level-1)*.08-(r.time>45?.2:0);if(has)s+=cover(r).ratio*.7;
     if(ur.length&&r.ing.some(i=>ur.includes(i.n)))s+=.35;
     const lc=lastCooked(r.id);if(lc<5)s-=2;else if(lc<14)s-=.5;
@@ -141,7 +152,7 @@ function vHome(){
   let s=top('둘이 밥상',`${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`,`<button class="rnd" data-a="me" aria-label="찜한 메뉴와 설정">${ic('user')}</button>`);
   if(ui.newVer)s+=`<div class="note">새 메뉴와 고친 내용이 도착했어요<button class="btn sm" data-a="reload">지금 적용</button></div>`;
   s+=`<section class="hero${ui.swap?' swap':''}"><span class="eb">${h.planned?'오늘 식단':'오늘의 밥상'} · 2인분</span>
-   <div class="set">${SUJEO(0)}<button class="dishbtn" data-a="open" data-id="${r.id}" aria-label="${esc(r.name)} 레시피 보기">${Dish.svg(r.look,r.id)}</button>${SUJEO(1)}</div>
+   <div class="set">${SUJEO(0)}<button class="dishbtn" data-a="open" data-id="${r.id}" aria-label="${esc(r.name)} 레시피 보기">${pic(r,1)}</button>${SUJEO(1)}</div>
    <h2>${esc(r.name)}</h2><p class="d">${esc(r.desc)}</p>
    <div class="m"><span>${ic('clock')}${mins(r.time)}</span><span>${LEVEL[r.level]}</span><span>${won(r.cost)}</span></div>
    <div class="acts"><button class="btn yolk" data-a="open" data-id="${r.id}">레시피 보기</button><button class="btn ghost" data-a="shuffle">${ic('shuffle')}다른 메뉴</button></div></section>`;
@@ -169,16 +180,22 @@ function menuList(){
   const q=ui.q.trim(),f=ui.f,k=dkey(today());
   const a=RECIPES.filter(r=>okFor(r)&&(!ui.cat||r.cat===ui.cat)&&(!f.t15||r.time<=15)&&(!f.t30||r.time<=30)&&(!f.easy||r.level===1)&&(!f.cheap||r.cost<=5000)&&(!f.mild||r.spicy===0)
     &&(!f.soup||r.tags.includes('국물'))&&(!f.one||r.tags.includes('한그릇'))&&(!f.fav||st.fav[r.id])&&(!f.ing||items(r).some(i=>i.n===f.ing))
-    &&(!q||r.name.includes(q)||r.cat.includes(q)||r.tags.some(t=>t.includes(q))||items(r).some(i=>i.n.includes(q))));
+    &&(!q||r.name.replace(/\s/g,'').includes(q.replace(/\s/g,''))||r.cat.includes(q)||r.tags.some(t=>t.includes(q))||items(r).some(i=>i.n.includes(q))));
   const cv=new Map(a.map(r=>[r,cover(r)]));
   if(ui.sort==='time')a.sort((x,y)=>x.time-y.time||x.cost-y.cost);
   else if(ui.sort==='cost')a.sort((x,y)=>x.cost-y.cost||x.time-y.time);
   else if(ui.sort==='stock')a.sort((x,y)=>cv.get(y).ratio-cv.get(x).ratio||cv.get(x).lack.length-cv.get(y).lack.length||rnd(k+x.id)-rnd(k+y.id));
   else a.sort((x,y)=>rnd(k+x.id)-rnd(k+y.id));
+  // when searching, a dish of that very name comes first, then names that contain it, then dishes that only use it
+  if(q){const z=q.replace(/\s/g,''),rk=r=>{const n=r.name.replace(/\s/g,'');return n===z?0:n.startsWith(z)||n.endsWith(z)?1:n.includes(z)?2:3};a.sort((x,y)=>rk(x)-rk(y))}
   return a;
 }
 function mlist(){const a=menuList();return`<div class="bar"><span>${a.length}개</span><select id="sort" aria-label="정렬"><option value="rec">오늘의 순서</option><option value="stock">있는 재료 많은 순</option><option value="time">빨리 되는 순</option><option value="cost">싼 순</option></select></div>`
-  +(a.length?`<div class="list">${a.map(row).join('')}</div>`:`<div class="empty"><b>맞는 메뉴가 없어요</b>조건을 하나 풀어 보세요.<button class="btn soft sm" data-a="clearf">조건 지우기</button></div>`)}
+  +(a.length?`<div class="list">${(ui.rest=a).slice(0,ui.lim).map(row).join('')}</div>`:`<div class="empty"><b>맞는 메뉴가 없어요</b>조건을 하나 풀어 보세요.<button class="btn soft sm" data-a="clearf">조건 지우기</button></div>`)}
+/* hundreds of rows would make every tap slow: draw a screenful or two and add more as the list is scrolled */
+const PAGE=40;
+function moreRows(){const v=$('view'),l=document.querySelector('#mlist .list');if(ui.tab!=='menu'||!l||ui.lim>=ui.rest.length||v.scrollTop+v.clientHeight<v.scrollHeight-900)return;
+  l.insertAdjacentHTML('beforeend',ui.rest.slice(ui.lim,ui.lim+PAGE).map(row).join(''));ui.lim+=PAGE}
 function vMenu(){
   const f=ui.f;let s=top('메뉴판');
   if(ui.pick){const d=new Date(ui.pick+'T00:00');s+=`<div class="note">${d.getMonth()+1}월 ${d.getDate()}일 식단에 넣을 메뉴를 골라요<button class="btn sm line" data-a="pickx">취소</button></div>`}
@@ -208,8 +225,8 @@ function pairs(r){
 function vDetail(){
   const r=BYID[ui.detail],c=cover(r),fav=!!st.fav[r.id],n=c.lack.length+c.plack.length;
   const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(r.yt+' 레시피');
-  let s=`<div class="sc"><div class="dh ${tint(r)}"><div class="nav"><button class="rnd" data-a="closed" aria-label="뒤로">${ic('back')}</button><button class="rnd" data-a="fav" data-id="${r.id}" aria-pressed="${fav}" aria-label="찜하기" style="${fav?'color:var(--chili)':''}"><svg class="ic" viewBox="0 0 24 24"${fav?' style="fill:currentColor"':''}>${I.heart}</svg></button></div>
-   <span class="big">${Dish.svg(r.look,r.id)}</span><h1>${esc(r.name)}</h1><p>${esc(r.desc)}</p></div>
+  let s=`<div class="sc"><div class="dh ${tint(r)}${r.p?' hasph':''}"><div class="nav"><button class="rnd" data-a="closed" aria-label="뒤로">${ic('back')}</button><button class="rnd" data-a="fav" data-id="${r.id}" aria-pressed="${fav}" aria-label="찜하기" style="${fav?'color:var(--chili)':''}"><svg class="ic" viewBox="0 0 24 24"${fav?' style="fill:currentColor"':''}>${I.heart}</svg></button></div>
+   <span class="big">${pic(r,1)}</span><h1>${esc(r.name)}</h1><p>${esc(r.desc)}</p></div>
    <div class="facts"><div class="fact"><small>시간</small><b>${mins(r.time)}</b></div><div class="fact"><small>난이도</small><b>${LEVEL[r.level]}</b></div><div class="fact"><small>재료비</small><b class="num">${r.cost.toLocaleString('ko-KR')}원</b></div><div class="fact"><small>맵기</small><b>${SPICY[r.spicy].replace('해요','').replace('워요','움')}</b></div></div>
    <div class="quick"><a class="btn yt" href="${yt}" target="_blank" rel="noopener" data-a="yt">${ic('yt')}영상 보기</a><button class="btn line" data-a="toplan" data-id="${r.id}">${ic('plan')}식단에</button><button class="btn line" data-a="lack" data-id="${r.id}">${ic('cart')}장보기</button></div>
    <div class="cols"><div><div class="blk"><h2>재료 <small>2인분</small></h2><div class="ings">${r.ing.map(ingRow).join('')}</div></div>
@@ -227,7 +244,7 @@ function mentioned(r,t){return items(r).filter(it=>{const w=[it.n],p=it.n.split(
 function vCook(){
   const r=BYID[ui.cook.id],n=r.steps.length,i=ui.cook.i;
   let s=`<div class="hd"><button class="rnd" data-a="cookx" aria-label="요리 그만하기">${ic('x')}</button><b>${esc(r.name)}</b><button class="rnd" data-a="cooking" aria-label="재료 다시 보기">${ic('menu')}</button></div><div class="pg">${r.steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
-  if(i>=n)return s+`<div class="body"><div class="fin">${Dish.svg(r.look,r.id)}<h2>완성이에요!</h2><p style="font-size:17px;font-weight:600">둘이서 맛있게 드세요.</p></div></div><div class="ft"><button class="btn prev" data-a="cprev">이전</button><button class="btn yolk" data-a="cdone">다 만들었어요</button></div>`;
+  if(i>=n)return s+`<div class="body"><div class="fin">${pic(r,1)}<h2>완성이에요!</h2><p style="font-size:17px;font-weight:600">둘이서 맛있게 드세요.</p></div></div><div class="ft"><button class="btn prev" data-a="cprev">이전</button><button class="btn yolk" data-a="cdone">다 만들었어요</button></div>`;
   const p=r.steps[i],m=mentioned(r,p.t);
   s+=`<div class="body"><div class="no">${i+1} / ${n} 단계</div><div class="tx">${esc(p.t)}</div>${p.tip?`<div class="tipl">${esc(p.tip)}</div>`:''}`;
   if(p.timer)s+=`<button class="timer" data-a="timer" data-id="${r.id}" data-i="${i}" data-tw="${r.id}|${i}"><span class="ring"><span>${ic('clock')}</span></span><span><span class="t num">${clock(p.timer)}</span><small>눌러서 타이머 시작</small></span></button>`;
@@ -290,6 +307,8 @@ function vMe(){
    ${['에어프라이어','전자레인지','밥솥'].map(t=>`<div class="setrow"><span>${t}<small>없으면 꺼 주세요</small></span><button class="sw" role="switch" data-a="tool" data-t="${t}" aria-checked="${!st.noTool[t]}" aria-label="${t} 있음"></button></div>`).join('')}
    <div class="setrow col"><span>못 먹거나 싫어하는 재료<small>들어간 메뉴는 추천하지 않아요</small></span><div class="pchips">${st.avoid.map(n=>`<button class="chip" data-a="avoidx" data-n="${esc(n)}" aria-pressed="true">${esc(n)} ✕</button>`).join('')}<button class="chip" data-a="avoid">${ic('plus')}재료 추가</button></div></div>
   </div></section>`;
+  const cr=DATA.credits||[];
+  if(cr.length)s+=`<section class="sec"><button class="fold" data-a="cfold" aria-expanded="${!!ui.cOpen}">사진 출처 ${cr.length}장<small>${ui.cOpen?'접기':'펼치기'}</small></button>${ui.cOpen?`<div class="cred">${cr.map(c=>`<a href="${esc(c[3])}" target="_blank" rel="noopener" data-a="yt"><b>${esc(BYID[c[0]].name)}</b> ${esc(c[1])} · ${esc(c[2])}</a>`).join('')}</div><p class="fine">사진은 크기에 맞게 잘라 썼어요.</p>`:''}</section>`;
   return s+`<p class="fine">메뉴 ${RECIPES.length}개 · 버전 ${BUILD.slice(2,8)}-${BUILD.slice(8,12)}<br>재료비와 보관 기간은 대략적인 값이에요.<br><button data-a="reset" style="text-decoration:underline;margin-top:8px">기록 전부 지우기</button></p></div>`;
 }
 
@@ -312,12 +331,12 @@ function vModal(){
   if(m.t==='confirm')return`<div class="sh">${hd(esc(m.title))}<div class="sc"><p>${esc(m.text)}</p></div><div class="ft"><button class="btn line" data-a="mclose">취소</button><button class="btn" data-a="cyes">${esc(m.yes)}</button></div></div>`;
   return'';
 }
-const pickList=(a,m)=>a.length?a.slice(0,80).map(n=>`<button data-a="pickn" data-n="${esc(n)}">${esc(n)}<small>${m.avoid?ING[n].c:st.stock[n]?'지금 '+num(st.stock[n].amt)+ING[n].u:ING[n].c}</small></button>`).join(''):'<p class="hint">그런 재료는 목록에 없어요.</p>';
+const pickList=(a,m)=>a.length?a.map(n=>`<button data-a="pickn" data-n="${esc(n)}">${esc(n)}<small>${m.avoid?ING[n].c:st.stock[n]?'지금 '+num(st.stock[n].amt)+ING[n].u:ING[n].c}</small></button>`).join(''):'<p class="hint">그런 재료는 목록에 없어요.</p>';
 
 /* ---------- drawing ---------- */
 const TABS=[['home','오늘','home'],['menu','메뉴','menu'],['plan','식단','plan'],['shop','장보기','cart'],['fridge','냉장고','fridge']];
 function render(keep){
-  const v=$('view'),y=v.scrollTop;
+  const v=$('view'),y=v.scrollTop;if(!keep)ui.lim=PAGE;
   v.innerHTML={home:vHome,menu:vMenu,plan:vPlan,shop:vShop,fridge:vFridge}[ui.tab]();
   v.scrollTop=keep?y:0;
   const n=st.shop.filter(x=>!x.done).length;
@@ -421,6 +440,7 @@ const A={
    ui.modal=null;go(true)},
  mdel(){const n=ui.modal.n,o=st.stock[n];delete st.stock[n];ui.modal=null;toast(n+'을(를) 뺐어요',()=>{st.stock[n]=o});go(true)},
  mclose(){if(ui.modal&&ui.modal.t==='alarm')return A.alarmok();ui.modal=null;go(true)},
+ cfold(){ui.cOpen=!ui.cOpen;go(true)},
  pfold(){ui.pOpen=!ui.pOpen;go(true)},
  spicy(e){st.maxSpicy=+e.dataset.v;go(true)},tool(e){const t=e.dataset.t;if(st.noTool[t])delete st.noTool[t];else st.noTool[t]=1;go(true)},
  reset(){ui.modal={t:'confirm',title:'기록을 전부 지울까요?',text:'찜, 식단, 장보기, 냉장고 재고, 만들어 본 기록이 모두 사라져요.',yes:'전부 지우기',fn:()=>{const k=st.known;st=fresh();st.known=k;ui.me=false;ui.tab='home';toast('처음 상태로 돌아갔어요')}};go(true)},
@@ -443,10 +463,11 @@ const A={
 };
 document.addEventListener('click',ev=>{const e=ev.target.closest('[data-a]');if(!e){if(ev.target.id==='modal')A.mclose();return}const f=A[e.dataset.a];if(f)f(e,ev)});
 document.addEventListener('input',ev=>{const t=ev.target;
-  if(t.id==='q'){ui.q=t.value;$('mlist').innerHTML=mlist();$('sort').value=ui.sort}
+  if(t.id==='q'){ui.q=t.value;ui.lim=PAGE;$('mlist').innerHTML=mlist();$('sort').value=ui.sort}
   else if(t.id==='pq'){const m=ui.modal;m.q=t.value;const q=m.q.trim();$('plist').innerHTML=pickList(Object.keys(ING).filter(n=>(m.pantry?!ING[n].base:ING[n].u)&&(!q||n.includes(q))&&!(m.avoid&&st.avoid.includes(n))).sort((x,y)=>(q?(x.startsWith(q)?0:1)-(y.startsWith(q)?0:1):0)||GROUPS.indexOf(ING[x].c)-GROUPS.indexOf(ING[y].c)||x.localeCompare(y,'ko')),m)}
   else if(t.id==='amtin'&&ui.modal)ui.modal.v=parseFloat(t.value)||0});
-document.addEventListener('change',ev=>{if(ev.target.id==='sort'){ui.sort=ev.target.value;$('mlist').innerHTML=mlist();$('sort').value=ui.sort}});
+$('view').addEventListener('scroll',moreRows,{passive:true});
+document.addEventListener('change',ev=>{if(ev.target.id==='sort'){ui.sort=ev.target.value;ui.lim=PAGE;$('mlist').innerHTML=mlist();$('sort').value=ui.sort}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='shopin')A.shopadd();if(ev.key==='Enter'&&ev.target.id==='amtin')A.msave();if(ev.key==='Escape')window.__back()});
 /* the Android app calls these: back button, and before it goes to the background */
 window.__back=()=>{if(ui.modal){A.mclose();return true}if(ui.cook){A.cookx();return true}if(ui.detail){A.closed();return true}if(ui.me){A.mex();return true}if(ui.tab!=='home'){ui.tab='home';ui.pick=null;go();return true}return false};
