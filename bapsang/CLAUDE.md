@@ -31,7 +31,9 @@ Reply to the owner in Korean.
 - Only photos whose licence allows it: CC BY, CC BY-SA, CC0 or public domain, so far from Flickr (found through the open
   YFCC100M and Open Images data) and Wikimedia Commons (its categories of Korean dishes are the best source). The credit list in the app's "me" screen is a licence condition: never remove it.
 - Look at every photo before adding it, with its original title: it must really be that dish or the same kind of dish.
-  If nothing fits, leave the drawing.
+  Prefer one that looks tasty: bright, close, a finished dish on a plate. If nothing fits, leave the drawing.
+- Commons search is mostly refused (too busy). `list=allimages&aiprefix=Kongnamul` (names start with the romanised dish)
+  and the categories find exact Korean dishes. After a refused request upload.wikimedia.org wants a 10 minute pause.
 - Wikimedia Commons wants a contact in the User-Agent. The owner approved the public address of this repository for
   Wikimedia only; never an e-mail address. One request at a time, obey Retry-After, and take the 500 or 960 px
   thumbnail from upload.wikimedia.org: originals are refused.
