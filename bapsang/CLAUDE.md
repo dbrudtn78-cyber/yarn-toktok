@@ -46,6 +46,19 @@ Reply to the owner in Korean.
    `python3 tools/preview.py <folder>` writes.
 New recipes show up in the app under "새로 들어온 메뉴" for two weeks.
 
+## Two phones, one household
+- Optional. One phone makes a code, the other types it in ("둘이 같이 보기" in the me screen). The code is the name of one
+  Firestore document (`homes/<24 letters>`, project id in `FB` in `src/app.js`) and the only key to it: never log it, never
+  commit it. Shared: stock, pantry, shopping, plan, favourites, cooked. Settings (spice, tools, avoid) stay per phone.
+- `flat()`/`unflat()` turn the state into flat entries and back; `merge3()` merges them against `st.home.base`, the state
+  both phones last agreed on; writes carry the version they were based on, so none is lost. A new kind of shared entry needs
+  a letter in `mine()`, `flat()` and `unflat()`. Older pages carry unknown entries along untouched.
+- It polls every 6 s while on screen (free quota: 50,000 reads a day) and writes only when something changed.
+- The rules the owner pasted into the Firebase console are in `firestore.rules`. Change them there by asking the owner.
+- Test against the official emulator with two browser contexts and `window.__fb={project,host}` set before the page loads.
+  Use the `:commit` call for writes: the emulator does not understand `currentDocument.updateTime` in an address.
+- `tools/preview.py` takes the project id out, since an artifact cannot reach other sites.
+
 ## What the page can ask of the phone (`window.AndroidApp`, see `MainActivity.Bridge`)
 `level()`, `vibrate(ms)`, `keepAwake(bool)`, `share(text)`, `openUrl(url)`, `setTimer(seconds,label)` (clock app),
 `alarm(seconds,label)` / `cancelAlarm()` / `notifyAllowed()` (the cooking timer rings by notification when the app is

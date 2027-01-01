@@ -42,7 +42,7 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg
 const SUJEO=m=>`<svg class="sujeo" viewBox="0 0 44 200" aria-hidden="true"${m?' style="transform:scaleX(-1)"':''}><g fill="#e8eeea" stroke="#0e3a25" stroke-opacity=".25" stroke-width="1"><ellipse cx="13" cy="34" rx="11" ry="17"/><rect x="11" y="48" width="4" height="140" rx="2"/><rect x="27" y="14" width="3.4" height="174" rx="1.7"/><rect x="34" y="14" width="3.4" height="174" rx="1.7"/></g><ellipse cx="10.5" cy="29" rx="4" ry="8" fill="#fff" opacity=".5"/></svg>`;
 
 /* ---------- saved state ---------- */
-const fresh=()=>({v:1,fav:{},cooked:[],stock:{},pantry:Object.fromEntries(DEF_PANTRY.map(n=>[n,1])),shop:[],plan:{},avoid:[],maxSpicy:3,noTool:{},known:null,news:null});
+const fresh=()=>({v:1,fav:{},cooked:[],stock:{},pantry:Object.fromEntries(DEF_PANTRY.map(n=>[n,1])),shop:[],plan:{},avoid:[],maxSpicy:3,noTool:{},known:null,news:null,home:null});
 let st;
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
@@ -297,7 +297,7 @@ function vShop(){
 /* ---------- fridge ---------- */
 function vFridge(){
   const names=Object.keys(st.stock),ur=urgent();
-  let s=top('냉장고',names.length?`재료 ${names.length}가지`:'',`<button class="btn sm" data-a="addstock">${ic('plus')}재료 추가</button>`);
+  let s=top('냉장고',(names.length?`재료 ${names.length}가지`:'')+(FB.project&&st.home?(names.length?' · ':'')+'둘이 같이 봐요':''),`<button class="btn sm" data-a="addstock">${ic('plus')}재료 추가</button>`);
   if(!names.length)s+=`<div class="empty"><b>아직 비어 있어요</b>산 재료를 넣어 두면 요리할 때마다 쓴 만큼 줄고, 남은 양으로 만들 수 있는 메뉴를 알려 드려요. 장보기에서 체크한 재료는 자동으로 들어와요.<button class="btn soft sm" data-a="addstock">재료 넣기</button></div>`;
   else s+=`<button class="btn soft wide" data-a="canmake">${ic('menu')}이 재료로 만들 수 있는 메뉴 보기</button>`;
   for(const g of GROUPS){const a=names.filter(n=>ING[n].c===g).sort((x,y)=>x.localeCompare(y,'ko'));if(!a.length)continue;
@@ -306,14 +306,14 @@ function vFridge(){
   const pn=Object.keys(ING).filter(n=>!ING[n].u&&!ING[n].base),on=pn.filter(n=>st.pantry[n]).length;
   s+=`<div class="grp"><h3>양념과 가루</h3><button class="fold" data-a="pfold" aria-expanded="${ui.pOpen}">집에 있는 양념 ${on}가지<small>${ui.pOpen?'접기':'펼쳐서 고치기'}</small></button>`;
   if(ui.pOpen)s+=`<div class="pchips" style="margin-top:10px">${pn.sort((a,b)=>(st.pantry[b]?1:0)-(st.pantry[a]?1:0)||a.localeCompare(b,'ko')).map(n=>`<button class="chip" data-a="pantry" data-n="${esc(n)}" aria-pressed="${!!st.pantry[n]}">${esc(n)}</button>`).join('')}</div>`;
-  return s+`</div><p class="fine">양념은 양을 세지 않고 있는지 없는지만 표시해요.</p>`;
+  return s+`</div><p class="fine">양념은 양을 세지 않고 있는지 없는지만 표시해요.</p>${FB.project&&!st.home?`<button class="btn line wide" data-a="me">${ic('user')}다른 폰에서도 같이 보기</button>`:''}`;
 }
 
 /* ---------- favourites, history, settings ---------- */
 function vMe(){
   const fav=Object.keys(st.fav).map(i=>BYID[i]).filter(Boolean),ck=st.cooked.filter(c=>BYID[c.id]).slice(0,30),RT={3:'또 해 먹을래요',2:'괜찮았어요',1:'별로였어요'};
-  let s=`<div class="sc" style="padding:max(14px,env(safe-area-inset-top)) 16px 30px"><header class="top"><button class="rnd" data-a="mex" aria-label="뒤로">${ic('back')}</button><h1>내 요리</h1></header>`;
-  s+=`<section class="sec" style="margin-top:6px"><h2>찜한 메뉴</h2>${fav.length?`<div class="strip">${fav.map(mini).join('')}</div>`:'<p class="hint">레시피에서 하트를 누르면 여기에 모여요.</p>'}</section>`;
+  let s=`<div class="sc" style="padding:max(14px,env(safe-area-inset-top)) 16px 30px"><header class="top"><button class="rnd" data-a="mex" aria-label="뒤로">${ic('back')}</button><h1>내 요리</h1></header>`+vHomeLink();
+  s+=`<section class="sec"${FB.project?'':' style="margin-top:6px"'}><h2>찜한 메뉴</h2>${fav.length?`<div class="strip">${fav.map(mini).join('')}</div>`:'<p class="hint">레시피에서 하트를 누르면 여기에 모여요.</p>'}</section>`;
   s+=`<section class="sec"><h2>만들어 본 메뉴</h2>${ck.length?`<div class="list" style="margin-top:12px">${ck.map(c=>{const r=BYID[c.id],d=new Date(c.t);return`<button class="row" data-a="open" data-id="${r.id}">${art(r)}<span class="tx"><span class="nm"><b>${esc(r.name)}</b></span><span class="mt"><span>${d.getMonth()+1}월 ${d.getDate()}일</span>${c.rate?`<span class="badge${c.rate===3?' go':c.rate===1?' no':''}">${RT[c.rate]}</span>`:''}</span></span></button>`}).join('')}</div>`:'<p class="hint">요리를 끝내면 여기에 기록돼요.</p>'}</section>`;
   s+=`<section class="sec"><h2>입맛과 주방</h2><div style="display:grid;gap:8px;margin-top:12px">
    <div class="setrow col"><span>매운 정도<small>이보다 매운 메뉴는 숨겨요</small></span><span class="seg">${[[0,'안 매운 것만'],[1,'살짝까지'],[2,'매콤까지'],[3,'다 괜찮아요']].map(x=>`<button data-a="spicy" data-v="${x[0]}" aria-pressed="${st.maxSpicy===x[0]}">${x[1]}</button>`).join('')}</span></div>
@@ -341,10 +341,106 @@ function vModal(){
      <div class="ft"><button class="btn" data-a="finish">${ks.length?'냉장고에서 빼고 끝내기':'끝내기'}</button></div></div>`}
   if(m.t==='ings'){const r=BYID[m.id];return`<div class="sh" style="max-height:80%">${hd('재료')}<div class="sc"><div class="ings">${items(r).map(it=>`<div class="ing"><span class="n">${esc(it.n)}${it.opt?'<small>선택</small>':''}</span><span class="q">${esc(it.q)}</span></div>`).join('')}</div></div></div>`}
   if(m.t==='alarm')return`<div class="sh">${hd('타이머가 끝났어요')}<div class="sc"><p style="font-size:17px;font-weight:600;line-height:1.6">${esc(m.text)}</p></div><div class="ft"><button class="btn" data-a="alarmok">확인</button></div></div>`;
+  if(m.t==='hcode')return`<div class="sh">${hd('우리집 코드')}<div class="sc"><p>이 코드를 다른 폰의 <b>내 요리 → 받은 코드 넣기</b>에 붙여 넣으면 연결돼요.</p><p class="code num">${showCode(st.home.code)}</p><p class="fine" style="margin:0">코드를 아는 사람은 우리집 기록을 보고 고칠 수 있어요. 둘만 알고 계세요.</p></div><div class="ft"><button class="btn line" data-a="hcopy">복사</button><button class="btn" data-a="hsend">${ic('share')}카톡으로 보내기</button></div></div>`;
+  if(m.t==='hjoin')return`<div class="sh">${hd('받은 코드 넣기')}<div class="sc"><p>받은 메시지를 통째로 붙여 넣어도 돼요.</p><textarea id="hin" rows="3" placeholder="abcd-efgh-…" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(m.v||'')}</textarea>${m.err?`<p class="err" role="alert">${esc(m.err)}</p>`:''}</div><div class="ft"><button class="btn" data-a="hgo"${m.busy?' disabled':''}>${m.busy?'찾는 중…':'연결하기'}</button></div></div>`;
+  if(m.t==='hpick')return`<div class="sh">${hd('우리집을 찾았어요')}<div class="sc"><p>이 폰에도 적어 둔 기록이 있어요. 어떻게 할까요?</p><div class="days" style="grid-template-columns:1fr;margin-top:12px"><button class="btn" data-a="hlink" data-v="house">우리집 기록만 쓰기<small>이 폰 기록은 지워져요</small></button><button class="btn line" data-a="hlink" data-v="merge">이 폰 기록도 합치기<small>두 폰에 다 보여요</small></button></div></div></div>`;
   if(m.t==='confirm')return`<div class="sh">${hd(esc(m.title))}<div class="sc"><p>${esc(m.text)}</p></div><div class="ft"><button class="btn line" data-a="mclose">취소</button><button class="btn" data-a="cyes">${esc(m.yes)}</button></div></div>`;
   return'';
 }
 const pickList=(a,m)=>a.length?a.map(n=>`<button data-a="pickn" data-n="${esc(n)}">${esc(n)}<small>${m.avoid?ING[n].c:st.stock[n]?'지금 '+num(st.stock[n].amt)+ING[n].u:ING[n].c}</small></button>`).join(''):'<p class="hint">그런 재료는 목록에 없어요.</p>';
+
+/* ---------- one household on two phones ----------
+   A household is one Firestore document named by a long random code that only its phones know. It holds every shared entry
+   (stock, pantry, shopping, plan, favourites, cooked) under a flat key. Each phone keeps the state both last agreed on
+   (st.home.base), so it can tell its own changes from the other phone's and merge them entry by entry. */
+const FB=window.__fb||{project:'ks-project-37a3f',host:'https://firestore.googleapis.com'};
+const LET='abcdefghjkmnpqrstuvwxyz23456789',POLL=6000;
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),canon=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
+const rndCode=n=>{const o=[];while(o.length<n)for(const b of crypto.getRandomValues(new Uint8Array(n)))if(b<248&&o.length<n)o.push(LET[b%31]);return o.join('')};
+const mine=k=>k[0]==='s'?!!(ING[k.slice(2)]&&ING[k.slice(2)].u):'yfpcb'.includes(k[0]);
+let seq=0;
+const shopKey=x=>x.k||(x.k=Date.now().toString(36)+(1296+seq++%1296).toString(36)+rndCode(4));
+function flat(){
+  const e={},b=st.home?st.home.base:{};
+  for(const n in st.stock)e['s|'+n]=[st.stock[n].amt,st.stock[n].t];
+  for(const n in st.pantry)if(st.pantry[n])e['y|'+n]=1;
+  for(const i in st.fav)e['f|'+i]=1;
+  for(const d in st.plan)if(st.plan[d].length)e['p|'+d]=st.plan[d];
+  for(const c of st.cooked)e['c|'+c.t+'|'+c.id]=c.rate||0;
+  for(const x of st.shop){const v={...x};delete v.k;e['b|'+shopKey(x)]=v}
+  /* what a newer version on the other phone knows and this one does not is carried along untouched */
+  for(const k in b)if(!(k in e)&&!mine(k))e[k]=b[k];
+  return JSON.parse(JSON.stringify(e));
+}
+function unflat(e){
+  const s={stock:{},pantry:{},fav:{},plan:{},cooked:[],shop:[]};
+  for(const k of Object.keys(e).sort()){if(!mine(k))continue;const n=k.slice(2),v=e[k];
+    if(k[0]==='s')s.stock[n]={amt:+v[0],t:+v[1]};else if(k[0]==='y')s.pantry[n]=1;else if(k[0]==='f')s.fav[n]=1;else if(k[0]==='p')s.plan[n]=[...v];
+    else if(k[0]==='c'){const i=n.indexOf('|');s.cooked.unshift({id:n.slice(i+1),t:+n.slice(0,i),rate:v})}
+    else s.shop.push({by:{},...JSON.parse(JSON.stringify(v)),k:n})}
+  Object.assign(st,s);
+}
+/* both phones changed the same entry since they last agreed */
+function clash(t,B,L,R){
+  if(t==='s'){const a=x=>x?x[0]:0;if(a(L)===a(R))return R;if(!B)return[Math.max(a(L),a(R)),Math.min(L[1],R[1])];
+    const v=r2(a(R)+a(L)-a(B));return v>.005?[v,(R||L)[1]]:undefined}
+  if(t==='p'){B=B||[];L=L||[];const x=(R||[]).filter(i=>!B.includes(i)||L.includes(i));L.forEach(i=>{if(!B.includes(i)&&!x.includes(i))x.push(i)});return x.length?x:undefined}
+  if(t==='b'){if(!L||!R)return undefined;B=B||{};const v={...R,by:{...R.by,...L.by}};for(const k of['buy','done','got','gotP'])if(!same(L[k],B[k]))v[k]=L[k];return v}
+  return L;
+}
+function merge3(b,l,r){
+  const o={};
+  for(const k of new Set([...Object.keys(l),...Object.keys(r)])){const B=b[k],L=l[k],R=r[k],v=same(L,R)||same(B,L)?R:same(B,R)?L:clash(k[0],B,L,R);if(v!==undefined)o[k]=v}
+  /* the same thing put on the list on both phones is one line */
+  const f={};for(const k of Object.keys(o).filter(k=>k[0]==='b').sort()){const x=o[k];if(x.done)continue;const p=f[x.n];if(!p){f[x.n]=o[k]={...x,by:{...x.by}};continue}Object.assign(p.by,x.by);if(p.buy==null&&x.buy!=null)p.buy=x.buy;delete o[k]}
+  Object.keys(o).filter(k=>k[0]==='c').sort().slice(0,-300).forEach(k=>delete o[k]);
+  return o;
+}
+const FBD=`projects/${FB.project}/databases/(default)/documents`;
+async function fbGet(c){const r=await fetch(`${FB.host}/v1/${FBD}/homes/${c}`,{cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw Error('get '+r.status);const j=await r.json();return{u:j.updateTime,e:JSON.parse(j.fields.d.stringValue).e||{}}}
+/* writes only if nobody else wrote since version u; null = somebody did */
+async function fbPut(c,e,u){
+  const r=await fetch(`${FB.host}/v1/${FBD}:commit`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({writes:[{update:{name:`${FBD}/homes/${c}`,fields:{d:{stringValue:JSON.stringify({v:1,e})}}},currentDocument:u?{updateTime:u}:{exists:false}}]})});
+  const j=await r.json().catch(()=>({}));if(r.ok)return j.writeResults[0].updateTime;
+  if(j.error&&/FAILED_PRECONDITION|ABORTED|ALREADY_EXISTS/.test(j.error.status))return null;throw Error('put '+r.status);
+}
+let syT=0,syBusy=false,syWait=0,syOk=0,syBad=0,typed=0;
+const dirty=()=>!!st.home&&canon(flat())!==canon(st.home.base);
+function poke(){if(FB.project&&dirty()){clearTimeout(syT);syT=setTimeout(sync,900)}}
+async function sync(){
+  if(!FB.project||!st.home||syBusy)return;
+  if(ui.modal||Date.now()-typed<3000){clearTimeout(syT);syT=setTimeout(sync,3000);return}
+  syBusy=true;const was=syBad;
+  try{
+    for(let i=0;i<5;i++){
+      const h=st.home,r=await fbGet(h.code);if(st.home!==h)return;
+      const l=flat(),m=r?merge3(h.base,l,r.e):l;let u=r&&r.u;
+      if(!r||canon(m)!==canon(r.e)){u=await fbPut(h.code,m,u);if(st.home!==h)return;if(!u)continue}
+      /* what was tapped here while the answer was on its way comes on top */
+      const now=flat(),n=merge3(l,now,m),ch=canon(n)!==canon(now);
+      h.base=m;if(ch)unflat(n);save();syOk=Date.now();syBad=0;if(ch||was)redraw();
+      if(dirty())poke();return;
+    }
+  }catch(e){syBad++;syWait=Date.now()+Math.min(60,5*2**syBad)*1000;if(!was)redraw()}
+  finally{syBusy=false}
+}
+/* draws new data under the reader's hands: keeps the place, an open sheet and half-typed words */
+function redraw(){
+  if(ui.modal)return;
+  const a=document.activeElement,id=a&&(a.id==='shopin'||a.id==='q')?a.id:'',at=id?a.selectionStart:0,sh=$('shopin'),v=sh?sh.value:'';
+  render(true);if(v&&$('shopin'))$('shopin').value=v;
+  if(id&&$(id)){$(id).focus({preventScroll:true});$(id).setSelectionRange(at,at)}
+}
+const noGo=x=>/403/.test(x&&x.message)?'저장소 보안 규칙이 아직 적용되지 않았어요':'인터넷 연결을 확인하고 다시 눌러 주세요';
+const showCode=c=>c.match(/.{4}/g).join('-');
+const readCode=t=>{t=String(t).toLowerCase();const m=t.match(/[a-z2-9]{4}(?:-[a-z2-9]{4}){5}/);t=m?m[0]:t;t=t.replace(/[^a-z0-9]/g,'');return t.length===24&&[...t].every(c=>LET.includes(c))?t:''};
+const hasOwn=()=>st.cooked.length||st.shop.length||stocked()||Object.keys(st.fav).length||Object.keys(st.plan).length;
+function vHomeLink(){
+  if(!FB.project)return'';
+  const h=st.home,ago=Math.round((Date.now()-syOk)/6e4);
+  return`<section class="sec" style="margin-top:6px"><h2>둘이 같이 보기</h2><div class="setrow col" style="margin-top:12px">${h?`<span><span class="dot${syBad?' off':''}"></span>${syBad?'인터넷이 안 돼서 잠시 멈췄어요':'두 폰이 연결돼 있어요'}<small>${syBad?'바꾼 내용은 이 폰에 남아 있고, 다시 연결되면 저절로 보내요.':!syOk?'새로 바뀐 게 있는지 보고 있어요.':ago<1?'방금 맞췄어요.':ago+'분 전에 맞췄어요.'} 냉장고, 장보기, 식단, 찜, 만들어 본 메뉴를 같이 봐요.</small></span><div class="two"><button class="btn sm" data-a="hcode">${ic('share')}코드 보내기</button><button class="btn sm line" data-a="hoff">연결 끊기</button></div>`
+   :`<span>한 사람이 등록하면 다른 폰에도 보여요<small>냉장고 재료, 장보기, 식단, 찜, 만들어 본 메뉴를 두 폰이 같이 써요. 한 폰에서 코드를 만들고 다른 폰에 넣으면 끝이에요.</small></span><div class="two"><button class="btn sm" data-a="hmake">우리집 코드 만들기</button><button class="btn sm line" data-a="hjoin">받은 코드 넣기</button></div>`}</div></section>`;
+}
 
 /* ---------- drawing ---------- */
 const TABS=[['home','오늘','home'],['menu','메뉴','menu'],['plan','식단','plan'],['shop','장보기','cart'],['fridge','냉장고','fridge']];
@@ -362,7 +458,7 @@ function render(keep){
 function over(id,fn,keep){const e=$(id),sc=e.querySelector('.sc'),y=sc?sc.scrollTop:0,was=!e.hidden;e.hidden=!fn;if(!fn){e.innerHTML='';return}e.innerHTML=fn();if(was)e.style.animation='none';else e.style.animation='';const n=e.querySelector('.sc');if(n&&keep&&was)n.scrollTop=y}
 let toastT=0,undo=null;
 function toast(t,u){const e=$('toast');undo=u||null;e.innerHTML=esc(t)+(u?'<button data-a="undo">되돌리기</button>':'');e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),u?4200:2200)}
-function go(keep){save();render(keep)}
+function go(keep){save();render(keep);poke()}
 
 /* ---------- timer ---------- */
 let T=null,AC=null,ringT=0;
@@ -434,7 +530,7 @@ const A={
    planNeeds().forEach(({r,c})=>{c.lack.forEach(l=>shopAdd(l.n,r.id,l.short));c.plack.forEach(p=>shopAdd(p,r.id,0))});
    ui.tab='shop';toast(st.shop.filter(x=>!x.done).length?'모자란 재료를 장보기에 담았어요':'재료가 다 있어요. 살 게 없어요');go()},
  bought(e){const x=st.shop[+e.dataset.k];if(!x)return;setBought(x,!x.done);if(x.done&&x.got)toast(`${x.n} ${num(x.got)}${ING[x.n].u}을(를) 냉장고에 넣었어요`);go(true)},
- buyq(e){const x=st.shop[+e.dataset.k];ui.modal={t:'buyq',n:x.n,k:+e.dataset.k,v:buyOf(x)};go(true)},
+ buyq(e){const x=st.shop[+e.dataset.k];ui.modal={t:'buyq',n:x.n,k:shopKey(x),v:buyOf(x)};go(true)},
  shopdel(e){const k=+e.dataset.k,x=st.shop[k];st.shop.splice(k,1);toast(x.n+'을(를) 뺐어요',()=>{st.shop.splice(k,0,x)});go(true)},
  shopadd(){const i=$('shopin'),v=i.value.trim();if(!v){i.focus();return}const n=ING[v]&&!ING[v].base?v:null;if(n)shopAdd(n,'_me',0);else st.shop.push({n:v,custom:1,by:{}});go(true);$('shopin').focus()},
  shopclear(){const d=st.shop.filter(x=>x.done);st.shop=st.shop.filter(x=>!x.done);toast(`산 것 ${d.length}개를 목록에서 지웠어요`);go(true)},
@@ -450,7 +546,7 @@ const A={
  dec(e){const n=e.dataset.n,o={...st.stock[n]};useStock(n,stepOf(n));if(!st.stock[n])toast(n+'을(를) 다 썼어요',()=>{st.stock[n]=o});go(true)},
  mstep(e){const m=ui.modal,i=$('amtin'),v=Math.max(0,r2((parseFloat(i.value)||0)+ +e.dataset.v));m.v=v;i.value=num(v)},
  msave(){const m=ui.modal,v=Math.max(0,r2(parseFloat($('amtin').value)||0));
-   if(m.t==='buyq'){const x=st.shop[m.k];if(x)x.buy=v||null}
+   if(m.t==='buyq'){const x=st.shop.find(y=>y.k===m.k);if(x)x.buy=v||null}
    else if(v<=0)delete st.stock[m.n];else{const o=st.stock[m.n];st.stock[m.n]={amt:v,t:o?o.t:Date.now()};if(m.add)toast(`${m.n} ${num(v)}${ING[m.n].u} 있어요`)}
    ui.modal=null;go(true)},
  mdel(){const n=ui.modal.n,o=st.stock[n];delete st.stock[n];ui.modal=null;toast(n+'을(를) 뺐어요',()=>{st.stock[n]=o});go(true)},
@@ -458,8 +554,24 @@ const A={
  cfold(){ui.cOpen=!ui.cOpen;go(true)},
  pfold(){ui.pOpen=!ui.pOpen;go(true)},
  spicy(e){st.maxSpicy=+e.dataset.v;go(true)},tool(e){const t=e.dataset.t;if(st.noTool[t])delete st.noTool[t];else st.noTool[t]=1;go(true)},
- reset(){ui.modal={t:'confirm',title:'기록을 전부 지울까요?',text:'찜, 식단, 장보기, 냉장고 재고, 만들어 본 기록이 모두 사라져요.',yes:'전부 지우기',fn:()=>{const k=st.known;st=fresh();st.known=k;ui.me=false;ui.tab='home';toast('처음 상태로 돌아갔어요')}};go(true)},
+ reset(){ui.modal={t:'confirm',title:'기록을 전부 지울까요?',text:'찜, 식단, 장보기, 냉장고 재고, 만들어 본 기록이 모두 사라져요.'+(st.home?' 이 폰만 지워지고 연결도 끊겨요. 다른 폰 기록은 그대로예요.':''),yes:'전부 지우기',fn:()=>{const k=st.known;st=fresh();st.known=k;ui.me=false;ui.tab='home';toast('처음 상태로 돌아갔어요')}};go(true)},
  cyes(){const f=ui.modal.fn;ui.modal=null;f();go()},
+ /* two phones */
+ async hmake(e){if(e.disabled)return;e.disabled=true;const code=rndCode(24),l=flat();
+   try{if(!await fbPut(code,l,null))throw 0;st.home={code,base:l};syOk=Date.now();syBad=0;ui.modal={t:'hcode'}}catch(x){toast(noGo(x))}go(true)},
+ hcode(){ui.modal={t:'hcode'};go(true)},
+ hjoin(){ui.modal={t:'hjoin',v:''};go(true);setTimeout(()=>$('hin')&&$('hin').focus(),60)},
+ async hgo(){const m=ui.modal,c=readCode(m.v);if(m.busy)return;
+   if(!c){m.err='코드가 맞지 않아요. 네 글자씩 여섯 묶음인지 봐 주세요.';return go(true)}
+   m.busy=1;m.err='';go(true);let r;try{r=await fbGet(c);m.err=r?'':'그런 코드를 찾지 못했어요. 한 글자도 빠지지 않았는지 봐 주세요.'}catch(x){m.err=noGo(x)}
+   m.busy=0;if(ui.modal!==m)return;if(m.err)return go(true);
+   ui.modal={t:'hpick',code:c,e:r.e};if(hasOwn())go(true);else A.hlink({dataset:{v:'house'}})},
+ hlink(e){const m=ui.modal,own=e.dataset.v==='merge';ui.modal=null;
+   if(own){const p={};for(const k in m.e)if(k[0]==='y')p[k.slice(2)]=1;st.pantry=p;st.home={code:m.code,base:{}}}else{st.home={code:m.code,base:m.e};unflat(m.e)}
+   syOk=Date.now();syBad=0;toast('두 폰이 연결됐어요');go(true);sync()},
+ hsend(){const t=`[오늘 뭐 먹지] 우리집 코드\n\n${showCode(st.home.code)}\n\n앱 첫 화면 오른쪽 위 사람 모양 → '받은 코드 넣기'에 이 메시지를 붙여 넣으세요.`;if(window.AndroidApp&&AndroidApp.share)nat('share',t);else if(navigator.share)navigator.share({text:t}).catch(()=>{});else A.hcopy()},
+ hcopy(){navigator.clipboard.writeText(showCode(st.home.code)).then(()=>toast('코드를 복사했어요'),()=>toast('복사하지 못했어요. 코드를 길게 눌러 복사해 주세요'))},
+ hoff(){ui.modal={t:'confirm',title:'연결을 끊을까요?',text:'지금 기록은 두 폰에 그대로 남고, 앞으로는 따로 저장돼요. 같은 코드를 넣으면 다시 연결할 수 있어요.',yes:'연결 끊기',fn:()=>{st.home=null;toast('연결을 끊었어요')}};go(true)},
  /* cooking */
  cook(e){audio();ui.cook={id:e.dataset.id,i:0};awake(1);go(true)},
  cookx(){ui.cook=null;awake(0);go(true)},
@@ -477,7 +589,8 @@ const A={
  undo(){if(undo){undo();undo=null;$('toast').classList.remove('on');go(true)}}
 };
 document.addEventListener('click',ev=>{const e=ev.target.closest('[data-a]');if(!e){if(ev.target.id==='modal')A.mclose();return}const f=A[e.dataset.a];if(f)f(e,ev)});
-document.addEventListener('input',ev=>{const t=ev.target;
+document.addEventListener('input',ev=>{const t=ev.target;typed=Date.now();
+  if(t.id==='hin'&&ui.modal)ui.modal.v=t.value;
   if(t.id==='q'){ui.q=t.value;ui.lim=PAGE;$('mlist').innerHTML=mlist();$('mcat').hidden=both();$('sort').value=ui.sort}
   else if(t.id==='pq'){const m=ui.modal;m.q=t.value;const q=m.q.trim();$('plist').innerHTML=pickList(Object.keys(ING).filter(n=>(m.pantry?!ING[n].base:ING[n].u)&&(!q||n.includes(q))&&!(m.avoid&&st.avoid.includes(n))).sort((x,y)=>(q?(x.startsWith(q)?0:1)-(y.startsWith(q)?0:1):0)||GROUPS.indexOf(ING[x].c)-GROUPS.indexOf(ING[y].c)||x.localeCompare(y,'ko')),m)}
   else if(t.id==='amtin'&&ui.modal)ui.modal.v=parseFloat(t.value)||0});
@@ -487,9 +600,10 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='sh
 /* the Android app calls these: back button, and before it goes to the background */
 window.__back=()=>{if(ui.modal){A.mclose();return true}if(ui.cook){A.cookx();return true}if(ui.detail){A.closed();return true}if(ui.me){A.mex();return true}if(ui.tab!=='home'){ui.tab='home';ui.pick=null;go();return true}return false};
 window.__save=save;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{if(ui.cook)awake(1);if(T&&T.done)nat('cancelAlarm');tick()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(dirty())sync()}else{syWait=0;sync();if(ui.cook)awake(1);if(T&&T.done)nat('cancelAlarm');tick()}});
 /* the Android app has downloaded a newer page (new menus, fixes) while this one was open */
 window.__newVersion=()=>{ui.newVer=true;if(!ui.cook&&!ui.modal)render(true)};
 document.body.insertAdjacentHTML('beforeend',Dish.defs);
 load();save();render();setInterval(tick,250);
+if(FB.project){sync();setInterval(()=>{if(!document.hidden&&Date.now()>syWait)sync()},POLL);addEventListener('online',()=>{syWait=0;sync()})}
 })();

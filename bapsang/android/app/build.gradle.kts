@@ -16,8 +16,8 @@ android {
         applicationId = "com.duribapsang.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         // addresses the app downloads newer pages from, tried in order (see gradle.properties); empty = updates off
         val urls = (project.findProperty("updateUrls") as String?).orEmpty()
         require(urls.isEmpty() || urls.split(",").all { Regex("^https://raw\\.githubusercontent\\.com/[A-Za-z0-9-]+/[A-Za-z0-9._/-]+/index\\.html$").matches(it) }) {
