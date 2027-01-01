@@ -42,7 +42,7 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg
 const SUJEO=m=>`<svg class="sujeo" viewBox="0 0 44 200" aria-hidden="true"${m?' style="transform:scaleX(-1)"':''}><g fill="#e8eeea" stroke="#0e3a25" stroke-opacity=".25" stroke-width="1"><ellipse cx="13" cy="34" rx="11" ry="17"/><rect x="11" y="48" width="4" height="140" rx="2"/><rect x="27" y="14" width="3.4" height="174" rx="1.7"/><rect x="34" y="14" width="3.4" height="174" rx="1.7"/></g><ellipse cx="10.5" cy="29" rx="4" ry="8" fill="#fff" opacity=".5"/></svg>`;
 
 /* ---------- saved state ---------- */
-const fresh=()=>({v:1,fav:{},cooked:[],stock:{},pantry:Object.fromEntries(DEF_PANTRY.map(n=>[n,1])),shop:[],plan:{},avoid:[],maxSpicy:3,noTool:{},known:null,news:null,home:null});
+const fresh=()=>({v:1,fav:{},cooked:[],stock:{},pantry:Object.fromEntries(DEF_PANTRY.map(n=>[n,1])),shop:[],plan:{},avoid:[],maxSpicy:3,noTool:{},known:null,news:null,home:null,hero:null,dec:null,dev:''});
 let st;
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
@@ -52,9 +52,10 @@ function load(){
   if(st.news&&Date.now()-st.news.t>14*DAY)st.news=null;
   const t0=dkey(new Date(today()-DAY));for(const k in st.plan)if(k<t0)delete st.plan[k];
   for(const n in st.stock)if(!ING[n]||!ING[n].u)delete st.stock[n];
+  if(!st.dev)st.dev=rndCode(6);
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-const ui={tab:'home',detail:null,me:false,cook:null,modal:null,q:'',grp:'main',cat:'',f:{},sort:'rec',pick:null,shuf:0,seen:[],pOpen:false,swap:false,lim:40,rest:[]};
+const ui={tab:'home',detail:null,me:false,cook:null,modal:null,q:'',grp:'main',cat:'',f:{},sort:'rec',pick:null,seen:[],pOpen:false,swap:false,lim:40,rest:[]};
 
 /* ---------- ingredients, stock ---------- */
 const items=r=>[...r.ing,...r.sauce];
@@ -137,27 +138,37 @@ function row(r){const c=cover(r);return`<button class="row" data-a="${ui.pick?'p
 const top=(t,sub,right)=>`<header class="top"><div style="flex:1;min-width:0">${sub?`<div class="sub">${sub}</div>`:''}<h1>${t}</h1></div>${right||''}</header>`;
 
 /* ---------- today ---------- */
-function heroPick(){
-  const k=dkey(today()),pl=(st.plan[k]||[]).map(i=>BYID[i]).filter(Boolean);
-  if(pl.length&&!ui.shuf)return{r:pl.find(meal)||pl[0],planned:true};
+/* The dish on the home screen. A main dish in today's plan is the decision: both phones show it, and looking at others
+   (ui.peek) stays on this phone. Until then there is a proposal both phones share, st.hero = [half of the day, recipe, when
+   someone asked for another one or 0, today's plan at that time]; it gives way when the plan changes or the dish was cooked.
+   st.dec = [day, recipe, phone, when] says who pressed 정하기. */
+const slotNow=()=>dkey(today())+(new Date().getHours()<10?'a':'b'),planSig=()=>(st.plan[dkey(today())]||[]).join();
+function findHero(seed){
   const hr=new Date().getHours(),has=Object.keys(st.stock).length>=3,ur=urgent();let best=null,bs=-1e9;
   for(const r of RECIPES){if(!meal(r)||/죽$/.test(r.name)||!okFor(r)||ui.seen.includes(r.id))continue;
-    let s=rnd(k+'#'+ui.shuf+'#'+r.id)-r.cost/50000-(r.level-1)*.08-(r.time>45?.2:0);if(has)s+=cover(r).ratio*.7;
+    let s=rnd(seed+'#'+r.id)-r.cost/50000-(r.level-1)*.08-(r.time>45?.2:0);if(has)s+=cover(r).ratio*.7;
     if(ur.length&&r.ing.some(i=>ur.includes(i.n)))s+=.35;
     const lc=lastCooked(r.id);if(lc<5)s-=2;else if(lc<14)s-=.5;
     if(hr<10&&r.tags.some(t=>t==='아침'||t==='브런치'))s+=.5;if(hr>=10&&r.cat==='브런치·간편식')s-=.3;
     if(s>bs){bs=s;best=r}}
-  return{r:best||RECIPES[0]};
+  return best||RECIPES[0];
+}
+const todayMain=()=>(st.plan[dkey(today())]||[]).map(i=>BYID[i]).find(r=>r&&meal(r));
+function heroPick(){
+  const k=dkey(today()),main=todayMain(),sig=planSig(),o=st.hero;
+  if(main)return ui.peek&&ui.peek[1]===sig?{r:BYID[ui.peek[0]],back:true}:{r:main,planned:true};
+  if(o&&(o[2]?o[0].slice(0,10)===k:o[0]===slotNow())&&o[3]===sig&&BYID[o[1]]&&okFor(BYID[o[1]])&&lastCooked(o[1])>.5)return{r:BYID[o[1]]};
+  const r=findHero(slotNow());st.hero=[slotNow(),r.id,0,sig];return{r};
 }
 function vHome(){
-  const h=heroPick(),r=h.r,d=new Date(),k=dkey(today());ui.hero=r.id;
+  const h=heroPick(),r=h.r,d=new Date(),k=dkey(today()),hs=st.hero?st.hero[2]:0,dc=st.dec,by=st.home&&dc&&dc[0]===k&&dc[1]===r.id?(dc[2]===st.dev?'내가 정했어요':'짝꿍이 정했어요'):'',plus=h.planned?(st.plan[k]||[]).map(i=>BYID[i]).filter(x=>x&&x!==r):[];ui.hero=r.id;
   let s=top('오늘 뭐 먹지',`${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`,`<button class="rnd" data-a="me" aria-label="찜한 메뉴와 설정">${ic('user')}</button>`);
   if(ui.newVer)s+=`<div class="note">새 메뉴와 고친 내용이 도착했어요<button class="btn sm" data-a="reload">지금 적용</button></div>`;
-  s+=`<section class="hero${ui.swap?' swap':''}"><span class="eb">${h.planned?'오늘 식단':'오늘의 메인'} · 2인분</span>
+  s+=`<section class="hero${ui.swap?' swap':''}"><span class="eb">${h.planned?'오늘 메뉴'+(by?' · '+by:''):h.back?'다른 메뉴 구경':'오늘의 추천'} · 2인분</span>
    <div class="set">${SUJEO(0)}<button class="dishbtn" data-a="open" data-id="${r.id}" aria-label="${esc(r.name)} 레시피 보기">${pic(r,1)}</button>${SUJEO(1)}</div>
-   <h2>${esc(r.name)}</h2><p class="d">${esc(r.desc)}</p>
+   <h2>${esc(r.name)}</h2><p class="d">${plus.length?'함께 '+esc(plus.map(x=>x.name).join(', ')):esc(r.desc)}</p>
    <div class="m"><span>${ic('clock')}${mins(r.time)}</span><span>${LEVEL[r.level]}</span><span>${won(r.cost)}</span></div>
-   <div class="acts"><button class="btn yolk" data-a="open" data-id="${r.id}">레시피 보기</button><button class="btn ghost" data-a="shuffle">${ic('shuffle')}다른 메뉴</button></div></section>`;
+   <div class="acts"><button class="btn yolk" data-a="open" data-id="${r.id}">레시피 보기</button><button class="btn ghost" data-a="shuffle">${ic('shuffle')}다른 메뉴</button></div>${h.planned?'':'<button class="btn decide" data-a="decide">'+ic('check')+'오늘은 이걸로 정하기</button>'}${h.back?'<button class="hback" data-a="hback">정해 둔 메뉴로 돌아가기</button>':''}</section>`;
   ui.swap=false;
   const ok=RECIPES.filter(okFor);
   if(stocked()){
@@ -169,7 +180,7 @@ function vHome(){
     if(cs.length)s+=`<section class="sec"><h2>지금 있는 재료로 반찬·국</h2><div class="strip">${cs.map(mini).join('')}</div></section>`;
   }else s+=`<section class="sec"><div class="empty"><b>냉장고에 뭐가 있나요?</b>있는 재료를 알려 주면 그걸로 만들 수 있는 메뉴부터 보여 드려요. 요리하면 쓴 만큼 알아서 줄어요.<button class="btn soft sm" data-a="tab" data-t="fridge">재료 등록하기</button></div></section>`;
   if(st.news){const nw=st.news.ids.map(i=>BYID[i]).filter(x=>x&&okFor(x)&&meal(x));if(nw.length)s+=`<section class="sec"><h2>새로 들어온 메뉴</h2><div class="strip">${nw.slice(0,12).map(mini).join('')}</div></section>`}
-  const pool=ok.filter(x=>x.id!==r.id&&meal(x)).sort((a,b)=>rnd(k+ui.shuf+'s'+a.id)-rnd(k+ui.shuf+'s'+b.id));
+  const pool=ok.filter(x=>x.id!==r.id&&meal(x)).sort((a,b)=>rnd(k+hs+'s'+a.id)-rnd(k+hs+'s'+b.id));
   s+=`<section class="sec"><h2>이런 메인은 어때요</h2><div class="strip">${pool.slice(0,10).map(mini).join('')}</div></section>`;
   const side=ok.filter(x=>!meal(x)).sort((a,b)=>rnd(k+'b'+a.id)-rnd(k+'b'+b.id)).slice(0,10);
   if(side.length)s+=`<section class="sec"><h2>곁들일 반찬·국<button data-a="grp" data-g="side">모두 보기</button></h2><div class="strip">${side.map(mini).join('')}</div></section>`;
@@ -315,7 +326,7 @@ function vMe(){
   let s=`<div class="sc" style="padding:max(14px,env(safe-area-inset-top)) 16px 30px"><header class="top"><button class="rnd" data-a="mex" aria-label="뒤로">${ic('back')}</button><h1>내 요리</h1></header>`+vHomeLink();
   s+=`<section class="sec"${FB.project?'':' style="margin-top:6px"'}><h2>찜한 메뉴</h2>${fav.length?`<div class="strip">${fav.map(mini).join('')}</div>`:'<p class="hint">레시피에서 하트를 누르면 여기에 모여요.</p>'}</section>`;
   s+=`<section class="sec"><h2>만들어 본 메뉴</h2>${ck.length?`<div class="list" style="margin-top:12px">${ck.map(c=>{const r=BYID[c.id],d=new Date(c.t);return`<button class="row" data-a="open" data-id="${r.id}">${art(r)}<span class="tx"><span class="nm"><b>${esc(r.name)}</b></span><span class="mt"><span>${d.getMonth()+1}월 ${d.getDate()}일</span>${c.rate?`<span class="badge${c.rate===3?' go':c.rate===1?' no':''}">${RT[c.rate]}</span>`:''}</span></span></button>`}).join('')}</div>`:'<p class="hint">요리를 끝내면 여기에 기록돼요.</p>'}</section>`;
-  s+=`<section class="sec"><h2>입맛과 주방</h2><div style="display:grid;gap:8px;margin-top:12px">
+  s+=`<section class="sec"><h2>입맛과 주방</h2>${st.home?'<p class="hint">두 폰에 같이 적용돼요.</p>':''}<div style="display:grid;gap:8px;margin-top:12px">
    <div class="setrow col"><span>매운 정도<small>이보다 매운 메뉴는 숨겨요</small></span><span class="seg">${[[0,'안 매운 것만'],[1,'살짝까지'],[2,'매콤까지'],[3,'다 괜찮아요']].map(x=>`<button data-a="spicy" data-v="${x[0]}" aria-pressed="${st.maxSpicy===x[0]}">${x[1]}</button>`).join('')}</span></div>
    ${['에어프라이어','전자레인지','밥솥'].map(t=>`<div class="setrow"><span>${t}<small>없으면 꺼 주세요</small></span><button class="sw" role="switch" data-a="tool" data-t="${t}" aria-checked="${!st.noTool[t]}" aria-label="${t} 있음"></button></div>`).join('')}
    <div class="setrow col"><span>못 먹거나 싫어하는 재료<small>들어간 메뉴는 추천하지 않아요</small></span><div class="pchips">${st.avoid.map(n=>`<button class="chip" data-a="avoidx" data-n="${esc(n)}" aria-pressed="true">${esc(n)} ✕</button>`).join('')}<button class="chip" data-a="avoid">${ic('plus')}재료 추가</button></div></div>
@@ -357,7 +368,7 @@ const FB=window.__fb||{project:'ks-project-37a3f',host:'https://firestore.google
 const LET='abcdefghjkmnpqrstuvwxyz23456789',POLL=6000;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),canon=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
 const rndCode=n=>{const o=[];while(o.length<n)for(const b of crypto.getRandomValues(new Uint8Array(n)))if(b<248&&o.length<n)o.push(LET[b%31]);return o.join('')};
-const mine=k=>k[0]==='s'?!!(ING[k.slice(2)]&&ING[k.slice(2)].u):'yfpcb'.includes(k[0]);
+const mine=k=>k[0]==='s'?!!(ING[k.slice(2)]&&ING[k.slice(2)].u):'yfpcbanxhd'.includes(k[0]);
 let seq=0;
 const shopKey=x=>x.k||(x.k=Date.now().toString(36)+(1296+seq++%1296).toString(36)+rndCode(4));
 function flat(){
@@ -368,17 +379,28 @@ function flat(){
   for(const d in st.plan)if(st.plan[d].length)e['p|'+d]=st.plan[d];
   for(const c of st.cooked)e['c|'+c.t+'|'+c.id]=c.rate||0;
   for(const x of st.shop){const v={...x};delete v.k;e['b|'+shopKey(x)]=v}
+  for(const n of st.avoid)e['a|'+n]=1;
+  for(const t in st.noTool)e['n|'+t]=1;
+  e['x|spicy']=st.maxSpicy;if(st.hero)e['h|today']=st.hero;if(st.dec)e['d|today']=st.dec;
   /* what a newer version on the other phone knows and this one does not is carried along untouched */
   for(const k in b)if(!(k in e)&&!mine(k))e[k]=b[k];
   return JSON.parse(JSON.stringify(e));
 }
 function unflat(e){
-  const s={stock:{},pantry:{},fav:{},plan:{},cooked:[],shop:[]};
+  const s={stock:{},pantry:{},fav:{},plan:{},cooked:[],shop:[],avoid:[],noTool:{},hero:null,dec:null},was=ui.hero;
   for(const k of Object.keys(e).sort()){if(!mine(k))continue;const n=k.slice(2),v=e[k];
     if(k[0]==='s')s.stock[n]={amt:+v[0],t:+v[1]};else if(k[0]==='y')s.pantry[n]=1;else if(k[0]==='f')s.fav[n]=1;else if(k[0]==='p')s.plan[n]=[...v];
+    else if(k[0]==='a')s.avoid.push(n);else if(k[0]==='n')s.noTool[n]=1;else if(k[0]==='x')s.maxSpicy=+v;else if(k[0]==='h')s.hero=[...v];else if(k[0]==='d')s.dec=[...v];
     else if(k[0]==='c'){const i=n.indexOf('|');s.cooked.unshift({id:n.slice(i+1),t:+n.slice(0,i),rate:v})}
     else s.shop.push({by:{},...JSON.parse(JSON.stringify(v)),k:n})}
-  Object.assign(st,s);
+  Object.assign(st,s);if(ui.hero&&heroPick().r.id!==was)ui.swap=true;
+}
+/* entries this phone only carried along become its own once an update understands them */
+function adopt(){
+  const h=st.home;if(!h)return;
+  const ks=(h.skip||Object.keys(h.base).filter(k=>'anxhd'.includes(k[0]))).filter(k=>k in h.base&&mine(k));
+  if(ks.length){const e=flat();for(const k of ks)e[k]=h.base[k];unflat(e)}
+  h.skip=Object.keys(h.base).filter(k=>!mine(k));
 }
 /* both phones changed the same entry since they last agreed */
 function clash(t,B,L,R){
@@ -386,6 +408,9 @@ function clash(t,B,L,R){
     const v=r2(a(R)+a(L)-a(B));return v>.005?[v,(R||L)[1]]:undefined}
   if(t==='p'){B=B||[];L=L||[];const x=(R||[]).filter(i=>!B.includes(i)||L.includes(i));L.forEach(i=>{if(!B.includes(i)&&!x.includes(i))x.push(i)});return x.length?x:undefined}
   if(t==='b'){if(!L||!R)return undefined;B=B||{};const v={...R,by:{...R.by,...L.by}};for(const k of['buy','done','got','gotP'])if(!same(L[k],B[k]))v[k]=L[k];return v}
+  if(t==='x')return B==null?Math.min(L,R):L;
+  if(t==='d')return!L?R:!R||L[3]>R[3]?L:R;
+  if(t==='h')return!L?R:!R?L:L[2]>R[2]||L[2]===R[2]&&L[0]>R[0]?L:R;
   return L;
 }
 function merge3(b,l,r){
@@ -418,7 +443,7 @@ async function sync(){
       if(!r||canon(m)!==canon(r.e)){u=await fbPut(h.code,m,u);if(st.home!==h)return;if(!u)continue}
       /* what was tapped here while the answer was on its way comes on top */
       const now=flat(),n=merge3(l,now,m),ch=canon(n)!==canon(now);
-      h.base=m;if(ch)unflat(n);save();syOk=Date.now();syBad=0;if(ch||was)redraw();
+      h.base=m;h.skip=Object.keys(m).filter(k=>!mine(k));const tm=todayMain();if(ch){unflat(n);const t=todayMain();if(t&&t!==tm)toast('오늘 메뉴가 정해졌어요: '+t.name)}save();syOk=Date.now();syBad=0;if(ch||was)redraw();
       if(dirty())poke();return;
     }
   }catch(e){syBad++;syWait=Date.now()+Math.min(60,5*2**syBad)*1000;if(!was)redraw()}
@@ -438,13 +463,13 @@ const hasOwn=()=>st.cooked.length||st.shop.length||stocked()||Object.keys(st.fav
 function vHomeLink(){
   if(!FB.project)return'';
   const h=st.home,ago=Math.round((Date.now()-syOk)/6e4);
-  return`<section class="sec" style="margin-top:6px"><h2>둘이 같이 보기</h2><div class="setrow col" style="margin-top:12px">${h?`<span><span class="dot${syBad?' off':''}"></span>${syBad?'인터넷이 안 돼서 잠시 멈췄어요':'두 폰이 연결돼 있어요'}<small>${syBad?'바꾼 내용은 이 폰에 남아 있고, 다시 연결되면 저절로 보내요.':!syOk?'새로 바뀐 게 있는지 보고 있어요.':ago<1?'방금 맞췄어요.':ago+'분 전에 맞췄어요.'} 냉장고, 장보기, 식단, 찜, 만들어 본 메뉴를 같이 봐요.</small></span><div class="two"><button class="btn sm" data-a="hcode">${ic('share')}코드 보내기</button><button class="btn sm line" data-a="hoff">연결 끊기</button></div>`
-   :`<span>한 사람이 등록하면 다른 폰에도 보여요<small>냉장고 재료, 장보기, 식단, 찜, 만들어 본 메뉴를 두 폰이 같이 써요. 한 폰에서 코드를 만들고 다른 폰에 넣으면 끝이에요.</small></span><div class="two"><button class="btn sm" data-a="hmake">우리집 코드 만들기</button><button class="btn sm line" data-a="hjoin">받은 코드 넣기</button></div>`}</div></section>`;
+  return`<section class="sec" style="margin-top:6px"><h2>둘이 같이 보기</h2><div class="setrow col" style="margin-top:12px">${h?`<span><span class="dot${syBad?' off':''}"></span>${syBad?'인터넷이 안 돼서 잠시 멈췄어요':'두 폰이 연결돼 있어요'}<small>${syBad?'바꾼 내용은 이 폰에 남아 있고, 다시 연결되면 저절로 보내요.':!syOk?'새로 바뀐 게 있는지 보고 있어요.':ago<1?'방금 맞췄어요.':ago+'분 전에 맞췄어요.'} 오늘 메뉴, 냉장고, 장보기, 식단, 찜을 같이 봐요.</small></span><div class="two"><button class="btn sm" data-a="hcode">${ic('share')}코드 보내기</button><button class="btn sm line" data-a="hoff">연결 끊기</button></div>`
+   :`<span>한 사람이 등록하면 다른 폰에도 보여요<small>오늘 메뉴, 냉장고 재료, 장보기, 식단, 찜을 두 폰이 같이 써요. 한 폰에서 코드를 만들고 다른 폰에 넣으면 끝이에요.</small></span><div class="two"><button class="btn sm" data-a="hmake">우리집 코드 만들기</button><button class="btn sm line" data-a="hjoin">받은 코드 넣기</button></div>`}</div></section>`;
 }
 
 /* ---------- drawing ---------- */
 const TABS=[['home','오늘','home'],['menu','메뉴','menu'],['plan','식단','plan'],['shop','장보기','cart'],['fridge','냉장고','fridge']];
-function render(keep){
+function render(keep){ui.day=slotNow();
   const v=$('view'),y=v.scrollTop;if(!keep)ui.lim=PAGE;
   v.innerHTML={home:vHome,menu:vMenu,plan:vPlan,shop:vShop,fridge:vFridge}[ui.tab]();
   v.scrollTop=keep?y:0;
@@ -500,7 +525,10 @@ const A={
  me(){ui.me=true;go(true)},mex(){ui.me=false;go(true)},
  open(e){ui.detail=e.dataset.id;go(true);const s=$('detail').querySelector('.sc');if(s)s.scrollTop=0},
  closed(){ui.detail=null;go(true)},
- shuffle(){ui.seen.push(ui.hero);if(ui.seen.length>RECIPES.length/2)ui.seen=[];ui.shuf++;ui.swap=true;go()},
+ shuffle(){ui.seen.push(ui.hero);if(ui.seen.length>150)ui.seen=[];const t=Date.now(),id=findHero(String(t)).id;if(todayMain())ui.peek=[id,planSig()];else st.hero=[slotNow(),id,t,planSig()];ui.swap=true;go()},
+ hback(){ui.peek=null;ui.swap=true;go()},
+ decide(){const k=dkey(today()),id=ui.hero,o=st.plan[k],d=st.dec;st.plan[k]=[id,...(o||[]).filter(i=>!BYID[i]||!meal(BYID[i]))];st.dec=[k,id,st.dev,Date.now()];ui.peek=null;
+   toast('오늘 메뉴로 정했어요',()=>{if(o)st.plan[k]=o;else delete st.plan[k];st.dec=d});go()},
  fav(e){const id=e.dataset.id;if(st.fav[id])delete st.fav[id];else{st.fav[id]=1;toast('찜했어요')}go(true)},
  quick(e){ui.f={[e.dataset.f]:1};ui.grp='main';ui.cat='';ui.q='';ui.tab='menu';go()},
  bying(e){ui.f={ing:e.dataset.n};ui.cat='';ui.q='';ui.tab='menu';ui.sort='stock';go()},
@@ -558,7 +586,7 @@ const A={
  cyes(){const f=ui.modal.fn;ui.modal=null;f();go()},
  /* two phones */
  async hmake(e){if(e.disabled)return;e.disabled=true;const code=rndCode(24),l=flat();
-   try{if(!await fbPut(code,l,null))throw 0;st.home={code,base:l};syOk=Date.now();syBad=0;ui.modal={t:'hcode'}}catch(x){toast(noGo(x))}go(true)},
+   try{if(!await fbPut(code,l,null))throw 0;st.home={code,base:l,skip:[]};syOk=Date.now();syBad=0;ui.modal={t:'hcode'}}catch(x){toast(noGo(x))}go(true)},
  hcode(){ui.modal={t:'hcode'};go(true)},
  hjoin(){ui.modal={t:'hjoin',v:''};go(true);setTimeout(()=>$('hin')&&$('hin').focus(),60)},
  async hgo(){const m=ui.modal,c=readCode(m.v);if(m.busy)return;
@@ -567,7 +595,8 @@ const A={
    m.busy=0;if(ui.modal!==m)return;if(m.err)return go(true);
    ui.modal={t:'hpick',code:c,e:r.e};if(hasOwn())go(true);else A.hlink({dataset:{v:'house'}})},
  hlink(e){const m=ui.modal,own=e.dataset.v==='merge';ui.modal=null;
-   if(own){const p={};for(const k in m.e)if(k[0]==='y')p[k.slice(2)]=1;st.pantry=p;st.home={code:m.code,base:{}}}else{st.home={code:m.code,base:m.e};unflat(m.e)}
+   if(own){const p={};for(const k in m.e)if(k[0]==='y')p[k.slice(2)]=1;st.pantry=p;st.home={code:m.code,base:{},skip:[]}}
+   else{const e={...m.e};if(!('x|spicy' in e)){const l=flat();for(const k in l)if('anx'.includes(k[0]))e[k]=l[k]}st.home={code:m.code,base:m.e,skip:Object.keys(m.e).filter(k=>!mine(k))};unflat(e)}
    syOk=Date.now();syBad=0;toast('두 폰이 연결됐어요');go(true);sync()},
  hsend(){const t=`[오늘 뭐 먹지] 우리집 코드\n\n${showCode(st.home.code)}\n\n앱 첫 화면 오른쪽 위 사람 모양 → '받은 코드 넣기'에 이 메시지를 붙여 넣으세요.`;if(window.AndroidApp&&AndroidApp.share)nat('share',t);else if(navigator.share)navigator.share({text:t}).catch(()=>{});else A.hcopy()},
  hcopy(){navigator.clipboard.writeText(showCode(st.home.code)).then(()=>toast('코드를 복사했어요'),()=>toast('복사하지 못했어요. 코드를 길게 눌러 복사해 주세요'))},
@@ -600,10 +629,10 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='sh
 /* the Android app calls these: back button, and before it goes to the background */
 window.__back=()=>{if(ui.modal){A.mclose();return true}if(ui.cook){A.cookx();return true}if(ui.detail){A.closed();return true}if(ui.me){A.mex();return true}if(ui.tab!=='home'){ui.tab='home';ui.pick=null;go();return true}return false};
 window.__save=save;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(dirty())sync()}else{syWait=0;sync();if(ui.cook)awake(1);if(T&&T.done)nat('cancelAlarm');tick()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(dirty())sync()}else{syWait=0;sync();if(ui.day!==slotNow()&&!ui.modal&&!ui.cook)go(true);if(ui.cook)awake(1);if(T&&T.done)nat('cancelAlarm');tick()}});
 /* the Android app has downloaded a newer page (new menus, fixes) while this one was open */
 window.__newVersion=()=>{ui.newVer=true;if(!ui.cook&&!ui.modal)render(true)};
 document.body.insertAdjacentHTML('beforeend',Dish.defs);
-load();save();render();setInterval(tick,250);
+load();adopt();save();render();setInterval(tick,250);
 if(FB.project){sync();setInterval(()=>{if(!document.hidden&&Date.now()>syWait)sync()},POLL);addEventListener('online',()=>{syWait=0;sync()})}
 })();

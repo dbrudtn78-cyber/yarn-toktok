@@ -49,10 +49,14 @@ New recipes show up in the app under "새로 들어온 메뉴" for two weeks.
 ## Two phones, one household
 - Optional. One phone makes a code, the other types it in ("둘이 같이 보기" in the me screen). The code is the name of one
   Firestore document (`homes/<24 letters>`, project id in `FB` in `src/app.js`) and the only key to it: never log it, never
-  commit it. Shared: stock, pantry, shopping, plan, favourites, cooked. Settings (spice, tools, avoid) stay per phone.
+  commit it. Shared: today's dish, stock, pantry, shopping, plan, favourites, cooked and the
+  tastes (spice, tools, avoid).
+- Today's dish: a main dish in today's plan is the decision ("오늘은 이걸로 정하기" puts it there, `st.dec` says which phone did);
+  before that both phones show the same proposal (`st.hero`). Once decided, "다른 메뉴" only looks around on that phone.
 - `flat()`/`unflat()` turn the state into flat entries and back; `merge3()` merges them against `st.home.base`, the state
   both phones last agreed on; writes carry the version they were based on, so none is lost. A new kind of shared entry needs
-  a letter in `mine()`, `flat()` and `unflat()`. Older pages carry unknown entries along untouched.
+  a letter in `mine()`, `flat()` and `unflat()`. Older pages carry unknown entries along untouched, and `adopt()` takes them
+  over once an update understands them.
 - It polls every 6 s while on screen (free quota: 50,000 reads a day) and writes only when something changed.
 - The rules the owner pasted into the Firebase console are in `firestore.rules`. Change them there by asking the owner.
 - Test against the official emulator with two browser contexts and `window.__fb={project,host}` set before the page loads.
