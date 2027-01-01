@@ -212,7 +212,7 @@ function vMenu(){
   if(ui.pick){const d=new Date(ui.pick+'T00:00');s+=`<div class="note">${d.getMonth()+1}월 ${d.getDate()}일 식단에 넣을 메뉴를 골라요<button class="btn sm line" data-a="pickx">취소</button></div>`}
   s+=`<label class="search">${ic('search')}<input id="q" type="search" placeholder="메뉴나 재료 이름 (예: 두부)" value="${esc(ui.q)}" autocomplete="off" enterkeyhint="search"></label>`;
   const G=GRP.find(g=>g[0]===ui.grp);
-  s+=`<div id="mcat"${both()?' hidden':''}><div class="grp" role="group" aria-label="메인과 반찬 나누기">${GRP.map(g=>`<button data-a="grp" data-g="${g[0]}" aria-pressed="${g===G}">${g[1]}<small>${menuList(g[0]).length}</small></button>`).join('')}</div>
+  s+=`<div id="mcat"${both()?' hidden':''}><div class="mside" role="group" aria-label="메인과 반찬 나누기">${GRP.map(g=>`<button data-a="grp" data-g="${g[0]}" aria-pressed="${g===G}">${g[1]}<small>${menuList(g[0]).length}</small></button>`).join('')}</div>
    <div class="chips"><button class="chip" data-a="cat" data-c="" aria-pressed="${!ui.cat}">전체</button>${G[2].map(c=>`<button class="chip" data-a="cat" data-c="${c}" aria-pressed="${ui.cat===c}">${c}</button>`).join('')}</div></div>`;
   s+=`<div class="chips" style="margin-top:8px">${f.ing?`<button class="chip" data-a="flt" data-f="ing" aria-pressed="true">${esc(f.ing)} 들어간 메뉴 ✕</button>`:''}${FL.filter(x=>x[0]!=='one'||ui.grp==='main'||f.one).map(x=>`<button class="chip" data-a="flt" data-f="${x[0]}" aria-pressed="${!!f[x[0]]}">${x[1]}</button>`).join('')}</div>`;
   return s+`<div id="mlist">${mlist()}</div>`;

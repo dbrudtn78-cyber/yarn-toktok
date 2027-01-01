@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="duri-bapsang-build" content="20261231155948">
+<meta name="duri-bapsang-build" content="20270101162755">
 <title>오늘 뭐 먹지</title>
 <meta name="claude:search" content="오늘 뭐 먹지는 두 사람이 먹을 집밥을 고르고 만드는 요리 앱이에요. 2인분 레시피를 메인 메뉴와 반찬·국으로 나눠 오늘의 메인을 추천받고, 한 단계씩 넘기는 요리 모드와 타이머로 따라 만들고, 일주일 식단과 장보기 목록, 냉장고 재료 재고를 관리해요. 초록 체크 식탁보 위에 음식 사진과 그릇 그림이 놓인 밝은 화면이에요. 레시피 앱, 식단 플래너, 냉장고 재고 관리 앱이라고도 할 수 있어요.">
 <style>
@@ -56,10 +56,10 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;strok
 .btn.wide{width:100%}
 .btn[disabled]{opacity:.45}
 /* mains on one side, what goes with them on the other */
-.grp{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0;padding:4px;border-radius:18px;background:var(--mint)}
-.grp button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;font:400 18px/1 var(--fd);color:var(--leaf2)}
-.grp button small{font:700 12.5px/1 var(--fb);font-variant-numeric:tabular-nums;opacity:.8}
-.grp button[aria-pressed=true]{background:var(--leaf);color:#fff}
+.mside{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0;padding:4px;border-radius:18px;background:var(--mint)}
+.mside button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;font:400 18px/1 var(--fd);color:var(--leaf2)}
+.mside button small{font:700 12.5px/1 var(--fb);font-variant-numeric:tabular-nums;opacity:.8}
+.mside button[aria-pressed=true]{background:var(--leaf);color:#fff}
 .gh{font:400 20px/1.2 var(--fd);margin:14px 0 0;grid-column:1/-1}
 .gh:first-child{margin-top:0}
 .gh small{font:600 13px/1 var(--fb);color:var(--ink2);margin-left:3px}
@@ -659,7 +659,7 @@ function vMenu(){
   if(ui.pick){const d=new Date(ui.pick+'T00:00');s+=`<div class="note">${d.getMonth()+1}월 ${d.getDate()}일 식단에 넣을 메뉴를 골라요<button class="btn sm line" data-a="pickx">취소</button></div>`}
   s+=`<label class="search">${ic('search')}<input id="q" type="search" placeholder="메뉴나 재료 이름 (예: 두부)" value="${esc(ui.q)}" autocomplete="off" enterkeyhint="search"></label>`;
   const G=GRP.find(g=>g[0]===ui.grp);
-  s+=`<div id="mcat"${both()?' hidden':''}><div class="grp" role="group" aria-label="메인과 반찬 나누기">${GRP.map(g=>`<button data-a="grp" data-g="${g[0]}" aria-pressed="${g===G}">${g[1]}<small>${menuList(g[0]).length}</small></button>`).join('')}</div>
+  s+=`<div id="mcat"${both()?' hidden':''}><div class="mside" role="group" aria-label="메인과 반찬 나누기">${GRP.map(g=>`<button data-a="grp" data-g="${g[0]}" aria-pressed="${g===G}">${g[1]}<small>${menuList(g[0]).length}</small></button>`).join('')}</div>
    <div class="chips"><button class="chip" data-a="cat" data-c="" aria-pressed="${!ui.cat}">전체</button>${G[2].map(c=>`<button class="chip" data-a="cat" data-c="${c}" aria-pressed="${ui.cat===c}">${c}</button>`).join('')}</div></div>`;
   s+=`<div class="chips" style="margin-top:8px">${f.ing?`<button class="chip" data-a="flt" data-f="ing" aria-pressed="true">${esc(f.ing)} 들어간 메뉴 ✕</button>`:''}${FL.filter(x=>x[0]!=='one'||ui.grp==='main'||f.one).map(x=>`<button class="chip" data-a="flt" data-f="${x[0]}" aria-pressed="${!!f[x[0]]}">${x[1]}</button>`).join('')}</div>`;
   return s+`<div id="mlist">${mlist()}</div>`;
