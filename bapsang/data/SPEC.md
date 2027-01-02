@@ -95,6 +95,23 @@ The app draws every dish from above, in its vessel, from `look`:
   dumpling gimbap toast jeon(부침개) cutlet(돈까스) steak wrap(또띠아롤·월남쌈) mussel(홍합)
   riceball(주먹밥·무스비) skewer(꼬치) pancake(핫케이크) avocado broccoli pineapple sauce-red sauce-white sauce-brown
 
+## Sources: data/sources.json
+
+The recipes were written by an AI for two servings and then compared with published recipes of the same dish. Every recipe needs an
+entry, which the app shows under "레시피 출처":
+`"<id>": {"cmp": "...", "refs": [{"url", "title", "by", "rate", "rev", "near"?}]}`
+
+- `refs`: 1–3 pages of www.10000recipe.com, wtable.co.kr or semie.cooking that somebody opened and read; `title`, `by` (author), `rate`
+  and `rev` (rating, number of reviews; 0 when the site has none) are copied from the page. Never a link from memory.
+  `near`: only when the page is not exactly the same dish, in Korean what it is.
+- `cmp`: one sentence in 해요체 on what is the same and what differs from ours, with numbers.
+- When the amounts or steps of a recipe change, compare again and correct `cmp`.
+
+## Photos: data/photos.json
+
+`near` says which dish the photo really shows when it is not this one ("아귀찜" on 콩나물 해물찜); the app writes it on the photo.
+Look at the picture and at its original title before leaving `near` out.
+
 ## Check your work
 
 Run `python3 tools/check.py <your file>` from the project root and fix every error. Then read each recipe once more

@@ -12,7 +12,8 @@
 "spam-kimchi-jjigae": {
 "by": "Arnold Gatilao",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/arndog/9990167823"
+"url": "https://www.flickr.com/photos/arndog/9990167823",
+"near": "부대찌개"
 },
 "doenjang-jjigae": {
 "by": "Daehyun Park",
@@ -20,9 +21,10 @@
 "url": "https://www.flickr.com/photos/34828108@N04/4686174989/"
 },
 "chadol-doenjang-jjigae": {
-"by": "avlxyz",
-"lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/10559879@N00/3327400231/"
+"by": "debbietingzon",
+"lic": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/32031278@N03/12542052795/",
+"near": "된장찌개"
 },
 "dallae-doenjang-jjigae": {
 "by": "행복한 초록개구리",
@@ -57,7 +59,8 @@
 "gochujang-jjigae": {
 "by": "veroyama",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/veroyama/8629957449/"
+"url": "https://www.flickr.com/photos/veroyama/8629957449/",
+"near": "매운 찌개"
 },
 "dongtae-jjigae": {
 "by": "KFoodaddict",
@@ -92,17 +95,20 @@
 "eolkeun-sogogiguk": {
 "by": "avlxyz",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/10559879@N00/3328233606/"
+"url": "https://www.flickr.com/photos/10559879@N00/3328233606/",
+"near": "육개장"
 },
 "ban-gyetang": {
 "by": "Matt @ PEK",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/21065622@N08/3992412200/"
+"url": "https://www.flickr.com/photos/21065622@N08/3992412200/",
+"near": "삼계탕"
 },
 "dak-gomtang": {
 "by": "kkirugi",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/kkirugi/10179571526"
+"url": "https://www.flickr.com/photos/kkirugi/10179571526",
+"near": "삼계탕"
 },
 "deunggalbi-gamjatang": {
 "by": "행복경제교육연구소",
@@ -122,7 +128,8 @@
 "dubu-jeongol": {
 "by": "Yusuke ********",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/36571434@N03/4233103090"
+"url": "https://www.flickr.com/photos/36571434@N03/4233103090",
+"near": "돼지고기 두부전골"
 },
 "shabu-shabu": {
 "by": "City Foodsters",
@@ -177,7 +184,8 @@
 "yeongeun-deulkkae-muchim": {
 "by": "avlxyz",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/10559879@N00/2436585154/"
+"url": "https://www.flickr.com/photos/10559879@N00/2436585154/",
+"near": "연근볶음"
 },
 "ttukbaegi-gyeran-jjim": {
 "by": "stu_spivack",
@@ -262,7 +270,8 @@
 "gamjachae-jeon": {
 "by": "Rusty Clark - On the Air M-F 8am-noon",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/rusty_clark/11016668073"
+"url": "https://www.flickr.com/photos/rusty_clark/11016668073",
+"near": "폴란드식 감자전"
 },
 "aehobakchae-jeon": {
 "by": "Whitney",
@@ -282,7 +291,8 @@
 "butter-ganjang-gyeranbap": {
 "by": "Joy",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/joyosity/4497891659"
+"url": "https://www.flickr.com/photos/joyosity/4497891659",
+"near": "달걀 올린 볶음밥"
 },
 "jjajangbap": {
 "by": "debbietingzon",
@@ -342,7 +352,8 @@
 "kkakdugi-bokkeumbap": {
 "by": "justgrimes",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/44718928@N00/5769856071/"
+"url": "https://www.flickr.com/photos/44718928@N00/5769856071/",
+"near": "김치볶음밥"
 },
 "gyeran-bokkeumbap": {
 "by": "t-mizo",
@@ -362,7 +373,8 @@
 "sogogi-yachae-juk": {
 "by": "Arnold Gatilao",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/arndog/15698407038"
+"url": "https://www.flickr.com/photos/arndog/15698407038",
+"near": "닭고기 쌀죽"
 },
 "gyeran-juk": {
 "by": "Ryosuke Hosoi",
@@ -372,7 +384,8 @@
 "dak-juk": {
 "by": "John Ong",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/puck777/2993494359"
+"url": "https://www.flickr.com/photos/puck777/2993494359",
+"near": "홍콩식 쌀죽"
 },
 "bajirak-kalguksu": {
 "by": "travel oriented",
@@ -387,7 +400,8 @@
 "deulkkae-kalguksu": {
 "by": "eekim",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/63669472@N00/5153486132/"
+"url": "https://www.flickr.com/photos/63669472@N00/5153486132/",
+"near": "칼국수"
 },
 "gamja-sujebi": {
 "by": "방신애",
@@ -405,9 +419,9 @@
 "url": "https://www.flickr.com/photos/71711641@N00/277084606/"
 },
 "deulgireum-makguksu": {
-"by": "eekim",
+"by": "lazy fri13th",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/63669472@N00/340033924/"
+"url": "https://commons.wikimedia.org/wiki/File:Deul-gireum-mak-guksu_1.jpg"
 },
 "duyu-kongguksu": {
 "by": "egg™",
@@ -432,7 +446,8 @@
 "jjamppong-tang": {
 "by": "Pengdo-oing",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/59658513@N00/7368289676/"
+"url": "https://www.flickr.com/photos/59658513@N00/7368289676/",
+"near": "삼선짬뽕"
 },
 "tteokbokki": {
 "by": "debbietingzon",
@@ -442,7 +457,8 @@
 "ganjang-tteokbokki": {
 "by": "Christopher",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/qilin/1966662345"
+"url": "https://www.flickr.com/photos/qilin/1966662345",
+"near": "간장 문어 떡볶음"
 },
 "gireum-tteokbokki": {
 "by": "Hyeon-Jeong Suk",
@@ -475,9 +491,9 @@
 "url": "https://www.flickr.com/photos/61056459@N05/7682228954/"
 },
 "pa-gyeran-ramyeon": {
-"by": "geraldford",
-"lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/26379979@N05/7423231716/"
+"by": "debbietingzon",
+"lic": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/32031278@N03/9515723280/"
 },
 "sundubu-ramyeon": {
 "by": "T.Tseng",
@@ -502,7 +518,8 @@
 "baechu-geotjeori": {
 "by": "jonathan bartolome",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/134927165@N04/19791840178"
+"url": "https://www.flickr.com/photos/134927165@N04/19791840178",
+"near": "배추김치"
 },
 "kkakdugi-damgeugi": {
 "by": "sleepyneko",
@@ -575,14 +592,15 @@
 "url": "https://www.flickr.com/photos/58819758@N00/11724587236/"
 },
 "chilli-saeu": {
-"by": "Debbie Tingzon",
+"by": "hm7hm7",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/ilove9and23/15842206582"
+"url": "https://www.flickr.com/photos/26473912@N04/7179981376/"
 },
 "cream-saeu": {
-"by": "Krista",
+"by": "arnold | inuyaki",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/scaredykat/3254997404"
+"url": "https://www.flickr.com/photos/58819758@N00/11724088616/",
+"near": "호두 크림새우"
 },
 "curry-udon": {
 "by": "machu.",
@@ -602,7 +620,8 @@
 "maneuljjong-pasta": {
 "by": "adactio",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/74105777@N00/8516510123/"
+"url": "https://www.flickr.com/photos/74105777@N00/8516510123/",
+"near": "마늘잎 파스타"
 },
 "gaji-dwaejigogi-bokkeum": {
 "by": "Kakei.R",
@@ -630,9 +649,9 @@
 "url": "https://commons.wikimedia.org/wiki/File:Yuringi.jpg"
 },
 "dakdarisal-teriyaki-gui": {
-"by": "Sinchen.Lin",
+"by": "arnold | inuyaki",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/linsinchen/6918654934"
+"url": "https://www.flickr.com/photos/58819758@N00/3205590826/"
 },
 "teriyaki-chicken-deopbap": {
 "by": "mosespreciado",
@@ -642,7 +661,8 @@
 "chamchi-jumeokbap": {
 "by": "sushi♥ina",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/30360780@N02/3253998184"
+"url": "https://www.flickr.com/photos/30360780@N02/3253998184",
+"near": "주먹밥"
 },
 "bansuk-gyeranjang": {
 "by": "june29",
@@ -650,9 +670,9 @@
 "url": "https://www.flickr.com/photos/21733281@N00/3411197548/"
 },
 "bajirak-tang": {
-"by": "T.Tseng",
+"by": "kimi-",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/68147320@N02/18484860116"
+"url": "https://www.flickr.com/photos/99045853@N00/4586587002/"
 },
 "bajirak-suljjim": {
 "by": "jaycross",
@@ -667,7 +687,8 @@
 "honghap-tomato-jjim": {
 "by": "Elsie Hui",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/elsiehui/16661231357"
+"url": "https://www.flickr.com/photos/elsiehui/16661231357",
+"near": "홍합찜"
 },
 "dwaejigogi-chashu": {
 "by": "Krista",
@@ -675,9 +696,9 @@
 "url": "https://www.flickr.com/photos/scaredykat/15793117388"
 },
 "sogogi-maneuljjong-bokkeum": {
-"by": "bfishadow",
-"lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/bfishadow/4482151292"
+"by": "hemiolia",
+"lic": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/21391589@N06/2228608058/"
 },
 "dwaeji-gochu-japchae": {
 "by": "Naotake Murayama",
@@ -685,9 +706,10 @@
 "url": "https://www.flickr.com/photos/naotakem/11216601365"
 },
 "chop-steak": {
-"by": "Paul Keller",
+"by": "bgreenlee",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/paulk/7570474076"
+"url": "https://www.flickr.com/photos/17974268@N00/2582484647/",
+"near": "베트남식 찹스테이크"
 },
 "hambak-steak": {
 "by": "Hajime NAKANO",
@@ -705,9 +727,9 @@
 "url": "https://commons.wikimedia.org/wiki/File:Homemade_Cream_stew.jpg"
 },
 "cheese-doria": {
-"by": "Sinchen.Lin",
-"lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/linsinchen/8130793050"
+"by": "dreamcat115",
+"lic": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/28012204@N03/2960689508/"
 },
 "gamja-gratin": {
 "by": "jules",
@@ -722,7 +744,8 @@
 "ojingeo-butter-gui": {
 "by": "Carrie Kellenberger I globetrotterI",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/33726063@N00/4270910503/"
+"url": "https://www.flickr.com/photos/33726063@N00/4270910503/",
+"near": "오징어구이"
 },
 "gambas": {
 "by": "IndyDina with Mr. Wonderful",
@@ -732,7 +755,8 @@
 "butter-garlic-saeu-gui": {
 "by": "Gail",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/gail_thepinkpeppercorn/4873033886"
+"url": "https://www.flickr.com/photos/gail_thepinkpeppercorn/4873033886",
+"near": "오렌지 새우구이"
 },
 "avocado-toast": {
 "by": "T.Tseng",
@@ -865,9 +889,9 @@
 "url": "https://www.flickr.com/photos/glenmaclarty/6513813009/"
 },
 "aglio-olio": {
-"by": "T.Tseng",
+"by": "Tranpan23",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/68147320@N02/9115510724"
+"url": "https://www.flickr.com/photos/78077658@N02/8602691824/"
 },
 "bolognese-pasta": {
 "by": "Iain Cameron",
@@ -897,7 +921,8 @@
 "tomato-risotto": {
 "by": "Yusuke Kawasaki",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/u-suke/2874027053"
+"url": "https://www.flickr.com/photos/u-suke/2874027053",
+"near": "해물 리조또"
 },
 "egg-in-hell": {
 "by": "Joy",
@@ -940,9 +965,9 @@
 "url": "https://www.flickr.com/photos/90155432@N02/8522499632/"
 },
 "chicken-caesar-salad": {
-"by": "Geoff Peters",
+"by": "Lehigh Valley, PA",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/gpeters/4465745783"
+"url": "https://www.flickr.com/photos/32075561@N06/6477958695/"
 },
 "cobb-salad": {
 "by": "Neeta Lind",
@@ -955,9 +980,10 @@
 "url": "https://www.flickr.com/photos/dpstyles/8758886390"
 },
 "tomato-marinade": {
-"by": "with wind",
-"lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/withwind/14646477141"
+"by": "klipsch_soundman",
+"lic": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/35503756@N00/5576275545/",
+"near": "반건조 토마토 마리네이드"
 },
 "quesadilla": {
 "by": "Krista",
@@ -1035,9 +1061,10 @@
 "url": "https://www.flickr.com/photos/adactio/6173064258"
 },
 "curry-chicken-gui": {
-"by": "Maurina Rara",
+"by": "Norisa1",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/maurina/7960987228"
+"url": "https://www.flickr.com/photos/40781985@N08/8535621419/",
+"near": "향신료 닭다리살구이"
 },
 "dakgaseumsal-steak": {
 "by": "monirquazi",
@@ -1087,7 +1114,8 @@
 "yangbaechu-bokkeum": {
 "by": "Naotake Murayama",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/naotakem/13772058744"
+"url": "https://www.flickr.com/photos/naotakem/13772058744",
+"near": "달걀 양배추볶음"
 },
 "brunch-plate": {
 "by": "Vernon Chan",
@@ -1127,7 +1155,8 @@
 "samchi-gui": {
 "by": "pelican",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/85936780@N00/5799796351/"
+"url": "https://www.flickr.com/photos/85936780@N00/5799796351/",
+"near": "삼치 데리야끼"
 },
 "kkoma-gimbap": {
 "by": "debbietingzon",
@@ -1137,12 +1166,14 @@
 "chamchi-mayo-gimbap": {
 "by": "lisadragon",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/57716646@N00/3598088574/"
+"url": "https://www.flickr.com/photos/57716646@N00/3598088574/",
+"near": "김밥"
 },
 "rose-tteokbokki": {
 "by": "Coco Kim",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/78292210@N05/13309432025/"
+"url": "https://www.flickr.com/photos/78292210@N05/13309432025/",
+"near": "떡볶이"
 },
 "ueong-jorim": {
 "by": "AsianLifestyleDesign",
@@ -1187,7 +1218,8 @@
 "yangbaechu-jjim-ssamjang": {
 "by": "Joi",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/35034362831@N01/409387835/"
+"url": "https://www.flickr.com/photos/35034362831@N01/409387835/",
+"near": "양배추찜과 호두장"
 },
 "albaechu-daepae-jjim": {
 "by": "pelican",
@@ -1205,14 +1237,15 @@
 "url": "https://www.flickr.com/photos/30397825@N00/8752024929/"
 },
 "goguma-cheese-gui": {
-"by": "Damian Mullins",
+"by": "mary_thompson",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/33776097@N00/7454349194/"
+"url": "https://www.flickr.com/photos/22274381@N03/5141754809/"
 },
 "gamja-sandwich": {
-"by": "oztenphoto",
+"by": "norio_nomura",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/30663385@N00/3150918853/"
+"url": "https://www.flickr.com/photos/35973682@N04/5694528069/",
+"near": "감자샐러드 샌드위치"
 },
 "cream-risotto": {
 "by": "Ewan-M",
@@ -1230,9 +1263,10 @@
 "url": "https://www.flickr.com/photos/85936780@N00/5148664340/"
 },
 "daepae-samgyeop-deopbap": {
-"by": "Le ciel azuré",
+"by": "hirotomo",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/12057629@N04/9232620206/"
+"url": "https://www.flickr.com/photos/80438038@N00/6723670709/",
+"near": "일본식 돼지고기덮밥"
 },
 "jjukkumi-bokkeum": {
 "by": "박家상민",
@@ -1262,12 +1296,14 @@
 "gaji-ganjang-jorim": {
 "by": "aaaaavry",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/44923873@N08/4432286639/"
+"url": "https://www.flickr.com/photos/44923873@N08/4432286639/",
+"near": "가지볶음"
 },
 "ham-gamja-bokkeum": {
 "by": "vidalia_11",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/56832361@N00/238135665/"
+"url": "https://www.flickr.com/photos/56832361@N00/238135665/",
+"near": "감자볶음"
 },
 "sundubu-gyerantang": {
 "by": "Jinho.Jung",
@@ -1297,7 +1333,8 @@
 "kongnamul-haemuljjim": {
 "by": "stu_spivack",
 "lic": "CC BY-SA 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Agujjim-01.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Agujjim-01.jpg",
+"near": "아귀찜"
 },
 "kkwarigochu-myeolchi": {
 "by": "차차PD",
@@ -1347,12 +1384,14 @@
 "kkongchi-kimchi-jjigae": {
 "by": "travel oriented",
 "lic": "CC BY-SA 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Gimchi-jjigae_1.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Gimchi-jjigae_1.jpg",
+"near": "김치찌개"
 },
 "bajirak-doenjang-jjigae": {
 "by": "jyleen21",
 "lic": "CC0",
-"url": "https://commons.wikimedia.org/wiki/File:Doenjang-jjigae.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Doenjang-jjigae.jpg",
+"near": "된장찌개"
 },
 "dakgaejang": {
 "by": "Dr 방원장",
@@ -1367,7 +1406,8 @@
 "bajirak-miyeokguk": {
 "by": "국립국어원",
 "lic": "CC BY-SA 2.0 KR",
-"url": "https://commons.wikimedia.org/wiki/File:Miyeok-guk.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Miyeok-guk.jpg",
+"near": "미역국"
 },
 "kimchi-guk": {
 "by": "Brücke-Osteuropa",
@@ -1397,7 +1437,8 @@
 "yeondubu-salad": {
 "by": "yomi955",
 "lic": "CC BY 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Hiyayakko_with_kani-kamaboko_by_yomi955.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Hiyayakko_with_kani-kamaboko_by_yomi955.jpg",
+"near": "게살 냉두부"
 },
 "danhobak-juk": {
 "by": "lazy fri13th",
@@ -1427,7 +1468,8 @@
 "gochujang-eomuk-bokkeum": {
 "by": "Charles Haynes",
 "lic": "CC BY-SA 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Eomuk-bokkeum_1.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Eomuk-bokkeum_1.jpg",
+"near": "간장 어묵볶음"
 },
 "mu-namul": {
 "by": "초롱",
@@ -1495,9 +1537,10 @@
 "url": "https://commons.wikimedia.org/wiki/File:Kkanpunggi.jpg"
 },
 "chadol-buchu-bokkeum": {
-"by": "chomjong",
-"lic": "CC BY 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Buchu-japchae.jpg"
+"by": "dreamcat115",
+"lic": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/28012204@N03/3325042017/",
+"near": "소고기 청경채볶음"
 },
 "buchu-muchim": {
 "by": "배누리바느질하는농부",
@@ -1522,7 +1565,8 @@
 "haemul-gulsauce-bokkeum": {
 "by": "숭굴이",
 "lic": "CC BY 4.0",
-"url": "https://commons.wikimedia.org/wiki/File:Palbo-chae.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Palbo-chae.jpg",
+"near": "팔보채"
 },
 "yukjeon": {
 "by": "굿바이 조미료",
@@ -1575,9 +1619,9 @@
 "url": "https://commons.wikimedia.org/wiki/File:Kongjaban_(savoury_soybean).jpg"
 },
 "gajami-jorim": {
-"by": "karendotcom127",
-"lic": "CC BY 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Saengseon_jorim-01.jpg"
+"by": "norio_nomura",
+"lic": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/35973682@N04/8820594626/"
 },
 "doraji-muchim": {
 "by": "jetalone",
@@ -1602,12 +1646,14 @@
 "dubu-gui-yangnyeomjang": {
 "by": "stuart_spivack",
 "lic": "CC BY-SA 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Korean.food-Dubujjim-02.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Korean.food-Dubujjim-02.jpg",
+"near": "두부찜"
 },
 "gaji-muchim": {
 "by": "Hyeon-Jeong Suk",
 "lic": "CC BY 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Gaji-bokkeum.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Gaji-bokkeum.jpg",
+"near": "가지볶음"
 },
 "oi-bokkeum": {
 "by": "Hyeon-Jeong Suk",
@@ -1652,7 +1698,8 @@
 "gul-guk": {
 "by": "Dr 방원장",
 "lic": "CC BY 4.0",
-"url": "https://commons.wikimedia.org/wiki/File:Gul-gukbap.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Gul-gukbap.jpg",
+"near": "굴국밥"
 },
 "haemul-nurungjitang": {
 "by": "Jirka Matousek",
@@ -1667,22 +1714,26 @@
 "mukeunji-dakjjim": {
 "by": "cherrylet",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/85508296@N00/8339444859/"
+"url": "https://www.flickr.com/photos/85508296@N00/8339444859/",
+"near": "김치 닭고기찌개"
 },
 "rose-jjimdak": {
 "by": "stu_spivack",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/35034346243@N01/4315705466/"
+"url": "https://www.flickr.com/photos/35034346243@N01/4315705466/",
+"near": "크림 파프리카 치킨"
 },
 "chadolbagi-deopbap": {
 "by": "hirotomo",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/80438038@N00/6904566388/"
+"url": "https://www.flickr.com/photos/80438038@N00/6904566388/",
+"near": "소고기덮밥"
 },
 "myeongran-avocado-deopbap": {
 "by": "Dai44",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/70508773@N00/8436287191/"
+"url": "https://www.flickr.com/photos/70508773@N00/8436287191/",
+"near": "아보카도 덮밥"
 },
 "gesal-gyeran-deopbap": {
 "by": "f99aq8ove",
@@ -1702,12 +1753,14 @@
 "spam-jjageuli": {
 "by": "LWYang",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/86688834@N00/12023548505/"
+"url": "https://www.flickr.com/photos/86688834@N00/12023548505/",
+"near": "부대찌개"
 },
 "dubu-saeujeot-jjigae": {
 "by": "daiki_moriyama",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/57828856@N03/8539530400/"
+"url": "https://www.flickr.com/photos/57828856@N03/8539530400/",
+"near": "일본식 두부탕"
 },
 "dubu-gyeran-buchim": {
 "by": "sleepyneko",
@@ -1732,17 +1785,20 @@
 "sogogi-sukju-bokkeum": {
 "by": "kimishowota",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/22598122@N03/3902024239/"
+"url": "https://www.flickr.com/photos/22598122@N03/3902024239/",
+"near": "소고기 숙주덮밥"
 },
 "spam-mayo-deopbap": {
-"by": "arnold | inuyaki",
-"lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/58819758@N00/10180056005/"
+"by": "hirotomo",
+"lic": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/80438038@N00/8623979228/",
+"near": "스팸 아보카도덮밥"
 },
 "sangchu-geotjeori": {
 "by": "bpbailey",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/40285828@N00/5969174737/"
+"url": "https://www.flickr.com/photos/40285828@N00/5969174737/",
+"near": "상추 샐러드"
 },
 "matsal-oi-salad": {
 "by": "digipam",
@@ -1760,14 +1816,16 @@
 "url": "https://commons.wikimedia.org/wiki/File:Chamnamul_muchim_(Pimpinella_brachycarpa).jpg"
 },
 "ganjang-bibim-guksu": {
-"by": "lazy fri13th",
-"lic": "CC BY 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Deul-gireum-mak-guksu_1.jpg"
+"by": "Mr Michael Phams",
+"lic": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/32003811@N04/4269997527/",
+"near": "차가운 간장 비빔면"
 },
 "eomuk-udon": {
 "by": "horax zeigt hier",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/22384617@N08/5624562304/"
+"url": "https://www.flickr.com/photos/22384617@N08/5624562304/",
+"near": "해물 우동"
 },
 "toowoomba-pasta": {
 "by": "maaco",
@@ -1797,7 +1855,8 @@
 "godeungeo-curry-gui": {
 "by": "stu_spivack",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/35034346243@N01/6848827495/"
+"url": "https://www.flickr.com/photos/35034346243@N01/6848827495/",
+"near": "고등어 소금구이"
 },
 "dubu-beoseot-bokkeum": {
 "by": "stu_spivack",
@@ -1827,47 +1886,55 @@
 "sogogi-gaji-bokkeum": {
 "by": "stu_spivack",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/35034346243@N01/220755418/"
+"url": "https://www.flickr.com/photos/35034346243@N01/220755418/",
+"near": "돼지고기 가지볶음"
 },
 "budae-bokkeum": {
 "by": "_rockinfree",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/21720438@N03/2394678352/"
+"url": "https://www.flickr.com/photos/21720438@N03/2394678352/",
+"near": "소시지 채소볶음"
 },
 "samgyeopsal-minari-bokkeum": {
 "by": "Kakei.R",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/32539604@N00/9006519780/"
+"url": "https://www.flickr.com/photos/32539604@N00/9006519780/",
+"near": "돼지고기 소송채볶음"
 },
 "ojingeo-jjigae": {
 "by": "jeffreyw",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/7927684@N03/4599540428/"
+"url": "https://www.flickr.com/photos/7927684@N03/4599540428/",
+"near": "매운 오징어국"
 },
 "paengi-beoseot-jeon": {
 "by": "Maggie Hoffman",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/8830972@N08/3310132192/"
+"url": "https://www.flickr.com/photos/8830972@N08/3310132192/",
+"near": "파전"
 },
 "kimchi-juk": {
 "by": "yoppy",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/44124362019@N01/2303969595/"
+"url": "https://www.flickr.com/photos/44124362019@N01/2303969595/",
+"near": "일본식 전골 죽"
 },
 "sundubu-gyeran-deopbap": {
 "by": "yoppy",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/44124362019@N01/5568574026/"
+"url": "https://www.flickr.com/photos/44124362019@N01/5568574026/",
+"near": "두부 아보카도덮밥"
 },
 "yeolmu-guksu": {
-"by": "KOREA.NET - Official page of the Republic of Korea",
-"lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/42438955@N05/4594141131/"
+"by": "대경라이프",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Gimchi-mari-guksu_2.jpg",
+"near": "김치말이 국수"
 },
 "kimchi-mari-guksu": {
-"by": "hirotomo",
-"lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/80438038@N00/4792459090/"
+"by": "대경라이프",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Gimchi-mari-guksu_1.jpg"
 },
 "jjajang-tteokbokki": {
 "by": "debbietingzon",
@@ -1877,47 +1944,56 @@
 "gajibap": {
 "by": "zenjiro",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/33528667@N00/5106476361/"
+"url": "https://www.flickr.com/photos/33528667@N00/5106476361/",
+"near": "마파 가지덮밥"
 },
 "mubap": {
 "by": "Kanko*",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/29282750@N00/29909534/"
+"url": "https://www.flickr.com/photos/29282750@N00/29909534/",
+"near": "일본식 영양밥"
 },
 "sogogi-mu-jorim": {
 "by": "Kakei.R",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/32539604@N00/10671118676/"
+"url": "https://www.flickr.com/photos/32539604@N00/10671118676/",
+"near": "돼지고기 무조림"
 },
 "gyeran-gimbap": {
-"by": "m-louis",
-"lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/32413914@N00/337645059/"
+"by": "debbietingzon",
+"lic": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/32031278@N03/6001005824/",
+"near": "김밥"
 },
 "aehobak-dwaeji-jjigae": {
 "by": "nyaa_birdies_perch",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/94862897@N00/5014791731/"
+"url": "https://www.flickr.com/photos/94862897@N00/5014791731/",
+"near": "돼지고기 버섯찌개"
 },
 "broccoli-dubu-muchim": {
 "by": "Qfamily",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/98545783@N00/2254148709/"
+"url": "https://www.flickr.com/photos/98545783@N00/2254148709/",
+"near": "두부 브로콜리볶음"
 },
 "kkwarigochu-jjim": {
 "by": "Edsel L",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/27119975@N00/10238208264/"
+"url": "https://www.flickr.com/photos/27119975@N00/10238208264/",
+"near": "꽈리고추구이"
 },
 "gamja-guk": {
 "by": "nvarchar",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/104166365@N06/12788963675/"
+"url": "https://www.flickr.com/photos/104166365@N06/12788963675/",
+"near": "감자 돼지고기 수프"
 },
 "sogogi-baechuguk": {
 "by": "dreamcat115",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/28012204@N03/6925726229/"
+"url": "https://www.flickr.com/photos/28012204@N03/6925726229/",
+"near": "고기완자 배추국"
 },
 "yeolmu-bibimbap": {
 "by": "Teemeah",
@@ -1927,22 +2003,26 @@
 "mandu-gangjeong": {
 "by": "Sucimulia",
 "lic": "CC BY-SA 4.0",
-"url": "https://commons.wikimedia.org/wiki/File:Toppokki_with_Fried_Mandu.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Toppokki_with_Fried_Mandu.jpg",
+"near": "튀김만두를 올린 떡볶이"
 },
 "tortilla-pizza": {
 "by": "jeffreyw",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/7927684@N03/4978524868/"
+"url": "https://www.flickr.com/photos/7927684@N03/4978524868/",
+"near": "피타빵 피자"
 },
 "chamchi-mayo-deopbap": {
 "by": "Coco Kim",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/78292210@N05/9820510746/"
+"url": "https://www.flickr.com/photos/78292210@N05/9820510746/",
+"near": "참치 오므라이스"
 },
 "yangbaechu-chamchi-deopbap": {
 "by": "cherrylet",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/85508296@N00/8463384054/"
+"url": "https://www.flickr.com/photos/85508296@N00/8463384054/",
+"near": "양배추 소고기덮밥"
 },
 "kongnamul-bap": {
 "by": "빙고",
@@ -1952,17 +2032,20 @@
 "aehobak-saeujeotguk": {
 "by": "anneheathen",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/52066925@N00/5650112498/"
+"url": "https://www.flickr.com/photos/52066925@N00/5650112498/",
+"near": "애호박 버섯 국수"
 },
 "ojingeo-muguk": {
-"by": "Sous Chef",
+"by": "jonny goldstein",
 "lic": "CC BY 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Ojingeo-guk-bap.jpg"
+"url": "https://www.flickr.com/photos/85952969@N00/2529343770/",
+"near": "맑은 오징어국"
 },
 "kkongchi-kimchi-jjim": {
 "by": "행복한 초록개구리",
 "lic": "CC BY 4.0",
-"url": "https://commons.wikimedia.org/wiki/File:Kkongchi-jorim.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Kkongchi-jorim.jpg",
+"near": "꽁치조림"
 },
 "chamchi-jeon": {
 "by": "vernieman",
@@ -1972,12 +2055,14 @@
 "dubu-kimchi-jjim": {
 "by": "jefferyloo",
 "lic": "CC BY-SA 2.0",
-"url": "https://www.flickr.com/photos/58915463@N05/5400123567/"
+"url": "https://www.flickr.com/photos/58915463@N05/5400123567/",
+"near": "두부 김치찌개"
 },
 "spam-jeon": {
 "by": "아침꿀물",
 "lic": "CC BY-SA 3.0",
-"url": "https://commons.wikimedia.org/wiki/File:Sausage-jeon.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Sausage-jeon.jpg",
+"near": "분홍 소시지전"
 },
 "buchu-jeon": {
 "by": "akdrhWkd",
@@ -1992,7 +2077,8 @@
 "deulkkae-miyeokguk": {
 "by": "chomjong",
 "lic": "CC BY 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Pyogo-miyeok-guk.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Pyogo-miyeok-guk.jpg",
+"near": "표고버섯 미역국"
 },
 "kongnamul-bulgogi": {
 "by": "에그란",
@@ -2002,7 +2088,8 @@
 "beoseot-deulkkae-tang": {
 "by": "Dr 방원장",
 "lic": "CC BY 4.0",
-"url": "https://commons.wikimedia.org/wiki/File:Deulkkae-beoseot-sujebi.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Deulkkae-beoseot-sujebi.jpg",
+"near": "들깨 버섯 수제비"
 },
 "millefeuille-nabe": {
 "by": "yt_siden",
@@ -2012,16 +2099,19 @@
 "hwangtaechae-muchim": {
 "by": "Joseph Steinberg (Baltimoron in Korea)",
 "lic": "CC BY-SA 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Ojingeochae_bokkeum-01.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Ojingeochae_bokkeum-01.jpg",
+"near": "오징어채볶음"
 },
 "kimchi-kongnamulguk": {
 "by": "charlie applebottom",
 "lic": "CC BY 2.0",
-"url": "https://www.flickr.com/photos/40046624@N00/624675505/"
+"url": "https://www.flickr.com/photos/40046624@N00/624675505/",
+"near": "콩나물국밥"
 },
 "dwaeji-jjageuli": {
 "by": "lazy fri13th",
 "lic": "CC BY 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Dwaeji-gogi-duruchigi.jpg"
+"url": "https://commons.wikimedia.org/wiki/File:Dwaeji-gogi-duruchigi.jpg",
+"near": "돼지고기 두루치기"
 }
 }

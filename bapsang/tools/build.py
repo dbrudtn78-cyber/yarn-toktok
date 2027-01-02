@@ -38,6 +38,15 @@ for r in recipes:
     assert m["by"] and m["lic"] and m["url"].startswith("https://"), f"photo credit incomplete: {r['id']}"
     r["p"] = hashlib.sha1(open(f, "rb").read()).hexdigest()[:6]
     credits.append([r["id"], m["by"], m["lic"], m["url"]])
+    if m.get("near"):  # the photo shows a similar dish, not this one: the app says which
+        r["near"] = m["near"]
+# sources: data/sources.json names the published recipes each dish was compared with (checked by tools/check.py)
+sj = os.path.join(ROOT, "data/sources.json")
+sources = json.load(open(sj, encoding="utf-8")) if os.path.exists(sj) else {}
+for r in recipes:
+    x = sources.get(r["id"])
+    if x:
+        r["src"] = {"c": x["cmp"], "r": [[s["url"], s["title"], s["by"], s["rate"], s["rev"]] + ([s["near"]] if s.get("near") else []) for s in x["refs"]]}
 data = json.dumps({"ing": ing, "recipes": recipes, "credits": credits}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 html = rd("src/app.html")
 for name in ("dish.js", "app.js"):
@@ -51,4 +60,4 @@ html, n = re.subn(r'(<meta name="duri-bapsang-build" content=")\d{14}(">)', r"\g
 assert n == 1, "build stamp not found"
 assert html.startswith("<!DOCTYPE html>") and html.rstrip().endswith("</html>")
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
-print(f"build {now}: {len(recipes)} recipes ({len(credits)} with photos), {len(ing)} ingredients, {len(html) // 1024} KB")
+print(f"build {now}: {len(recipes)} recipes ({len(credits)} with photos, {sum(1 for r in recipes if r.get("near"))} of them of a similar dish; {sum(1 for r in recipes if r.get("src"))} with sources), {len(ing)} ingredients, {len(html) // 1024} KB")

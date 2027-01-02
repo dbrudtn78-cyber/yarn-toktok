@@ -151,6 +151,32 @@ def check_file(path, ING, seen_id, seen_name):
     return errs, len(data)
 
 
+SRC_URL = re.compile(r"https://(www\.10000recipe\.com/recipe/\d+|wtable\.co\.kr/recipes/[A-Za-z0-9]+|semie\.cooking/recipe-lab/archive/[\w%.~-]+)")
+
+
+def check_extra(ids, errs):
+    """data/sources.json (published recipes every dish was compared with) and the labels in data/photos.json."""
+    f = os.path.join(ROOT, "data/sources.json")
+    src = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+    E = lambda i, m: errs.append(f"sources.json: {i}: {m}")
+    for i in sorted(ids - src.keys()): E(i, "no source")
+    for i, x in src.items():
+        if i not in ids: E(i, "no such recipe"); continue
+        if set(x) != {"cmp", "refs"} or not 1 <= len(x["refs"]) <= 3: E(i, "needs cmp and 1 to 3 refs"); continue
+        if not 12 <= len(x["cmp"]) <= 120 or not x["cmp"].rstrip().endswith("요."): E(i, "cmp: one sentence of 12 to 120 characters in 해요체")
+        if len({s["url"] for s in x["refs"]}) != len(x["refs"]): E(i, "same link twice")
+        for s in x["refs"]:
+            if not SRC_URL.fullmatch(s["url"]): E(i, f"link not allowed: {s['url']}")
+            if not s["title"].strip() or len(s["title"]) > 60: E(i, "title of 1 to 60 characters")
+            if "10000recipe" in s["url"] and not s["by"]: E(i, "author missing")
+            if s["rev"] and not 1 <= s["rate"] <= 5: E(i, "rating from 1 to 5")
+            if "near" in s and not 2 <= len(s["near"]) <= 40: E(i, "near of 2 to 40 characters")
+    f = os.path.join(ROOT, "data/photos.json")
+    for i, m in (json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}).items():
+        if i not in ids: errs.append(f"photos.json: {i}: no such recipe")
+        if "near" in m and not 2 <= len(m["near"]) <= 20: errs.append(f"photos.json: {i}: near of 2 to 20 characters")
+
+
 def main():
     target = sys.argv[1] if len(sys.argv) > 1 else None
     files = sorted(f for f in glob.glob(os.path.join(ROOT, "data/recipes/*.json")) if not f.endswith(".new.json"))
@@ -165,6 +191,8 @@ def main():
         e, n = check_file(f, ING, seen_id, seen_name)
         if not tgt or f == tgt:
             errs += e; total += n
+    if not target:
+        check_extra(set(seen_id), errs)
     for e in errs:
         print("ERROR", e)
     print(f"{total} recipes checked, {len(errs)} errors")

@@ -25,7 +25,7 @@ const I={
  cart:'<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.2" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
  fridge:'<rect x="5.5" y="3" width="13" height="18" rx="3"/><path d="M5.5 10h13M9 6v2M9 13v3.5"/>',
  heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/>',
- back:'<path d="M15 5l-7 7 7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
@@ -251,16 +251,26 @@ function vDetail(){
   const pr=prep(r,r.steps.map(said).join('')),note=pr?`<div class="tipl prep" style="margin:0 0 10px">${esc(pr)}</div>`:'';
   const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(r.yt+' 레시피');
   let s=`<div class="sc"><div class="dh ${tint(r)}${r.p?' hasph':''}"><div class="nav"><button class="rnd" data-a="closed" aria-label="뒤로">${ic('back')}</button><button class="rnd" data-a="fav" data-id="${r.id}" aria-pressed="${fav}" aria-label="찜하기" style="${fav?'color:var(--chili)':''}"><svg class="ic" viewBox="0 0 24 24"${fav?' style="fill:currentColor"':''}>${I.heart}</svg></button></div>
-   <span class="big">${pic(r,1)}</span><h1>${esc(r.name)}</h1><p>${esc(r.desc)}</p></div>
+   <span class="big">${pic(r,1)}${r.near?`<span class="nearp">비슷한 음식 사진이에요 · ${esc(r.near)}</span>`:''}</span><h1>${esc(r.name)}</h1><p>${esc(r.desc)}</p></div>
    <div class="facts"><div class="fact"><small>시간</small><b>${mins(r.time)}</b></div><div class="fact"><small>난이도</small><b>${LEVEL[r.level]}</b></div><div class="fact"><small>재료비</small><b class="num">${r.cost.toLocaleString('ko-KR')}원</b></div><div class="fact"><small>맵기</small><b>${SPICY[r.spicy].replace('해요','').replace('워요','움')}</b></div></div>
    <div class="quick"><a class="btn yt" href="${yt}" target="_blank" rel="noopener" data-a="yt">${ic('yt')}영상 보기</a><button class="btn line" data-a="toplan" data-id="${r.id}">${ic('plan')}식단에</button><button class="btn line" data-a="lack" data-id="${r.id}">${ic('cart')}장보기</button></div>
+   ${r.src?`<button class="srcj" data-a="srcj">실제 레시피 ${r.src.r.length}개와 비교했어요 <u>출처 보기</u></button>`:''}
    <div class="cols"><div><div class="blk"><h2>재료 <small>2인분</small></h2><div class="ings">${r.ing.map(ingRow).join('')}</div></div>
    ${r.sauce.length?`<div class="blk"><h2>양념 <small>눌러서 집에 있는지 표시</small></h2><div class="ings">${r.sauce.map(ingRow).join('')}</div></div>`:''}
    <div class="blk">${n?`<div class="lack"><span>모자란 재료 ${n}가지</span><button class="btn sm" data-a="lack" data-id="${r.id}">장보기에 담기</button></div>`:`<div class="lack ok">재료가 다 있어요. 바로 만들 수 있어요.</div>`}</div></div>
    <div><div class="blk"><h2>만드는 순서</h2>${note}<div class="steps">${r.steps.map((p,i)=>`<div class="step">${esc(p.t)}${p.timer?`<br><button class="tm" data-a="timer" data-id="${r.id}" data-i="${i}">${ic('clock')}${clock(p.timer)} 타이머</button>`:''}${p.tip?`<div class="tipl">${esc(p.tip)}</div>`:''}</div>`).join('')}</div></div>
-   <div class="blk"><div class="box"><b>알아 두면 좋아요</b>${esc(r.tip)}${r.keep?`<br><br><b>보관</b>${esc(r.keep)}`:''}</div></div></div></div>`;
+   <div class="blk"><div class="box"><b>알아 두면 좋아요</b>${esc(r.tip)}${r.keep?`<br><br><b>보관</b>${esc(r.keep)}`:''}</div></div></div></div>${srcBlk(r)}`;
   const p=pairs(r);if(p.length)s+=`<div class="blk"><h2>같이 차리면 좋아요</h2></div><div class="strip" style="margin:0;padding:2px 16px 6px">${p.map(mini).join('')}</div>`;
   return s+`<div style="height:18px"></div></div><div class="cta"><button class="btn" data-a="cook" data-id="${r.id}">요리 시작하기</button></div>`;
+}
+
+// where the recipe comes from: real published recipes it was compared with (data/sources.json)
+function srcBlk(r){
+  const x=r.src;if(!x)return'';
+  const row=([u,t,by,rate,rev,near])=>{
+    const w=u.includes('wtable.co.kr')?['우리의식탁',by&&by!=='우리의식탁'?by:'요리 전문 사이트']:u.includes('semie.cooking')?['샘표 새미네부엌','식품회사 샘표의 레시피']:['만개의레시피',by+(rev?` · ★ ${rate.toFixed(1)} · 후기 ${rev.toLocaleString('ko-KR')}개`:'')];
+    return`<a href="${esc(u)}" target="_blank" rel="noopener" data-a="yt"><span class="tx"><b>${esc(t)}</b><small><i>${w[0]}</i> ${esc(w[1])}</small>${near?`<small>똑같은 요리는 아니에요: ${esc(near)}</small>`:''}</span>${ic('next')}</a>`};
+  return`<div class="blk" style="scroll-margin-top:16px"><h2>레시피 출처</h2><div class="srcs"><p>AI가 2인분으로 쓴 레시피예요. 아래 실제 레시피와 재료, 분량, 시간을 비교했어요. 눌러서 직접 확인해 보세요.</p>${x.r.map(row).join('')}${x.c?`<p class="cmp"><b>비교해 보니</b>${esc(x.c)}</p>`:''}</div></div>`;
 }
 
 /* ---------- cooking ---------- */
@@ -341,7 +351,7 @@ function vMe(){
   </div></section>`;
   const cr=DATA.credits||[];
   if(cr.length)s+=`<section class="sec"><button class="fold" data-a="cfold" aria-expanded="${!!ui.cOpen}">사진 출처 ${cr.length}장<small>${ui.cOpen?'접기':'펼치기'}</small></button>${ui.cOpen?`<div class="cred">${cr.map(c=>`<a href="${esc(c[3])}" target="_blank" rel="noopener" data-a="yt"><b>${esc(BYID[c[0]].name)}</b> ${esc(c[1])} · ${esc(c[2])}</a>`).join('')}</div><p class="fine">사진은 크기에 맞게 잘라 썼어요.</p>`:''}</section>`;
-  return s+`<p class="fine">메뉴 ${RECIPES.length}개 · 버전 ${BUILD.slice(2,8)}-${BUILD.slice(8,12)}<br>재료비와 보관 기간은 대략적인 값이에요.<br><button data-a="reset" style="text-decoration:underline;margin-top:8px">기록 전부 지우기</button></p></div>`;
+  return s+`<p class="fine">메뉴 ${RECIPES.length}개 · 버전 ${BUILD.slice(2,8)}-${BUILD.slice(8,12)}<br>재료비와 보관 기간은 대략적인 값이에요.<br>레시피는 AI가 쓰고 실제 레시피와 비교했어요. 링크는 메뉴마다 맨 아래에 있어요.<br><button data-a="reset" style="text-decoration:underline;margin-top:8px">기록 전부 지우기</button></p></div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -547,6 +557,7 @@ const A={
  clearf(){ui.f={};ui.cat='';ui.q='';go()},
  pantry(e){const n=e.dataset.n;if(st.pantry[n])delete st.pantry[n];else st.pantry[n]=1;go(true)},
  lack(e){const r=BYID[e.dataset.id],n=addLack(r);toast(n?`모자란 재료 ${n}가지를 장보기에 담았어요`:'재료가 다 있어서 담을 게 없어요');go(true)},
+ srcj(){const x=document.querySelector('#detail .srcs');if(x)x.parentNode.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})},
  yt(e,ev){if(window.AndroidApp&&AndroidApp.openUrl){ev.preventDefault();AndroidApp.openUrl(e.href)}},
  toplan(e){ui.modal={t:'plan',id:e.dataset.id};go(true)},
  planset(e){const k=e.dataset.d,id=e.dataset.id,a=st.plan[k]||(st.plan[k]=[]);if(a.includes(id))a.splice(a.indexOf(id),1);else a.push(id);if(!a.length)delete st.plan[k];go(true)},

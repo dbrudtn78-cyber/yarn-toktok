@@ -38,6 +38,18 @@ Reply to the owner in Korean.
   Wikimedia only; never an e-mail address. One request at a time, obey Retry-After, and take the 500 or 960 px
   thumbnail from upload.wikimedia.org: originals are refused.
 
+- `near` in `data/photos.json` names the dish the photo really shows when it is a look-alike; the app writes it on the photo
+  ("비슷한 음식 사진이에요 · 아귀찜"). Remove it when a right photo is found.
+- In January 2027 upload.wikimedia.org began to answer "does not comply with our robot policy" and the API hands out
+  thumb.wikimedia.org addresses, which this environment's network does not allow. Do not try to get round it.
+
+## Where the recipes come from
+- The recipes were written by an AI for two servings, and the owner wants to judge whether they can be trusted. Each was compared with
+  published recipes of the same dish; `data/sources.json` has the links and one sentence on the differences, shown under
+  "레시피 출처" in the recipe screen. Never present a link as the origin of a recipe, and never add a page nobody opened.
+- Sites used: www.10000recipe.com (ratings and review counts), wtable.co.kr, semie.cooking. Their robots.txt allow recipe pages;
+  one request at a time. Link to them, never copy their text or photos.
+
 ## Shipping a change (no new APK)
 1. Edit `src/` or `data/`, then `python3 tools/build.py`.
 2. Commit and push to `main`. Phones fetch `bapsang/index.html` from raw.githubusercontent.com at launch and every
