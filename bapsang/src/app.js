@@ -287,7 +287,7 @@ function srcBlk(r){
 /* ---------- cooking ---------- */
 // said once for every dish instead of in 405 recipes: wash the vegetables, keep raw meat away from them
 const said=p=>p.t+(p.tip||'');
-const NOTRAW=['훈제오리','황태채','잔멸치','미역줄기','김밥김','어묵','게맛살','진미채','명란젓','참치캔','꽁치캔','골뱅이캔','건새우','날치알','훈제연어'];
+const NOTRAW=['훈제오리','황태채','황태포','잔멸치','미역줄기','김밥김','어묵','게맛살','진미채','명란젓','참치캔','꽁치캔','골뱅이캔','건새우','날치알','훈제연어'];
 function prep(r,near){   // near: the text shown with it; not said twice
   const c=x=>(ING[x.n]||{}).c,veg=r.ing.some(x=>c(x)==='채소'),raw=r.ing.some(x=>(c(x)==='고기'||c(x)==='해산물')&&!NOTRAW.includes(x.n))&&!near.includes('세제');
   return(veg?'채소는 흐르는 물에 씻어서 써요.':'')+(veg&&raw?' ':'')+(raw?'생고기나 생선을 만진 손, 칼, 도마는 바로 세제로 씻고 다음 재료를 만져요.':'');

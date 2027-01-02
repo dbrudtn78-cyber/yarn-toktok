@@ -13331,5 +13331,973 @@
 "near": "에어프라이어로 구운 프랑크소시지"
 }
 ]
+},
+"yeolmu-kimchi": {
+"cmp": "소금에 절여 밀가루풀 양념에 버무리는 건 같아요. 사과와 양파를 갈지 않아 믹서가 필요 없고, 액젓은 5큰술에서 3큰술로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6933967",
+"title": "열무김치 맛있게 담그는 법",
+"by": "815요리사랑",
+"rate": 5,
+"rev": 165
+},
+{
+"url": "https://wtable.co.kr/recipes/8gBEJ7geKSHU5By6NgxCL6LD",
+"title": "열무김치",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "열무에 얼갈이배추를 반씩 섞어 담근 김치"
+}
+]
+},
+"chonggak-kimchi": {
+"cmp": "1단에 소금 반 컵으로 1시간 30분 절이고 풀을 쑤는 건 같아요. 찹쌀풀 대신 밀가루풀을 쓰고 배와 생강은 뺐어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/ttfp9HhPkafGS2nVXyPF2Kou",
+"title": "총각김치",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/913370",
+"title": "만드는 법은 간단하고 맛은 일품인 총각김치",
+"by": "뽕브라",
+"rate": 5,
+"rev": 262
+}
+]
+},
+"gochu-jangajji": {
+"cmp": "간장, 물, 식초, 설탕 비율(2 : 2 : 1.5 : 1.5)이 같아요. 80개를 20개로 줄이고, 다시 끓여 붓는 과정은 오래 둘 때만 해요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/3RtqfunMR3h1TBWUAc1CLiUm",
+"title": "고추간장장아찌",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6972842",
+"title": "간장 ‘고추장아찌’ 절임 만드는 방법~간장물 황금비율!!",
+"by": "판교맘’s누구나집밥",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"maneul-jangajji": {
+"cmp": "식초물에 1주일 삭힌 뒤 그 물에 간장과 설탕을 넣고 끓여 붓는 순서가 같아요. 마늘은 200g만 담그고 소주는 뺐어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6915654",
+"title": "마늘장아찌 깐마늘장아찌 만드는법 레시피",
+"by": "햇살머금은집",
+"rate": 5,
+"rev": 14
+},
+{
+"url": "https://www.10000recipe.com/recipe/7028899",
+"title": "마늘장아찌 담그는 법 깐마늘장아찌 레시피 간장마늘장아찌 만들기",
+"by": "스마일로즈의건강밥상",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://wtable.co.kr/recipes/8QQ5ZmWeSMj31KxZ1P5ynoK9",
+"title": "통마늘 장아찌",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "간장 없이 식초와 소금으로 절인 통마늘장아찌"
+}
+]
+},
+"maneuljong-jangajji": {
+"cmp": "간장과 식초를 1대 1로 잡고 뜨거울 때 붓는 건 같아요. 설탕은 간장보다 적게 넣고, 다시 끓여 붓는 과정은 뺐어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6914259",
+"title": "마늘쫑 장아찌 만들기 쉬워요",
+"by": "가시코스모스",
+"rate": 5,
+"rev": 37
+},
+{
+"url": "https://www.10000recipe.com/recipe/6869503",
+"title": "마늘쫑장아찌 만들기!",
+"by": "팬이맘",
+"rate": 5,
+"rev": 3
+}
+]
+},
+"buchu-geotjeori": {
+"cmp": "고춧가루, 액젓, 다진 마늘, 양파로 무치는 건 같아요. 부추 200g에 액젓은 2큰술이고, 무치기 전에 10분 절여요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6886201",
+"title": "부추겉절이 만드는 법, 돼지고기와 환상궁합을 자랑하는 부추요리",
+"by": "뽕림이",
+"rate": 5,
+"rev": 12
+},
+{
+"url": "https://www.10000recipe.com/recipe/6866579",
+"title": "부추 겉절이 맛있는 레시피",
+"by": "815요리사랑",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6876350",
+"title": "부추겉절이 만드는 방법, 어디에 먹어도 꿀맛!",
+"by": "은형제두아들엄마",
+"rate": 5,
+"rev": 160
+}
+]
+},
+"pa-muchim": {
+"cmp": "파채 150g에 진간장 1큰술 반, 설탕 1큰술은 같아요. 식초를 2큰술에서 1큰술 반으로 줄이고 상추는 뺐어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7072772",
+"title": "삼겹살 파절이 레시피, 고깃집 파채무침 양념 황금비율",
+"by": "몽글쿡",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6876471",
+"title": "파절이 / 파재래기 - 고깃집 맛있는 특별 파무침 만들기",
+"by": "아랄랄라",
+"rate": 5,
+"rev": 8
+}
+]
+},
+"mumallaengi-muchim": {
+"cmp": "무말랭이 50g에 고춧가루 2큰술인 비율이 같아요. 고춧잎은 빼고, 불리는 시간은 10분에서 20분으로 늘렸어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/RrArssVMStX54Abykust1YJG",
+"title": "무말랭이무침",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6910223",
+"title": "무말랭이 무침..( feat.수미네 반찬)",
+"by": "윤씨네삼남매",
+"rate": 5,
+"rev": 35
+}
+]
+},
+"minari-oi-muchim": {
+"cmp": "간장, 식초, 고춧가루로 새콤하게 무치는 건 같아요. 진간장을 1큰술 반에서 1큰술로 줄이고 오이는 10분 먼저 절여요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/5884437",
+"title": "돌미나리 오이무침",
+"by": "다온별",
+"rate": 5,
+"rev": 16
+},
+{
+"url": "https://www.10000recipe.com/recipe/3372960",
+"title": "미나리오이무침",
+"by": "쿡라이프",
+"rate": 5,
+"rev": 5
+},
+{
+"url": "https://www.10000recipe.com/recipe/6968308",
+"title": "미나리손질,데치기,보관법/ 미나리오이무침 간단레시피",
+"by": "요리하나",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"nogak-muchim": {
+"cmp": "소금과 설탕에 절여 꼭 짠 뒤 고추장과 고춧가루로 무치는 건 같아요. 고추장을 2큰술에서 1큰술로 줄여 덜 짜게 했어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/2358203",
+"title": "늙은오이무침",
+"by": "문성실",
+"rate": 5,
+"rev": 7
+},
+{
+"url": "https://www.10000recipe.com/recipe/7008875",
+"title": "노각무침 만드는 법 늙은오이무침(알토란 레시피)",
+"by": "깨주부",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6978548",
+"title": "늙은오이무침 맛있게 먹기! 백종원 노각무침 만들기",
+"by": "꼬꼬부기",
+"rate": 5,
+"rev": 4
+}
+]
+},
+"tangpyeongchae": {
+"cmp": "재료와 초간장 비율(간장 2, 식초 2, 설탕 1)이 같아요. 묵은 150g에서 300g으로 늘리고, 지단은 나누지 않고 한 장으로 부쳐요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6863390",
+"title": "탕평채 만드는 법[한식조리기능사 실기동영상]",
+"by": "요리다나와",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/b1QLsB84faKNYqXwuQX7WgjA",
+"title": "탕평채",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "숙주와 미나리 대신 오이를 넣은 탕평채"
+}
+]
+},
+"memilmuk-muchim": {
+"cmp": "김치를 먼저 양념하고 묵을 나중에 살살 섞는 건 같아요. 참기름은 3큰술에서 1큰술 반으로 줄이고 묵은 1분 데쳐요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6589221",
+"title": "맛깔스러운 메밀묵무침",
+"by": "영빵의키친하우스",
+"rate": 5,
+"rev": 8
+},
+{
+"url": "https://www.10000recipe.com/recipe/6840697",
+"title": "추억의 메밀묵무침",
+"by": "밥심은국력",
+"rate": 5,
+"rev": 4
+}
+]
+},
+"tot-dubu-muchim": {
+"cmp": "데친 톳과 으깬 두부를 된장, 참기름에 무치는 건 같아요. 톳은 1분 안팎 대신 5분 데치고 데친 물을 버려요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6981320",
+"title": "제철반찬 _ 톳두부된장무침 식감도 굿!!",
+"by": "좋아좋아3",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7025992",
+"title": "바다의 불로초 톳 두부무침",
+"by": "청담거사",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/bZGALPN1g7t4nLJFdTtPzhV9",
+"title": "톳 두부 무침",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "된장 대신 소금으로 간하고 잔새우를 넣은 톳두부무침"
+}
+]
+},
+"kongnamul-naengchae": {
+"cmp": "콩나물 300g에 오이, 파프리카, 맛살을 겨자 소스에 무치는 건 같아요. 연겨자는 2큰술에서 1큰술로, 식초는 6큰술에서 3큰술로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6937205",
+"title": "콩나물 냉채 만드는 법. 여름에도 쉴 걱정 없는 콩나물 요리. 연겨자 냉채 소스…",
+"by": "사계절밥상",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/7055288",
+"title": "콩나물냉채 만들기 / 콩나물 냉채 겨자 소스 레시피",
+"by": "haru",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"ssukgat-namul": {
+"cmp": "쑥갓 200g을 줄기부터 넣어 살짝 데치는 건 같아요. 국간장은 1큰술에서 1/2큰술로, 다진 마늘은 1/2작은술로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7036330",
+"title": "쑥갓무침 만들기 쑥갓나물무침 쑥갓반찬 레시피",
+"by": "심플민",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/nng6Bx2Y4YDcaLKGfqetkfiV",
+"title": "쑥갓무침",
+"by": "영자씨의 부엌",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7058199",
+"title": "쑥갓무침 레시피 / 나물무침 쑥갓 무침 만들기",
+"by": "에궁이궁",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"bireum-namul": {
+"cmp": "고추장, 된장 1작은술, 매실청 1큰술로 무치는 건 같아요. 나물이 50g 많아서 고추장은 1/2큰술에서 1큰술로 늘렸어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6810288",
+"title": "매콤한 비름나물 무침",
+"by": "밥심은국력",
+"rate": 5,
+"rev": 54
+},
+{
+"url": "https://www.10000recipe.com/recipe/5121428",
+"title": "비름나물무침, 비름나물무침 만드는 법, 비름나물의 효능, 입맛 돋우는 소박한 반찬…",
+"by": "풀향기",
+"rate": 5,
+"rev": 8
+},
+{
+"url": "https://www.10000recipe.com/recipe/6889495",
+"title": "비름나물무침 간단하지만 맛있습니다",
+"by": "밥수이",
+"rate": 5,
+"rev": 2
+}
+]
+},
+"chwinamul-bokkeum": {
+"cmp": "취나물 200g을 데쳐 양념에 무친 뒤 들기름에 볶는 건 같아요. 데치는 시간은 20초에서 1분으로 늘리고 물 3큰술을 더했어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7073994",
+"title": "향긋한 봄나물 최강자, 취나물볶음",
+"by": "coooooooooker9",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6872647",
+"title": "취나물볶음 만들기",
+"by": "츄츄맘",
+"rate": 5,
+"rev": 7
+},
+{
+"url": "https://www.10000recipe.com/recipe/6870050",
+"title": "생취나물볶음",
+"by": "노루네",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"goguma-julgi-bokkeum": {
+"cmp": "고구마줄기 200g에 들깻가루 2큰술, 국간장 1큰술을 넣는 건 같아요. 들기름은 2큰술에서 1큰술로 줄이고 7분 삶아요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/SMpZvWvt38m3XKPikLbQzpBm",
+"title": "고구마줄기 볶음",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/YoUKjjh56eaW9qRhWo66qbXi",
+"title": "고구마줄기볶음",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6896130",
+"title": "고구마줄기볶음 만드는 법 들깨가루로 고소하게",
+"by": "뽕림이",
+"rate": 5,
+"rev": 7
+}
+]
+},
+"neutari-bokkeum": {
+"cmp": "느타리 1팩에 양파와 당근을 넣고 간장 1큰술로 볶는 건 같아요. 버섯은 1분 데치는 대신 센불에서 3분 바로 볶아요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6917841",
+"title": "느타리버섯볶음 레시피",
+"by": "루미냥코",
+"rate": 5,
+"rev": 4
+},
+{
+"url": "https://www.10000recipe.com/recipe/6863027",
+"title": "[간단한 밑반찬 만들기]느타리버섯볶음,느타리버섯요리",
+"by": "꽃청춘이주부",
+"rate": 5,
+"rev": 13
+},
+{
+"url": "https://www.10000recipe.com/recipe/7072436",
+"title": "느타리버섯볶음 레시피 버섯볶음 느타리버섯요리",
+"by": "써지니",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"saeu-aehobak-bokkeum": {
+"cmp": "애호박 1개를 새우젓으로 간해 뚜껑 덮고 익히는 건 같아요. 새우젓은 1큰술에서 1/2큰술로 줄이고 새우는 2마리 늘렸어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7009787",
+"title": "새우 애호박 볶음 만드는법",
+"by": "Tina소울푸드",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6855434",
+"title": "우리집 밥도둑! 애호박새우볶음",
+"by": "HappyChloe",
+"rate": 5,
+"rev": 5
+},
+{
+"url": "https://www.10000recipe.com/recipe/7052926",
+"title": "애호박 새우볶음 만들기 / 새우젓없이 애호박볶음 양념 레시피 / 간단 밑반찬",
+"by": "예꿈이댁",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"yangsongi-gui": {
+"cmp": "통양송이를 버터 10g으로 앞뒤로 굽는 건 같아요. 화이트와인과 마늘, 토핑은 빼고 소금과 후추로만 간했어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6985117",
+"title": "양송이버섯 구이, 고소한 갈릭 머쉬룸 만드는 법",
+"by": "별바라기쿡방",
+"rate": 0,
+"rev": 0,
+"near": "화이트와인과 다진 마늘을 넣어 졸인 양송이구이"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6853091",
+"title": "#와인안주 #양송이버섯구이 #테이스티로드 맛집 따라하기",
+"by": "강철새잎",
+"rate": 0,
+"rev": 0,
+"near": "구운 양송이 사이에 토마토와 치즈를 끼운 안주"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6973773",
+"title": "스페인 타파스 요리! 양송이버섯 구이 만들기",
+"by": "꼬꼬부기",
+"rate": 0,
+"rev": 0,
+"near": "볶은 베이컨과 마늘을 얹은 양송이구이"
+}
+]
+},
+"ttangkong-jorim": {
+"cmp": "생땅콩을 10분 삶은 뒤 간장에 조리는 건 같아요. 땅콩은 400g에서 200g으로, 간장은 4큰술 반에서 2큰술 반으로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6882250",
+"title": "생땅콩의 변신, 달콤한 땅콩조림 레시피",
+"by": "베리츄",
+"rate": 5,
+"rev": 54
+},
+{
+"url": "https://www.10000recipe.com/recipe/6898140",
+"title": "땅콩조림",
+"by": "러블리hong",
+"rate": 5,
+"rev": 6
+},
+{
+"url": "https://wtable.co.kr/recipes/T3qgUgadVSpXnZKj3Q5BA4Jk",
+"title": "피땅콩 조림",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "볶은 땅콩으로 만든 조림"
+}
+]
+},
+"danhobak-jjim": {
+"cmp": "통째로 먼저 돌린 뒤 잘라 전자레인지로 찌는 건 같아요. 한 통 대신 반 통만 써서 찌는 시간은 10분에서 5분으로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6840223",
+"title": "전자렌지로 간단히 단호박찜",
+"by": "서재인",
+"rate": 5,
+"rev": 32
+},
+{
+"url": "https://www.10000recipe.com/recipe/7060686",
+"title": "단호박 맛있게 찌기 단호박 세척법",
+"by": "완두",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6972302",
+"title": "단호박 찌는 시간 손질법 죄책감 없이 야식으로 먹어요",
+"by": "콩설기",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"kkwari-gamja-jorim": {
+"cmp": "감자 2개를 간장 3큰술로 조리고 꽈리고추를 나중에 넣는 건 같아요. 맛술은 2큰술에서 1큰술로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6842236",
+"title": "꽈리고추 감자조림",
+"by": "오늘의요리",
+"rate": 5,
+"rev": 4
+},
+{
+"url": "https://wtable.co.kr/recipes/8ZZ2f4Hh8wSTPC83nMWziP15",
+"title": "꽈리고추감자조림",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/gamjajorim-level-up",
+"title": "꽈리고추 감자조림",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"gogi-wanja-jorim": {
+"cmp": "완자를 먼저 굽고 간장에 조리는 건 같아요. 연근과 굴소스는 빼고, 4인분 간장 5큰술을 2인분 2큰술로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/1683844",
+"title": "연근완자조림",
+"by": "김선희",
+"rate": 5,
+"rev": 1,
+"near": "다진 연근을 넣은 완자조림"
+},
+{
+"url": "https://www.10000recipe.com/recipe/1405968",
+"title": "쇠고기완자장조림",
+"by": "문성실",
+"rate": 5,
+"rev": 1,
+"near": "굽지 않고 간장물에 바로 넣어 조린 쇠고기완자"
+},
+{
+"url": "https://www.10000recipe.com/recipe/5343941",
+"title": "돼지고기완자 밤조림",
+"by": "풀향기",
+"rate": 5,
+"rev": 1,
+"near": "밤을 함께 조린 돼지고기완자"
+}
+]
+},
+"myeongran-gyeran-jjim": {
+"cmp": "달걀 4개에 명란 60g, 물 200ml를 쓰고 소금을 안 넣는 건 같아요. 체에 거르지 않고, 끓는 물에 달걀물을 부어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7086941",
+"title": "명란 계란찜 황금레시피 간 맞추기 필요 없는 뚝배기·전자레인지 조리법",
+"by": "몽글쿡",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6935095",
+"title": "명란계란찜 만들어보아요",
+"by": "눈누난나02",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6686414",
+"title": "뚝배기 명란젓 계란찜 만들기",
+"by": "요리쿡조리쿡",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"chaeso-buchimgae": {
+"cmp": "채 썬 채소에 부침가루와 물만 섞어 얇게 부치는 건 같아요. 새송이 대신 당근과 깻잎을 넣고, 부침가루는 5큰술에서 1컵으로 늘렸어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7029606",
+"title": "여름채소로 야채부침개 부치기 야채전 레시피 자투리채소전",
+"by": "라피네",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/5056573",
+"title": "자투리 모듬채소전",
+"by": "예예",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7050898",
+"title": "비오는 날엔 부침개/애호박야채전 레시피",
+"by": "집밥새댁",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"hwangtae-gui": {
+"cmp": "황태 1마리를 고추장 양념에 굽는 건 같아요. 고추장은 1큰술 반으로 잡고, 1시간 재우는 대신 참기름과 간장을 발라 먼저 구워요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6871061",
+"title": "황태고추장양념구이 만드는 법, 실패없는 황금레시피!",
+"by": "뽕림이",
+"rate": 5,
+"rev": 36
+},
+{
+"url": "https://wtable.co.kr/recipes/c9xjTpjzbNEzY2fWvDuqcRiY",
+"title": "황태구이",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7016812",
+"title": "[새해음식] 차례상 북어(황태)포로 만드는 <황태고추장구이> 타지 않게 굽는…",
+"by": "낭만처자",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"jogi-gui": {
+"cmp": "가루를 얇게 묻혀 기름에 앞뒤로 굽는 건 같아요. 조기는 5마리에서 4마리로 줄이고, 전분 대신 부침가루를 써요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6961132",
+"title": "참조기구이 바싹하게",
+"by": "밥차리라",
+"rate": 5,
+"rev": 2
+},
+{
+"url": "https://www.10000recipe.com/recipe/6987544",
+"title": "부세조기 구이 (프라이팬 생선구이)",
+"by": "썬쿡♡",
+"rate": 0,
+"rev": 0,
+"near": "조기와 비슷한 부세를 구운 것"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7063989",
+"title": "조기 굽는법, 제사상 조기 손질법, 모양 그대로 살려 비린내 없이 굽는 법까지",
+"by": "몽글쿡",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"eundaegu-jorim": {
+"cmp": "무를 깔고 간장과 고춧가루 2큰술로 조리는 건 같아요. 5인분을 2인분으로 줄여 조리는 시간도 40분에서 25분으로 짧아요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6841189",
+"title": "정말 부드러운 은대구 조림",
+"by": "smartgirl",
+"rate": 5,
+"rev": 4
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/braised-mackerel",
+"title": "고등어조림",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0,
+"near": "무를 먼저 익혀 조린 고등어조림"
+}
+]
+},
+"saeu-jjim": {
+"cmp": "껍질째 5~10분만 짧게 찌는 건 같아요. 찜기 대신 양파를 깐 냄비에 물 180ml를 붓고 7분 쪄요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7070519",
+"title": "새우찜 레시피 냉동 새우찜 찌는시간 찌는법 새우요리",
+"by": "스마일로즈의건강밥상",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7051886",
+"title": "냉동 새우찜 만들기 / 새우찜 시간 / 초고추장 레시피",
+"by": "haru",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/uJ3TcX1vaZhAJFcmGJ1uiS9X",
+"title": "대하찜",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "달걀지단과 잣소스를 올린 대하찜"
+}
+]
+},
+"haemul-jeongol": {
+"cmp": "꽃게 1마리에 된장 1/2큰술을 푸는 건 같아요. 고춧가루는 2큰술로 늘리고, 전복과 쭈꾸미 대신 바지락과 두부를 넣어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6835399",
+"title": "추운 날씨! 옹기종기 모여 앉아 푸짐하게 즐기는 :: 해물전골",
+"by": "청정원맛선생",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/i9YCqiXuSNrVo3t6uuKX1kJw",
+"title": "꽃게탕",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "된장과 고추장을 푼 꽃게탕"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6763734",
+"title": "해물탕 황금레시피",
+"by": "홀리빈",
+"rate": 5,
+"rev": 30,
+"near": "콩나물을 넣고 끓인 해물탕"
+}
+]
+},
+"honghap-bap": {
+"cmp": "홍합살을 참기름에 볶다가 쌀을 넣고 약불 15분, 뜸 10분으로 짓는 건 같아요. 톳은 빼고 홍합살을 200g으로 늘렸어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/MYQAiGgZKaJgLC7MDzG1sCrc",
+"title": "홍합밥",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6991601",
+"title": "홍합밥 만드는 법 냉동 홍합살 요리",
+"by": "배고픈엄마",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"sanchae-bibimbap": {
+"cmp": "나물을 하나씩 따로 볶고 무쳐 올리는 건 같아요. 나물은 6가지에서 4가지로 줄이고, 소고기 약고추장 대신 고추장 2큰술을 써요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6885348",
+"title": "산채비빔밥과 약고추장 만드는 법",
+"by": "팬이맘",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/2382646",
+"title": "나물 비빔밥",
+"by": "쟁이",
+"rate": 0,
+"rev": 0,
+"near": "시금치와 콩나물도 넣은 나물 비빔밥"
+},
+{
+"url": "https://wtable.co.kr/recipes/JdjhVXDNZYnYVDFEKp7GMquq",
+"title": "꽃비빔밥과 훈제오리고추장",
+"by": "영양사 김민지",
+"rate": 0,
+"rev": 0,
+"near": "훈제오리고추장에 비비는 나물 비빔밥"
+}
+]
+},
+"ori-jumulleok": {
+"cmp": "고추장, 고춧가루, 간장 양념에 재웠다 볶는 건 같아요. 오리는 500g에서 400g으로, 고추장은 2큰술 반에서 2큰술로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6955065",
+"title": "오리주물럭 레시피! 생오리고기로 훨씬 맛있게 만들기!",
+"by": "마블보이",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7038776",
+"title": "오리주물럭 레시피 생오리고기양념볶음 저녁메뉴추천",
+"by": "라피네",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"japchae-bap": {
+"cmp": "굴소스 1큰술에 돼지고기와 목이버섯을 넣는 건 같아요. 당면은 불리는 대신 6분 삶고, 춘장 1큰술로 짜장을 곁들여요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/Jt5EHvHTcgAYU6xkdQvpb5uR",
+"title": "중국식 잡채 덮밥",
+"by": "차이나는 요리",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6951125",
+"title": "중국집 요리 잡채밥 맛있게 만드는 방법 잡채밥 황금레시피",
+"by": "투애니",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"yusanseul-deopbap": {
+"cmp": "굴소스와 간장을 1큰술씩 넣고 전분물로 걸쭉하게 하는 건 같아요. 해삼은 빼고, 육수는 2컵에서 물 300ml로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6931062",
+"title": "유산슬덮밥 : 중국집 배달시켜면 비싼 유산슬! 집에서 푸짐하게 유산슬만들기",
+"by": "만개의레시피",
+"rate": 5,
+"rev": 4
+},
+{
+"url": "https://wtable.co.kr/recipes/s8qSYdh1MpYJAHoJsGFRHqsL",
+"title": "유산슬덮밥",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"jjamppong-bap": {
+"cmp": "해물믹스와 채소에 고춧가루 2큰술을 넣는 건 같아요. 물은 500ml에서 200ml로 줄이고 전분물로 걸쭉하게 해서 밥에 올려요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6966200",
+"title": "10분완성~간단하게 만드는 해물 짬뽕밥",
+"by": "키친JY",
+"rate": 0,
+"rev": 0,
+"near": "국물이 넉넉한 해물 짬뽕밥"
+},
+{
+"url": "https://wtable.co.kr/recipes/8TnuRTjwyppRTrrKyibGR3LV",
+"title": "해물 볶음 짬뽕",
+"by": "차이나는 요리",
+"rate": 0,
+"rev": 0,
+"near": "밥 대신 면을 넣은 해물 볶음짬뽕"
+}
+]
+},
+"gungjung-tteokbokki": {
+"cmp": "떡 300g과 소고기 150g에 따로 간하는 건 같아요. 간장은 3큰술에서 2큰술 반으로 줄이고 양파를 더했어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/UU1w1vWGXRXsTu9D8MMyHx5q",
+"title": "궁중떡볶이",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6869557",
+"title": "궁중떡볶이 황금레시피,궁중떡볶이 만드는 법",
+"by": "꽃청춘이주부",
+"rate": 5,
+"rev": 30
+}
+]
+},
+"kimchi-quesadilla": {
+"cmp": "김치와 양파를 버터, 설탕에 볶아 치즈 사이에 넣는 건 같아요. 또띠아는 4장 대신 2장을 반으로 접어 구워요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6864345",
+"title": "한국과 멕시코의 환상 콜라보레이션김치퀘사디아",
+"by": "만개의레시피",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6881434",
+"title": "김치 퀘사디아 만들기",
+"by": "녹차녹차",
+"rate": 0,
+"rev": 0,
+"near": "돼지고기와 파스타소스도 넣은 것"
+}
+]
+},
+"nurungji-tang": {
+"cmp": "누룽지 무게의 8배쯤 되는 물에 끓이는 건 같아요. 누룽지를 100g에서 150g으로 늘리고 물도 1.2L로 맞췄어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7014680",
+"title": "구수하고 맛있는 누룽지탕 만들기",
+"by": "효땡",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6974172",
+"title": "누룽지 끓이는 방법 간단아침메뉴 누룽지죽 누룽지탕 누룽지 쉽게 만드는법",
+"by": "라피네",
+"rate": 5,
+"rev": 4
+},
+{
+"url": "https://www.10000recipe.com/recipe/7003044",
+"title": "누룽지 끓이는법 누룽지물의 비율",
+"by": "라피네",
+"rate": 5,
+"rev": 1
+}
+]
 }
 }
