@@ -12,7 +12,7 @@ const DEF_PANTRY=['진간장','소금','설탕','후추','식용유','참기름'
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const r2=n=>Math.round(n*100)/100,num=n=>String(r2(n));
 const won=c=>'약 '+c.toLocaleString('ko-KR')+'원';
-const mins=m=>m>=60?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):m+'분';
+const mins=m=>m>=180?'전날 준비':m>=60?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):m+'분';
 const clock=s=>{s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const rnd=s=>hash(s+'~')/4294967296;
@@ -62,7 +62,7 @@ const items=r=>[...r.ing,...r.sauce];
 const have=n=>st.stock[n]?st.stock[n].amt:0;
 const stepOf=n=>{const d=ING[n];return d.u==='g'?(d.p<=100?10:50):d.u==='ml'?100:d.p>=10?1:.5};
 function addStock(n,a){const o=st.stock[n];st.stock[n]={amt:r2((o?o.amt:0)+a),t:o?o.t:Date.now()}}
-function useStock(n,a){const o=st.stock[n];if(!o)return;o.amt=r2(o.amt-a);if(o.amt<=.005)delete st.stock[n]}
+function useStock(n,a){const o=st.stock[n];if(!o)return;o.amt=r2(o.amt-a);if(o.amt<=.02)delete st.stock[n]}   // three thirds (0.33) leave nothing behind
 const age=n=>Math.floor((Date.now()-st.stock[n].t)/DAY);
 function urgent(){return Object.keys(st.stock).filter(n=>ING[n].d&&age(n)>=Math.max(1,Math.round(ING[n].d*.6))).sort((a,b)=>age(b)/ING[b].d-age(a)/ING[a].d)}
 /* what a recipe needs against the stock: counted ingredients that are short, pantry items not at home */
@@ -248,6 +248,7 @@ function pairs(r){
 }
 function vDetail(){
   const r=BYID[ui.detail],c=cover(r),fav=!!st.fav[r.id],n=c.lack.length+c.plack.length;
+  const pr=prep(r,r.steps.map(said).join('')),note=pr?`<div class="tipl prep" style="margin:0 0 10px">${esc(pr)}</div>`:'';
   const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(r.yt+' 레시피');
   let s=`<div class="sc"><div class="dh ${tint(r)}${r.p?' hasph':''}"><div class="nav"><button class="rnd" data-a="closed" aria-label="뒤로">${ic('back')}</button><button class="rnd" data-a="fav" data-id="${r.id}" aria-pressed="${fav}" aria-label="찜하기" style="${fav?'color:var(--chili)':''}"><svg class="ic" viewBox="0 0 24 24"${fav?' style="fill:currentColor"':''}>${I.heart}</svg></button></div>
    <span class="big">${pic(r,1)}</span><h1>${esc(r.name)}</h1><p>${esc(r.desc)}</p></div>
@@ -256,13 +257,20 @@ function vDetail(){
    <div class="cols"><div><div class="blk"><h2>재료 <small>2인분</small></h2><div class="ings">${r.ing.map(ingRow).join('')}</div></div>
    ${r.sauce.length?`<div class="blk"><h2>양념 <small>눌러서 집에 있는지 표시</small></h2><div class="ings">${r.sauce.map(ingRow).join('')}</div></div>`:''}
    <div class="blk">${n?`<div class="lack"><span>모자란 재료 ${n}가지</span><button class="btn sm" data-a="lack" data-id="${r.id}">장보기에 담기</button></div>`:`<div class="lack ok">재료가 다 있어요. 바로 만들 수 있어요.</div>`}</div></div>
-   <div><div class="blk"><h2>만드는 순서</h2><div class="steps">${r.steps.map((p,i)=>`<div class="step">${esc(p.t)}${p.timer?`<br><button class="tm" data-a="timer" data-id="${r.id}" data-i="${i}">${ic('clock')}${clock(p.timer)} 타이머</button>`:''}${p.tip?`<div class="tipl">${esc(p.tip)}</div>`:''}</div>`).join('')}</div></div>
+   <div><div class="blk"><h2>만드는 순서</h2>${note}<div class="steps">${r.steps.map((p,i)=>`<div class="step">${esc(p.t)}${p.timer?`<br><button class="tm" data-a="timer" data-id="${r.id}" data-i="${i}">${ic('clock')}${clock(p.timer)} 타이머</button>`:''}${p.tip?`<div class="tipl">${esc(p.tip)}</div>`:''}</div>`).join('')}</div></div>
    <div class="blk"><div class="box"><b>알아 두면 좋아요</b>${esc(r.tip)}${r.keep?`<br><br><b>보관</b>${esc(r.keep)}`:''}</div></div></div></div>`;
   const p=pairs(r);if(p.length)s+=`<div class="blk"><h2>같이 차리면 좋아요</h2></div><div class="strip" style="margin:0;padding:2px 16px 6px">${p.map(mini).join('')}</div>`;
   return s+`<div style="height:18px"></div></div><div class="cta"><button class="btn" data-a="cook" data-id="${r.id}">요리 시작하기</button></div>`;
 }
 
 /* ---------- cooking ---------- */
+// said once for every dish instead of in 405 recipes: wash the vegetables, keep raw meat away from them
+const said=p=>p.t+(p.tip||'');
+const NOTRAW=['훈제오리','황태채','잔멸치','미역줄기','김밥김','어묵','게맛살','진미채','명란젓','참치캔','꽁치캔','골뱅이캔','건새우','날치알','훈제연어'];
+function prep(r,near){   // near: the text shown with it; not said twice
+  const c=x=>(ING[x.n]||{}).c,veg=r.ing.some(x=>c(x)==='채소'),raw=r.ing.some(x=>(c(x)==='고기'||c(x)==='해산물')&&!NOTRAW.includes(x.n))&&!near.includes('세제');
+  return(veg?'채소는 흐르는 물에 씻어서 써요.':'')+(veg&&raw?' ':'')+(raw?'생고기나 생선을 만진 손, 칼, 도마는 바로 세제로 씻고 다음 재료를 만져요.':'');
+}
 const STOP=['다진','냉동','슬라이스','플레인','샐러드','국물용'];
 function mentioned(r,t){return items(r).filter(it=>{const w=[it.n],p=it.n.split(' ');if(p.length>1){if(!STOP.includes(p[0]))w.push(p[0]);w.push(p[p.length-1])}if(it.n==='진간장')w.push('간장');return w.some(x=>x.length>1&&t.includes(x))})}
 function vCook(){
@@ -270,7 +278,7 @@ function vCook(){
   let s=`<div class="hd"><button class="rnd" data-a="cookx" aria-label="요리 그만하기">${ic('x')}</button><b>${esc(r.name)}</b><button class="rnd" data-a="cooking" aria-label="재료 다시 보기">${ic('menu')}</button></div><div class="pg">${r.steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
   if(i>=n)return s+`<div class="body"><div class="fin">${pic(r,1)}<h2>완성이에요!</h2><p style="font-size:17px;font-weight:600">둘이서 맛있게 드세요.</p></div></div><div class="ft"><button class="btn prev" data-a="cprev">이전</button><button class="btn yolk" data-a="cdone">다 만들었어요</button></div>`;
   const p=r.steps[i],m=mentioned(r,p.t);
-  s+=`<div class="body"><div class="no">${i+1} / ${n} 단계</div><div class="tx">${esc(p.t)}</div>${p.tip?`<div class="tipl">${esc(p.tip)}</div>`:''}`;
+  s+=`<div class="body"><div class="no">${i+1} / ${n} 단계</div><div class="tx">${esc(p.t)}</div>${p.tip?`<div class="tipl">${esc(p.tip)}</div>`:''}${!i&&prep(r,said(p))?`<div class="tipl prep">${esc(prep(r,said(p)))}</div>`:''}`;
   if(p.timer)s+=`<button class="timer" data-a="timer" data-id="${r.id}" data-i="${i}" data-tw="${r.id}|${i}"><span class="ring"><span>${ic('clock')}</span></span><span><span class="t num">${clock(p.timer)}</span><small>눌러서 타이머 시작</small></span></button>`;
   if(m.length)s+=`<div class="use">${m.map(it=>`<span>${esc(it.n)} ${esc(it.q)}</span>`).join('')}</div>`;
   return s+`</div><div class="ft"><button class="btn prev" data-a="cprev"${i?'':' disabled'}>이전</button><button class="btn yolk" data-a="cnext">${i===n-1?'마지막 단계 끝':'다음'}</button></div>`;

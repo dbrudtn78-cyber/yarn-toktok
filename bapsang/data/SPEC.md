@@ -17,7 +17,7 @@ A JSON array of recipe objects, UTF-8, two-space or one-space indentation as in 
 | `cat` | A main dish, by what people feel like eating: `찌개·탕` `돼지고기` `소고기` `닭·오리` `생선·해물` `두부·달걀·전` `밥·덮밥` `면·분식` `브런치·간편식`. Something to go with it: `국·스프` `나물·무침` `볶음·구이` `조림·찜` `전·부침` `달걀·두부` `김치·절임` `샐러드·간식` |
 | `role` | `main` (a meal by itself or with rice), `soup` (every `국·스프`, and the stews of `찌개·탕`), `side` (every other 반찬) |
 | `desc` | one appetising line, 8–44 characters, no full stop |
-| `time` | total minutes including waiting (marinating, simmering) |
+| `time` | total minutes including waiting (marinating, simmering); 180 means "the day before" and is shown as 전날 준비 |
 | `level` | 1 = 왕초보 (cut, then boil or stir-fry), 2 = 쉬움 (some timing or shaping), 3 = 조금 손이 가요 |
 | `cost` | rough cost in won of the counted ingredients **actually used** for 2 servings (not whole packs, no pantry items), a multiple of 500. Use typical 2026 Korean supermarket prices. |
 | `spicy` | 0 안 매움, 1 살짝, 2 매콤, 3 많이 매움 |
@@ -70,7 +70,11 @@ Each step is `{"t": text, "timer": seconds, "tip": text}` (`timer` and `tip` opt
 - `timer`: add it when the cook waits or keeps going for a fixed time of 1 minute or more (simmer, boil noodles,
   marinate, rest). It is the wait in seconds and must match the time written in the text.
 - `tip`: only when it prevents a real mistake. 6–110 characters.
-- Food safety: pork and chicken cooked through, with a visible test. Tell the cook to soak clams if needed.
+- Food safety: pork and chicken cooked through, with a visible test. Tell the cook to soak clams if needed
+  (30 minutes only for clams sold as 해감, otherwise 1–2 hours). Heat off before wiping fat from a pan. Cut what is
+  eaten raw before raw meat. Time seafood from when the liquid boils again.
+- The app itself adds "wash the vegetables" and "wash hands, knife and board after raw meat" above the steps of every
+  dish that needs it (`prep` in `src/app.js`); still say `씻어` for vegetables that are eaten raw.
 - No brand names beyond the dictionary names. Nothing that needs special equipment (no deep-frying in a pot of oil:
   shallow-fry, or use an 에어프라이어 and list it in `tools`).
 

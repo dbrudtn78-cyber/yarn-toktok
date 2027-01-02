@@ -131,6 +131,19 @@ def check_file(path, ING, seen_id, seen_name):
                 if bad: E(f"step {k + 1}: unknown keys {sorted(bad)}")
                 if "timer" in s and not (isinstance(s["timer"], int) and 30 <= s["timer"] <= 7200): E(f"step {k + 1}: timer in seconds, 30 to 7200")
                 if "tip" in s and not (isinstance(s["tip"], str) and 6 <= len(s["tip"]) <= 110): E(f"step {k + 1}: tip of 6 to 110 characters")
+        texts = [x["q"] for k in ("ing", "sauce") for x in r[k] if isinstance(x, dict) and isinstance(x.get("q"), str)]
+        texts += [s[k] for s in r["steps"] for k in ("t", "tip") if isinstance(s.get(k), str)] + [r["tip"]]
+        for t in texts:
+            for m in re.finditer(r"(\d+)ml\s*\([^)]*?종이컵 (\d+)?컵?( ?반 컵| ?반)?( 조금 넘게)?[,)]", t):
+                cups = int(m[2] or 0) + (0.5 if m[3] else 0) + (0.15 if m[4] else 0)
+                if cups and abs(int(m[1]) / 180 - cups) > 0.2: E(f"{m[0]}: 1 paper cup is 180ml, so this is {int(m[1]) / 180:.2f} cups")
+        if "매콤" in r["tags"] and r["spicy"] < 2: E("tag 매콤 needs spicy 2 or 3")
+        if "안매운" in r["tags"] and r["spicy"]: E("tag 안매운 needs spicy 0")
+        if "아이입맛" in r["tags"] and r["spicy"] > 1: E("tag 아이입맛 on a hot dish")
+        if "초간단" in r["tags"] and r["time"] > 20: E("tag 초간단 is for 20 minutes or less")
+        for s in r["steps"]:
+            if "키친타월" in s["t"] and re.search(r"팬[^.]{0,20}기름[^.]{0,30}닦", s["t"]) and "불을 끄" not in s["t"]:
+                E("turn the heat off before wiping fat from a pan with kitchen paper")
         lk = r["look"]
         if not isinstance(lk, dict) or lk.get("vessel") not in VESSELS: E(f"look.vessel: one of {VESSELS}")
         elif not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(lk.get("base", ""))): E("look.base: #RRGGBB")
