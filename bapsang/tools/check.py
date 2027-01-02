@@ -9,9 +9,11 @@ Exit code 0 when there are no errors."""
 import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MAIN = ["찌개·탕", "돼지고기", "소고기", "닭·오리", "생선·해물", "두부·달걀·전", "밥·덮밥", "면·분식", "브런치·간편식"]  # decides the meal
-SIDE = ["국·스프", "나물·무침", "볶음·구이", "조림·찜", "전·부침", "달걀·두부", "김치·절임", "샐러드·간식"]  # goes with it
-CATS = MAIN + SIDE
+MAIN = ["찌개·탕", "돼지고기", "소고기", "닭·오리", "생선·해물", "두부 요리", "밥·덮밥", "면·파스타"]  # decides the meal
+SIDE = ["국·스프", "나물·무침", "볶음·구이", "조림·찜", "전·부침", "달걀·두부", "김치·절임", "샐러드·곁들이"]  # goes with it
+LITE = ["분식·간식", "브런치", "빵·버거·피자", "샐러드", "죽·간단밥", "술안주"]  # a snack or a light bite, not dinner by itself
+CATS = MAIN + SIDE + LITE
+CUISINES = ["한식", "중식", "일식", "양식", "아시안"]
 ROLES = ["main", "soup", "side"]
 TOOLS = ["냄비", "프라이팬", "전자레인지", "에어프라이어", "밥솥"]
 TAGS = ["국물", "매콤", "안매운", "든든", "가벼운", "밥도둑", "술안주", "도시락", "아침", "야식", "아이입맛", "다이어트",
@@ -24,7 +26,7 @@ TOPS = ["salmon", "scallion", "sesame", "flake", "chili-red", "chili-green", "to
         "steak", "wrap", "mussel", "riceball", "skewer", "pancake", "avocado", "broccoli", "pineapple",
         "sauce-red", "sauce-white", "sauce-brown"]
 GROUPS = ["채소", "고기", "해산물", "달걀·유제품", "두부·콩", "가공식품", "면·떡", "양념"]
-KEYS = {"id", "name", "cat", "role", "desc", "time", "level", "cost", "spicy", "tools", "tags", "ing", "sauce", "steps",
+KEYS = {"id", "name", "cat", "cu", "role", "desc", "time", "level", "cost", "spicy", "tools", "tags", "ing", "sauce", "steps",
         "tip", "keep", "yt", "look"}
 REQ = KEYS - {"keep"}
 
@@ -83,6 +85,7 @@ def check_file(path, ING, seen_id, seen_name):
         if r["name"] in seen_name: E(f"name already used in {seen_name[r['name']]}")
         seen_name[r["name"]] = base
         if r["cat"] not in CATS: E(f"cat must be one of {CATS}")
+        if r["cu"] not in CUISINES: E(f"cu must be one of {CUISINES}")
         if r["role"] not in ROLES: E(f"role must be one of {ROLES}")
         want = ("soup",) if r["cat"] == "국·스프" else ("side",) if r["cat"] in SIDE else ("main", "soup") if r["cat"] == "찌개·탕" else ("main",)
         if r["role"] not in want: E(f"role of a {r['cat']} dish must be {' or '.join(want)}")

@@ -46,7 +46,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;strok
 .sec{margin-top:26px}
 .sec>h2{font:400 20px/1.2 var(--fd);margin-bottom:4px}
 .sec>.hint{font-size:13px;color:var(--ink2);margin-bottom:12px}
-.sec>h2+.strip,.sec>h2+.list,.sec>h2+.tiles{margin-top:12px}
+.sec>h2+.strip,.sec>h2+.list,.sec>h2+.tiles,.sec>h2+.nat{margin-top:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;white-space:nowrap;padding:0 20px;border-radius:16px;font-weight:700;font-size:15.5px;background:var(--leaf);color:#fff;text-align:center}
 .btn:active{transform:translateY(1px)}
 .btn.yolk{background:var(--yolk);color:#3b2c00}
@@ -56,10 +56,17 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;strok
 .btn.wide{width:100%}
 .btn[disabled]{opacity:.45}
 /* mains on one side, what goes with them on the other */
-.mside{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0;padding:4px;border-radius:18px;background:var(--mint)}
-.mside button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;font:400 18px/1 var(--fd);color:var(--leaf2)}
+.mside{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 0;padding:4px;border-radius:18px;background:var(--mint)}
+.mside button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:54px;border-radius:14px;font:400 17px/1 var(--fd);color:var(--leaf2);white-space:nowrap}
 .mside button small{font:700 12.5px/1 var(--fb);font-variant-numeric:tabular-nums;opacity:.8}
 .mside button[aria-pressed=true]{background:var(--leaf);color:#fff}
+.cus{display:flex;justify-content:space-between;margin:0 0 10px;border-bottom:1.5px solid var(--line)}
+.cus button{flex:1 1 auto;min-height:44px;padding:0 6px;font-weight:600;font-size:15.5px;color:var(--ink2);white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.cus button[aria-pressed=true]{color:var(--leaf2);font-weight:800;border-color:var(--leaf)}
+.nat{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.nat button{display:grid;justify-items:center;gap:7px;font-weight:700;font-size:14px}
+.nat .art{width:100%;max-width:92px;aspect-ratio:1;border-radius:50%;overflow:hidden;display:block}
+.nat .art img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .gh{font:400 20px/1.2 var(--fd);margin:14px 0 0;grid-column:1/-1}
 .gh:first-child{margin-top:0}
 .gh small{font:600 13px/1 var(--fb);color:var(--ink2);margin-left:3px}

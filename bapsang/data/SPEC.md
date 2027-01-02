@@ -14,8 +14,9 @@ A JSON array of recipe objects, UTF-8, two-space or one-space indentation as in 
 |---|---|
 | `id` | unique, lowercase romanised words joined by `-` (`dubu-jorim`) |
 | `name` | the dish name as given in your list (you may make it slightly more specific, not longer than 14 characters) |
-| `cat` | A main dish, by what people feel like eating: `찌개·탕` `돼지고기` `소고기` `닭·오리` `생선·해물` `두부·달걀·전` `밥·덮밥` `면·분식` `브런치·간편식`. Something to go with it: `국·스프` `나물·무침` `볶음·구이` `조림·찜` `전·부침` `달걀·두부` `김치·절임` `샐러드·간식` |
-| `role` | `main` (a meal by itself or with rice), `soup` (every `국·스프`, and the stews of `찌개·탕`), `side` (every other 반찬) |
+| `cat` | A main dish, by what people feel like eating: `찌개·탕` `돼지고기` `소고기` `닭·오리` `생선·해물` `두부 요리` `밥·덮밥` `면·파스타`. Something to go with it: `국·스프` `나물·무침` `볶음·구이` `조림·찜` `전·부침` `달걀·두부` `김치·절임` `샐러드·곁들이`. Not dinner by itself (a snack, a light bite, drinks): `분식·간식` `브런치` `빵·버거·피자` `샐러드` `죽·간단밥` `술안주`. Ask: "if this is all there is with rice tonight, is it dinner?" If not, it is not a main. |
+| `cu` | the cuisine people look for it under: `한식` `중식` (Korean-Chinese too) `일식` `양식` `아시안` (Thai, Vietnamese, Indian, Indonesian …). 돈까스, 카레라이스, 우동 are 일식; 오므라이스, 함박스테이크, 샌드위치 are 양식; kimchi or gochujang versions are 한식. |
+| `role` | `main` (a meal by itself or with rice), `soup` (every `국·스프`, and the stews of `찌개·탕`), `side` (every other 반찬). Snacks and light bites are `main`. |
 | `desc` | one appetising line, 8–44 characters, no full stop |
 | `time` | total minutes including waiting (marinating, simmering); 180 means "the day before" and is shown as 전날 준비 |
 | `level` | 1 = 왕초보 (cut, then boil or stir-fry), 2 = 쉬움 (some timing or shaping), 3 = 조금 손이 가요 |
@@ -71,7 +72,7 @@ Each step is `{"t": text, "timer": seconds, "tip": text}` (`timer` and `tip` opt
   marinate, rest). It is the wait in seconds and must match the time written in the text.
 - `tip`: only when it prevents a real mistake. 6–110 characters.
 - Food safety: pork and chicken cooked through, with a visible test. Tell the cook to soak clams if needed
-  (30 minutes only for clams sold as 해감, otherwise 1–2 hours). Heat off before wiping fat from a pan. Cut what is
+  (30 minutes only for clams sold as 해감, otherwise 2–3 hours). Heat off before wiping fat from a pan. Cut what is
   eaten raw before raw meat. Time seafood from when the liquid boils again.
 - The app itself adds "wash the vegetables" and "wash hands, knife and board after raw meat" above the steps of every
   dish that needs it (`prep` in `src/app.js`); still say `씻어` for vegetables that are eaten raw.

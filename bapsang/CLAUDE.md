@@ -14,10 +14,13 @@ Reply to the owner in Korean.
   `data/SPEC.md` has the rules for writing them and `python3 tools/check.py` enforces them (build.py runs it).
 - `src/dish.js` draws every dish from its `look` (vessel, base colour, toppings). A new topping needs an entry there,
   in `TOPS` in `tools/check.py` and in `data/SPEC.md`.
-- Every dish has a `cat`: one of `MAIN` (찌개·탕, 돼지고기, …: what decides the meal) or `SIDE` (국·스프, 나물·무침, …: goes
-  with it). The lists are in `src/app.js` and `tools/check.py`. The owner wants the two kept apart: today's pick, the
-  week plan and the ideas on the home screen are mains only; the menu screen has a tab for each; only a search or an
-  ingredient shows both, under two headings.
+- Every dish has a `cat` in one of three groups: `MAIN` (찌개·탕, 돼지고기, 밥·덮밥, 면·파스타, …: what decides the meal), `SIDE`
+  (국·스프, 나물·무침, …: goes with it) and `LITE` (간식·브런치: 분식·간식, 브런치, 빵·버거·피자, 샐러드, 죽·간단밥, 술안주). The lists are in
+  `src/app.js` and `tools/check.py`. The owner wants them kept apart: something that does not feel like a proper dinner
+  never goes into MAIN. Today's pick, the week plan and the ideas on the home screen are mains only; the menu screen
+  has a tab for each group; only a search or an ingredient shows all, under headings.
+- Every dish has a `cu`, the cuisine: 한식, 중식, 일식, 양식 or 아시안 (Thai, Vietnamese, Indian …). Korean-Chinese dishes are 중식,
+  돈까스 and ramen 일식. It is a filter above the categories and a row of photo tiles on the home screen.
 - Saved data is one localStorage key, `duri-bapsang-v1`. Keep old saves loading: do not rename recipe ids or
   ingredient names (stock, plans and history refer to them).
 - Fonts (`bagel.woff2`, `pretendard.woff2`) sit beside the page; the app has its own copies inside the APK.
@@ -32,6 +35,9 @@ Reply to the owner in Korean.
   YFCC100M and Open Images data) and Wikimedia Commons (its categories of Korean dishes are the best source). The credit list in the app's "me" screen is a licence condition: never remove it.
 - Look at every photo before adding it, with its original title: it must really be that dish or the same kind of dish.
   Prefer one that looks tasty: bright, close, a finished dish on a plate. If nothing fits, leave the drawing.
+- What worked best for finding them: download a CLIP model (the open ONNX files), embed the food photos among the CC BY
+  and CC BY-SA photos of YFCC100M (reachable on amazonaws.com) and rank them by a sentence that describes the dish. Then
+  read the original title: it has to agree with the dish.
 - Commons search is mostly refused (too busy). `list=allimages&aiprefix=Kongnamul` (names start with the romanised dish)
   and the categories find exact Korean dishes. After a refused request upload.wikimedia.org wants a 10 minute pause.
 - Wikimedia Commons wants a contact in the User-Agent. The owner approved the public address of this repository for

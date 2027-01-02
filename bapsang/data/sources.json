@@ -10063,5 +10063,3273 @@
 "rev": 7
 }
 ]
+},
+"galbitang": {
+"cmp": "핏물을 뺀 갈비를 무와 함께 푹 끓이는 순서는 같고, 2인분이라 갈비는 600g, 끓이는 시간은 1시간 35분으로 잡았어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/2fJ3y1T1AfkkPRCzvaRbkgWE",
+"title": "갈비탕",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6858650",
+"title": "갈비탕, (시간만 충분하다면)초간단 갈비탕",
+"by": "김쭈",
+"rate": 5,
+"rev": 116
+}
+]
+},
+"maeuntang": {
+"cmp": "우럭 한 마리에 고춧가루와 된장을 푸는 방법은 같고, 고춧가루는 반 큰술 많게, 물은 100ml 적게 잡았어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6842580",
+"title": "우럭매운탕",
+"by": "밥심은국력",
+"rate": 5,
+"rev": 98
+},
+{
+"url": "https://www.10000recipe.com/recipe/7009447",
+"title": "우럭 매운탕 매운탕 양념장 생선 매운탕",
+"by": "동그랑",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"daegu-malgeuntang": {
+"cmp": "무를 먼저 끓인 뒤 대구를 넣는 순서는 같고, 콩나물과 미나리 대신 알배추, 표고버섯, 쑥갓을 넣었어요.",
+"refs": [
+{
+"url": "https://semie.cooking/recipe-lab/archive/daegu-tang",
+"title": "바다향 가득 대구지리탕",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6695897",
+"title": "맑은 대구탕 대구지리탕",
+"by": "아이엠벨라",
+"rate": 5,
+"rev": 33
+}
+]
+},
+"haemultang": {
+"cmp": "된장 1/2큰술을 푸는 얼큰한 국물은 같고, 해물은 꽃게 1마리와 오징어, 새우, 바지락 네 가지로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6763734",
+"title": "해물탕 황금레시피",
+"by": "홀리빈",
+"rate": 5,
+"rev": 30
+},
+{
+"url": "https://www.10000recipe.com/recipe/7012414",
+"title": "해물탕 만드는 법 꽃게 해물탕 재료 양념 레시피",
+"by": "카나린",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"kongnamul-gukbap": {
+"cmp": "첫 번째 레시피처럼 새우젓 1큰술로 간하고, 오징어와 김치를 빼는 대신 두 번째처럼 달걀을 넣어 끓였어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/V4nh5vjttweJhjpsxa7gtLDe",
+"title": "콩나물국밥",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/jeonju-style-rice-soup-with-soybean-sprouts",
+"title": "전주식 콩나물국밥",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"dak-baeksuk": {
+"cmp": "첫 번째 레시피처럼 간장 2큰술, 식초 1큰술로 찍어 먹는 장을 만들고, 약재 없이 냄비에서 50분 삶아요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6877405",
+"title": "<신혼요리> 능이닭백숙 야들야들하게 끓이기!! /백종원 닭백숙 부추양념장",
+"by": "LIFEplus주돌",
+"rate": 5,
+"rev": 8
+},
+{
+"url": "https://wtable.co.kr/recipes/sUZYHBc8vaAjN2tHY3HqhRo1",
+"title": "백숙",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"so-galbijjim": {
+"cmp": "데친 갈비를 간장 양념에 조리는 순서는 같고, 갈비를 600g으로 줄여 간장은 5큰술, 배 대신 양파를 갈아 넣었어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/gWFdZisHGJC2mV9NhXUm6hD4",
+"title": "쇠고기 갈비찜",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6862570",
+"title": "소갈비찜 - 야들야들 소갈비찜 레시피",
+"by": "시크제이맘",
+"rate": 5,
+"rev": 65
+}
+]
+},
+"ureong-ssambap": {
+"cmp": "볶은 양파에 된장을 풀고 우렁이를 나중에 넣는 방법은 같고, 된장은 3~4인분 4큰술을 2인분 2큰술로 맞췄어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6836075",
+"title": "우렁쌈장만들기 우렁쌈밥,우렁강된장",
+"by": "꽃청춘이주부",
+"rate": 5,
+"rev": 141
+},
+{
+"url": "https://wtable.co.kr/recipes/vh7V78F6eQwxVzYzif5UZuHr",
+"title": "우렁이강된장",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "쌈장과 비슷한 우렁이 강된장"
+}
+]
+},
+"jeyuk-deopbap": {
+"cmp": "고기를 재우지 않고 볶다가 양념을 넣는 방법은 같고, 고기는 300g, 밥에 비빌 국물이 남게 물은 90ml 넣었어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7055390",
+"title": "제육덮밥 만들기 / 간단 제육볶음 레시피 / 앞다리살 요리",
+"by": "단댕이의요리",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6836534",
+"title": "백종원 제육볶음 응용해, '제육덮밥' 만들기!",
+"by": "요리가좋아in독일",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"hoe-deopbap": {
+"cmp": "참치를 소금물에 살짝 녹여 채소와 밥에 올리는 방법은 같고, 참치 100g에 연어 100g과 달걀지단을 더했어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/g5bPtmhBAND7S7Eky2e9XPVa",
+"title": "참치회덮밥",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6842601",
+"title": "아주 간단하게 만들 수 있는 참치회덮밥",
+"by": "예쁜포비",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"yukhoe-bibimbap": {
+"cmp": "고추장, 올리고당, 참기름을 섞는 비빔장은 비슷하고, 고기는 300g 대신 150g만 쓰고 달걀노른자는 뺐어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6942649",
+"title": "육회,육회비빔밥 만들기 깔끔한 맛이 좋아요",
+"by": "눈꽃식탁",
+"rate": 5,
+"rev": 15
+},
+{
+"url": "https://www.10000recipe.com/recipe/7051837",
+"title": "육회비빔밥 레시피 /육회비빔밥 만드는 법 /육회비빔밥 재료 / 육회비빔밥 양념",
+"by": "르미엄마",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"dolsot-bibimbap": {
+"cmp": "뚝배기에 참기름을 바르고 밥을 눌리는 방법은 같고, 데우는 시간을 5분으로 조금 늘리고 소고기 100g을 더했어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6885062",
+"title": "집에서 따뜻하게 [돌솥비빔밥]",
+"by": "레이디스",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6986472",
+"title": "따뜻한 돌솥비빔밥으로 한 끼 따뜻하게 해결하기",
+"by": "공실이의주방",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"saessak-bibimbap": {
+"cmp": "고추장에 다진 마늘을 섞는 양념은 같고, 고추장은 2큰술로 줄이고 참치나 낫토 대신 날치알을 올렸어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6850630",
+"title": "[한그릇레시피]참치새싹비빔밥,새싹비빔밥양념",
+"by": "꽃청춘이주부",
+"rate": 5,
+"rev": 69,
+"near": "참치캔을 올린 새싹비빔밥"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6769316",
+"title": "새싹 비빔밥 만드는 법 - 새싹비빔밥 양념장",
+"by": "김성심김치요리1",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"mul-naengmyeon": {
+"cmp": "시판 육수를 얼려 살얼음을 내는 것은 같고, 양지를 1시간 끓이는 대신 얇은 소고기를 2분만 삶아 올렸어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6827721",
+"title": "물냉면과 무초절임 만들기",
+"by": "요리하는최여사",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6918647",
+"title": "깔끔한 별미 면요리 물냉면 만들기",
+"by": "메이플대니얼",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"jeonbok-butter-gui": {
+"cmp": "칼집 낸 면부터 버터에 굽고 썰어서 껍데기에 담는 방법이 같아요. 전복은 6마리, 굽는 시간은 1분 긴 4분이에요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/XmnicFzkfgRcZhZM4M6P2uke",
+"title": "전복버터구이",
+"by": "완도보이",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6861298",
+"title": "전복버터구이 만들기",
+"by": "눈꽃식탁",
+"rate": 5,
+"rev": 95
+},
+{
+"url": "https://wtable.co.kr/recipes/nwqi3Q7wXEi5dJCxesFw6WiK",
+"title": "전복버터구이",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"imyeonsu-gui": {
+"cmp": "가루를 묻혀 모두 10분쯤 굽는 방법이 같아요. 간장 양념장 대신 무즙을 얹고, 가루는 2큰술만 써요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7062405",
+"title": "임연수 구이 만드는법 손질법 후라이팬에 바삭하게 굽는법 아이반찬",
+"by": "포우맘의요리",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7052949",
+"title": "임연수구이 만드는 법 / 이면수 카레구이 / 생선 맛있게 굽는 법",
+"by": "심플민",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6862276",
+"title": "#비리지 않는 맛_임연수구이 만들기#양념장을 올려서 먹는 담백하면서도 짭쪼름…",
+"by": "강철새잎",
+"rate": 5,
+"rev": 2
+}
+]
+},
+"yangnyeom-chicken": {
+"cmp": "고추장, 케첩 양념을 끓여 버무리고 땅콩을 쓰는 점이 같아요. 튀기지 않고 에어프라이어에 25분 굽고, 물엿 대신 올리고당을 써요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/1608693",
+"title": "닭봉, 닭날개 양념 후라이드 치킨",
+"by": "완소연홍",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6914382",
+"title": "에어프라이어로 만든 구운양념치킨",
+"by": "배고픈엄마",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/sweet-and-spicy-korean-fried-chicken-sauce",
+"title": "양념치킨소스",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0,
+"near": "양념치킨 소스만 만드는 레시피"
+}
+]
+},
+"fried-chicken": {
+"cmp": "전분을 묻히고 기름 3큰술을 발라 굽는 방법이 같아요. 튀김가루 3큰술을 섞고, 재우는 시간은 10분 짧은 20분이에요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/DQ71r2Y3K3CFCmhcKw1MtY9C",
+"title": "프라이드 치킨",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6995868",
+"title": "에어프라이어 후라이드치킨",
+"by": "좋아좋아3",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"bindaetteok": {
+"cmp": "돼지고기, 김치, 데친 숙주를 넣는 점이 같아요. 녹두를 불려 가는 대신 녹두가루 120g을 쓰고 고사리는 뺐어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/yVUUt1snoyg5s9goL65Xzdhy",
+"title": "녹두빈대떡",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6904249",
+"title": "쉽게 녹두 빈대떡 만들기, 식객 녹두전, 명절음식",
+"by": "hancy002",
+"rate": 5,
+"rev": 2
+},
+{
+"url": "https://www.10000recipe.com/recipe/7016873",
+"title": "녹두 빈대떡 만들기 고소한 녹두전 레시피",
+"by": "반이짝이",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"oi-sobagi": {
+"cmp": "뜨거운 소금물에 30분 절이고 고춧가루 4, 액젓 2, 설탕 1큰술을 넣는 비율이 같아요. 양파는 반 개로 줄이고 당근은 뺐어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6896175",
+"title": "요리초보도 실패없는 백종원 오이소박이",
+"by": "뽀유TV",
+"rate": 5,
+"rev": 574
+},
+{
+"url": "https://wtable.co.kr/recipes/EngHpfqP3XoicBNtTagDf6EB",
+"title": "오이소박이김치",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"gyeran-jangjorim": {
+"cmp": "달걀 6개와 마늘을 물 1컵 반에 조리는 방법이 같아요. 국간장 없이 진간장 5큰술로만 간해요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6906766",
+"title": "계란장조림 황금레시피 짜지않고 맛있게",
+"by": "혀니ㅋ",
+"rate": 5,
+"rev": 434
+},
+{
+"url": "https://www.10000recipe.com/recipe/6843450",
+"title": "[밑반찬레시피]계란장조림 만드는 법,달걀장조림",
+"by": "꽃청춘이주부",
+"rate": 5,
+"rev": 13
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/egg-paste",
+"title": "우리집 밥도둑 계란장",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0,
+"near": "시판 장조림 소스로 조린 계란장"
+}
+]
+},
+"haecho-muchim": {
+"cmp": "찬물에 30분 담가 짠기를 빼고 식초와 참기름으로 무치는 점이 같아요. 매실청은 빼고 참기름은 1큰술로 늘렸어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6956784",
+"title": "저칼로리 다이어트 건강반찬/모둠 해초무침",
+"by": "쿡따라",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7007442",
+"title": "꼬시래기무침 염장꼬시래기요리 다이어트식단 간단밑반찬",
+"by": "아이해피",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/NKZa2c6Zs3KDMeF9mF8R2i5z",
+"title": "꼬시래기 초무침",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "고추장으로 무친 꼬시래기 초무침"
+}
+]
+},
+"yachae-twigim": {
+"cmp": "덧가루를 묻힌 뒤 튀김가루 1컵 반죽을 입히는 방법이 같아요. 기름에 담가 튀기지 않고 8큰술로 지져요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6963837",
+"title": "일본식 야채 모듬 튀김(베지 덴뿌라)",
+"by": "오월의레시피",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6894768",
+"title": "고소한 모둠 제철 야채 튀김만들기!",
+"by": "팬이맘",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/JDcKtRnopd3LKKkakvdZqRQP",
+"title": "튀김덮밥(텐동)",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "채소튀김을 밥에 올린 텐동"
+}
+]
+},
+"ojingeo-twigim": {
+"cmp": "덧가루를 먼저 묻히고 튀김가루 1컵에 찬물 2/3컵을 섞는 점이 같아요. 기름은 300ml 대신 8큰술만 써요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/VQKYwy5nnPBYbmz1eZ41qnWA",
+"title": "통오징어 튀김",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6873227",
+"title": "오징어튀김 만드는법 바삭하게 만드는 반죽비법",
+"by": "먹순",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6835692",
+"title": "바삭바삭 오징어튀김 만들기",
+"by": "시연성연맘",
+"rate": 5,
+"rev": 28
+}
+]
+},
+"hotteok": {
+"cmp": "이스트로 1시간쯤 부풀리고 설탕과 견과류를 넣는 방법이 같아요. 밀가루는 100g 적은 200g, 계핏가루는 뺐어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6980669",
+"title": "쉬운 호떡 만들기 밀가루로 호떡 반죽 만들기",
+"by": "코난",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6863101",
+"title": "호떡 만들기 ~ 믹스 없이 만들었어요",
+"by": "샤인",
+"rate": 5,
+"rev": 18
+},
+{
+"url": "https://wtable.co.kr/recipes/qoySDoEgJZyGqRPtBCEJCqbJ",
+"title": "미국 피칸 씨앗호떡",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "호떡믹스로 만든 씨앗호떡"
+}
+]
+},
+"corndog": {
+"cmp": "핫케이크가루에 달걀 1개와 우유를 섞어 되직하게 입히는 점이 같아요. 냄비에 튀기지 않고 기름 8큰술로 지져요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6945136",
+"title": "핫케이크 가루로 핫도그 쉽게 만들기",
+"by": "뭉크네",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/2jm81fKhvhtXsdQ6dLRmWa3p",
+"title": "미니핫도그",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "비엔나소시지로 만든 미니 핫도그"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6990560",
+"title": "낌직한 미니 핫도그 만들기!!",
+"by": "kelly song",
+"rate": 5,
+"rev": 1,
+"near": "빵가루를 묻힌 미니 핫도그"
+}
+]
+},
+"goguma-twigim": {
+"cmp": "찬물에 담가 전분을 빼고 180도에서 20분 굽는 방법이 같아요. 올리고당 대신 전분 1큰술을 얇게 묻혀요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6901117",
+"title": "에어프라이어로 고구마튀김 만들기",
+"by": "츄츄맘",
+"rate": 5,
+"rev": 9
+},
+{
+"url": "https://www.10000recipe.com/recipe/7036368",
+"title": "고구마스틱 만들기 에어프라이어 고구마튀김 만드는 법",
+"by": "심플민",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/RYbB69zTDGoE2YuZjH2LWJ4a",
+"title": "고구마튀김",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "튀김옷을 입혀 기름에 튀긴 고구마튀김"
+}
+]
+},
+"rajiji": {
+"cmp": "튀긴 닭을 마른 고추와 볶는 방법은 같아요. 산초 대신 마라소스 1큰술을 쓰고, 기름은 1L 대신 6큰술만 써요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/NEDwJm4wnGnipvNmfLLM9RFu",
+"title": "고추 듬뿍 닭튀김",
+"by": "차이나는 요리",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6969217",
+"title": "매운 닭 요리 중식",
+"by": "요리조이",
+"rate": 0,
+"rev": 0,
+"near": "마른 고추를 3개만 넣은 매운 닭튀김 볶음"
+}
+]
+},
+"kungpao-chicken": {
+"cmp": "간장, 식초, 설탕 1큰술로 내는 소스는 만개의레시피와 같고, 채소는 우리의식탁처럼 양파와 피망을 넣었어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/qja65HUqUndBRDPTWEo1XSPk",
+"title": "닭고기 캐슈너트 볶음(궁보계정)",
+"by": "차이나는 요리",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7083899",
+"title": "궁보계정 만들기, 매콤달콤 고소한 중국식 닭고기볶음",
+"by": "차이나는밥상",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6884678",
+"title": "미국식 중식, Kung Pao Chicken, 닭가슴살로 뚝딱 만들기",
+"by": "EasyFusion집밥er",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"bibim-tantanmyeon": {
+"cmp": "고기를 두반장과 간장에 볶는 방법은 국물 탄탄면과 같아요. 사골 국물 800ml는 빼고 고기는 60g에서 150g으로 늘렸어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/ttVfGxR6gpFpRwQwGLXSwoaK",
+"title": "단단 누들",
+"by": "차이나는 요리",
+"rate": 0,
+"rev": 0,
+"near": "닭가슴살을 얹은 국물 없는 단단면"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7044787",
+"title": "[탄탄면] 이연복셰프 탄탄면 만들기",
+"by": "싱글의한끼",
+"rate": 0,
+"rev": 0,
+"near": "국물이 있는 탄탄면"
+},
+{
+"url": "https://wtable.co.kr/recipes/ETuKxyKfpp1eW2teqsRwX9VZ",
+"title": "땅콩버터 비빔면",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "고기가 없는 땅콩버터 비빔면"
+}
+]
+},
+"uyukmyeon": {
+"cmp": "사태 300g에 간장 4큰술은 만개의레시피와 같아요. 압력솥 대신 냄비에서 90분 끓이고, 두반장은 반 큰술 줄였어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/EJKKNkcueVcATXGp8v5bua2t",
+"title": "우육면",
+"by": "LG 인덕션",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7004128",
+"title": "집에서 즐기는 대만 우육면 레시피",
+"by": "슈퍼파워",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"shanghai-noodle": {
+"cmp": "굴소스 1큰술과 청경채는 상하이 볶음 쌀국수와 같고, 쌀국수와 새우 대신 우동면과 돼지고기 150g을 넣었어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/Rxm96QtgiuiMb7jSNaMxHen7",
+"title": "상하이 볶음 쌀국수",
+"by": "차이나는 요리",
+"rate": 0,
+"rev": 0,
+"near": "상하이식 볶음 쌀국수"
+},
+{
+"url": "https://wtable.co.kr/recipes/xfobYJxRPA1vKMAhGwm55x6a",
+"title": "홍콩식 볶음면(로메인)",
+"by": "차이나는 요리",
+"rate": 0,
+"rev": 0,
+"near": "홍콩식 볶음면(로메인)"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6997603",
+"title": "초간단 볶음면 만들기~!!",
+"by": "CalliopeLife",
+"rate": 0,
+"rev": 0,
+"near": "돼지고기 굴소스 우동면볶음"
+}
+]
+},
+"wontonmyeon": {
+"cmp": "새우 150g과 치킨스톡 국물은 같아요. 둥근 완자 대신 만두피 8장에 싸고, 물은 1L에서 900ml로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7041156",
+"title": "새우 완탕면 만드는법 새우요리 청경채 대파 치킨스톡 칵테일새우 새우완자 에그누들…",
+"by": "슈퍼파워",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6900348",
+"title": "새우완탕면(새우만두, 주말메뉴 추천~!)",
+"by": "딸기망고chsiiii",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6856874",
+"title": "탱글탱글 새우살이 꽉꽉! 완탕",
+"by": "만개의레시피",
+"rate": 5,
+"rev": 4,
+"near": "면 없이 끓인 새우 완탕"
+}
+]
+},
+"sanratang": {
+"cmp": "달걀물과 전분물을 풀어 걸쭉하게 하는 점은 같아요. 라면 스프 대신 치킨스톡을 쓰고 식초는 1큰술에서 3큰술로 늘렸어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6856186",
+"title": "辛 산라탕! 매콤새콤 도대체 무슨맛? 라면으로 요리하는 신세계",
+"by": "농심",
+"rate": 0,
+"rev": 0,
+"near": "라면으로 만든 산라탕면"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7065343",
+"title": "쏸라탕 만드는법 쏸라탕 끓이는법 목이버섯 계란 양배추 당근 대만 PX마트 홍콩식…",
+"by": "슈퍼파워",
+"rate": 0,
+"rev": 0,
+"near": "시판 쏸라탕 가루로 끓인 산라탕"
+}
+]
+},
+"chungwon": {
+"cmp": "볶은 속을 춘권피로 말아 밀가루풀로 붙이는 방법은 같아요. 기름에 푹 튀기지 않고 6큰술만 둘러 굴려 가며 구워요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6942614",
+"title": "춘권, 양배추의 달큰함과 고기가 어울어져 더욱 맛을내는 튀김 요리",
+"by": "다이닝테이블",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/ZfuddchLL2gRBgBBBPi3W4Ht",
+"title": "채소 춘권",
+"by": "딤섬의 여왕",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6865670",
+"title": "바삭한~ \"에그 롤(Egg Eolls)\"",
+"by": "달콤스윗맘",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"oi-tangtangi": {
+"cmp": "오이 2개에 식초 2큰술, 설탕 1큰술은 우리의식탁과 같아요. 10분 절여 물을 버리고 진간장 1작은술을 더했어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/7qsqavMXnKBec8C6Q8UbxM3n",
+"title": "오이탕탕이",
+"by": "환승레시피",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6978562",
+"title": "편스토랑 김가연 오이탕탕이 상큼한 오이무침 오이요리",
+"by": "스마일로즈의건강밥상",
+"rate": 5,
+"rev": 28
+},
+{
+"url": "https://www.10000recipe.com/recipe/7031611",
+"title": "오이탕탕이 만들기 새콤달콤 오이초무침 중국식 오이무침레시피",
+"by": "심플민",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"sigeumchi-maneul-bokkeum": {
+"cmp": "시금치 1단에 마늘 5쪽을 볶는 것은 같아요. 소금 대신 굴소스 1큰술로 간하고 물 2큰술을 넣어 촉촉하게 볶아요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/5825278",
+"title": "마늘 시금치 볶음",
+"by": "다온별",
+"rate": 4,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6951900",
+"title": "시금치 요리 / 매운 시금치 볶음",
+"by": "요알남Mingstar",
+"rate": 0,
+"rev": 0,
+"near": "고추기름을 쓴 매운 시금치볶음"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7064841",
+"title": "시금치볶음 레시피, 10분 밑반찬 시금치요리 만드는법",
+"by": "몽글쿡",
+"rate": 0,
+"rev": 0,
+"near": "액젓과 들기름으로 간한 시금치볶음"
+}
+]
+},
+"greenbean-bokkeum": {
+"cmp": "간장과 굴소스로 간하는 것은 같아요. 그린빈을 3분 데치는 대신 기름 3큰술에 8분 볶아 겉을 쪼글쪼글하게 해요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6884441",
+"title": "미국식 중식 사이드메뉴, 그린빈 볶음",
+"by": "EasyFusion집밥er",
+"rate": 5,
+"rev": 8
+},
+{
+"url": "https://www.10000recipe.com/recipe/6950917",
+"title": "그린빈(껍질콩) 요리 / 그린빈 굴소스볶음",
+"by": "요알남Mingstar",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"kakuni": {
+"cmp": "겉을 구워 삶은 뒤 조리는 순서는 같고, 50분 삶고 1시간 조리던 것을 60분 삶고 20분 조려요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7074470",
+"title": "(일본식 삼겹살조림) 부타노가쿠니",
+"by": "희정집밥",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6839854",
+"title": "일본식장조림 부타가쿠니(豚の角煮) 만들기",
+"by": "근땡이",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/onsen-egg",
+"title": "온센타마고",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0,
+"near": "곁들인 온천달걀 만드는 법"
+}
+]
+},
+"menchikatsu": {
+"cmp": "돼지고기 300g에 양파 1/2개, 양배추 100g은 같고, 9~10개 대신 6개로 빚어 기름 8큰술에 구워요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7022209",
+"title": "겉바속촉 멘치카츠 만들기",
+"by": "레몬콩",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7022297",
+"title": "볼카츠 멘치카츠 만들기 일본요리 만드는 법",
+"by": "춤추는루나",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6998475",
+"title": "저렴한 돼지고기 다짐육으로 만드는 부드럽고 육즙이 풍부한 멘치까스",
+"by": "요알남Mingstar",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"nikujaga": {
+"cmp": "소고기 200g에 감자 3개는 같고, 간장은 4큰술에서 3큰술로, 설탕은 2큰술에서 1큰술 반으로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6841684",
+"title": "일본식 소고기 감자조림 - 니쿠자가",
+"by": "smartgirl",
+"rate": 5,
+"rev": 4
+},
+{
+"url": "https://www.10000recipe.com/recipe/6839856",
+"title": "니쿠자가(にくじゃが) 만들기",
+"by": "근땡이",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"karaage": {
+"cmp": "간장 2큰술, 맛술 1큰술 밑간은 만개의레시피와 같고, 닭은 400g으로 늘리고 재우는 시간은 20분으로 줄였어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/cJkmF5qPUDo79HbW4BcxSYjv",
+"title": "치킨가라아게",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6889520",
+"title": "치킨 가라아게 만드는 법, 일본식 닭다리살 튀김 요렇게 맛있어도 되는 거야?",
+"by": "뽕림이",
+"rate": 5,
+"rev": 22
+}
+]
+},
+"chicken-nanban": {
+"cmp": "간장·설탕·식초를 1:1:1로 섞고 단무지를 다져 넣는 건 같고, 닭가슴살 대신 닭다리살 400g을 써요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6852826",
+"title": "백종원 치킨난반과 초간단 타르타르소스만들기",
+"by": "심술이네집밥이야기",
+"rate": 5,
+"rev": 3
+},
+{
+"url": "https://www.10000recipe.com/recipe/7066871",
+"title": "치킨난반 만들기 닭다리살튀김 치킨정식 레시피",
+"by": "오하나키친",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"saba-misoni": {
+"cmp": "미소 2큰술, 간장 1작은술은 우리의식탁과 같고, 무를 빼는 대신 물을 360ml에서 270ml로 줄였어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/ik8VdNeXGH6GNUSbgZtwtcrN",
+"title": "고등어 미소 조림",
+"by": "이동기의 고급 일본 가정식",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6877839",
+"title": "일본가정식 이이지마 나미 레시피 - 고등어 미소 조림(사바미소니)",
+"by": "쒸리",
+"rate": 5,
+"rev": 2
+}
+]
+},
+"ebi-fry": {
+"cmp": "새우 300g에 달걀 1개는 우리의식탁과 같고, 오븐 대신 팬에 기름 8큰술로 앞뒤 2분씩 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/smeoj5qbyjB3SJBMwXAN1QK8",
+"title": "새우튀김",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6925087",
+"title": "새우튀김 만드는 법, 에비후라이",
+"by": "예쁜밥",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"negima": {
+"cmp": "대파를 3cm로 썰어 번갈아 꽂는 건 같고, 만개의레시피보다 소스 간장을 4큰술에서 2큰술 반으로 줄였어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/D46sHAPZuML6SDxVAeLSRJxV",
+"title": "야키도리",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6863480",
+"title": "닭꼬치 만드는 법(사케가 생각나는 닭꼬치)",
+"by": "눈꽃식탁",
+"rate": 5,
+"rev": 25
+}
+]
+},
+"agedashi-tofu": {
+"cmp": "두부 1모를 기름 5큰술에 지지는 건 만개의레시피와 같고, 쯔유와 물은 1:4 대신 1:3 정도로 조금 진해요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/tD1NBr1ufXyi5B8u4AzdtcGm",
+"title": "일본식 두부튀김",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6969170",
+"title": "일본식 두부 튀김(초간단 아게다시 도후)",
+"by": "곱슬머리앤",
+"rate": 5,
+"rev": 5
+},
+{
+"url": "https://www.10000recipe.com/recipe/6832741",
+"title": "아게다시도후, 일본식 두부튀김 (あげだしどふ)",
+"by": "숄02",
+"rate": 5,
+"rev": 3
+}
+]
+},
+"tamagoyaki": {
+"cmp": "쯔유·설탕·맛술을 1큰술씩 넣는 건 같고, 달걀은 6개에서 4개로 줄이고 물 2큰술을 더 넣어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6892328",
+"title": "타마고야키 일본식 계란말이 만들기",
+"by": "판교댁쏭아",
+"rate": 5,
+"rev": 10
+},
+{
+"url": "https://www.10000recipe.com/recipe/6862228",
+"title": "절대 실패할리 없는 일본식 계란말이(타마고야끼) 만들기",
+"by": "8월",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"gaji-miso-gui": {
+"cmp": "반 갈라 팬에 굽고 미소 소스를 바르는 건 같고, 오븐에 4분 굽는 대신 소스를 팬에서 1분 졸여 발라요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6876403",
+"title": "일본식 가지구이 '나스 덴가쿠 (なす でんがく)' 만들기",
+"by": "Sophie Park",
+"rate": 5,
+"rev": 4
+},
+{
+"url": "https://www.10000recipe.com/recipe/7059250",
+"title": "미소 된장 가지구이",
+"by": "리사킴",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"tot-jorim": {
+"cmp": "간장 2큰술, 설탕 1큰술은 같고, 톳은 100g에서 150g으로 늘리고 조리기 전에 5분 데쳐요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7013850",
+"title": "톳 조림 만들기 (백종원의 톳조림)",
+"by": "요리재능발견",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6993316",
+"title": "톳조림 톳조림비빔밥 만드는 법 손님초대요리 연말연시 특별요리",
+"by": "윤채맘",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"korokke": {
+"cmp": "소고기 100g, 양파 1/2개는 우리의식탁과 같고, 감자는 찜통에 30분 찌는 대신 전자레인지에 8분 익혀요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/znxkRHi25VTL9P94QhBztjKV",
+"title": "감자고로케",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6633509",
+"title": "일본식 소고기 고로케",
+"by": "아마로니",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"gyoza": {
+"cmp": "돼지고기 150g과 절여 짠 채소는 같고, 만두피를 자르지 않고 20장 써서 밀가루물 대신 맹물을 부어 구워요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6917325",
+"title": "집에서 만들 수 있는 本格 한입 야키교자",
+"by": "오이시서울",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6861328",
+"title": "일본식 교자만두 만들기",
+"by": "싱글테이블",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/83koWVgSXc2EX1S5hJzB2ZNv",
+"title": "지진 교자",
+"by": "딤섬의 여왕",
+"rate": 0,
+"rev": 0,
+"near": "찜기에 쪄서 지지는 딤섬식 교자"
+}
+]
+},
+"unadon": {
+"cmp": "간장·맛술·물엿(올리고당)을 2:2:1로 졸이는 비율은 우리의식탁과 같고, 장어는 찌지 않고 팬에만 굽고 소스는 6분만 졸여요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/p9DQF4cEGaUV9rxmXjkSgkVu",
+"title": "장어덮밥",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/DXpVXuVjqAaDJbBdq9SfpgmB",
+"title": "장어덮밥",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6979731",
+"title": "우나기동, 장어덮밥 만들기",
+"by": "혼밥쟁이",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"tendon": {
+"cmp": "소스의 간장·쯔유·맛술·설탕 양은 만개의레시피와 같고, 기름에 잠기게 튀기지 않고 식용유 8큰술로 지지듯 튀겨요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/JDcKtRnopd3LKKkakvdZqRQP",
+"title": "튀김덮밥(텐동)",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7021835",
+"title": "텐동 만드는법 돈부리 덮밥 레시피",
+"by": "반이짝이",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7012908",
+"title": "비오는날 냉털요리 텐동만들기 튀김덮밥 텐동소스 튀김반죽 텐동먹는법",
+"by": "원더우먼정이사",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"kaisendon": {
+"cmp": "회 200g을 배합초 밥에 올리는 건 지라시스시와 같고 식초는 1큰술 줄였어요. 참치는 참치회덮밥처럼 소금물에 녹여요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6962411",
+"title": "#생선회요리 #초밥재료 #지라시스시만들기 #각종초밥용회에 야채 가득!떠먹는…",
+"by": "강철새잎",
+"rate": 0,
+"rev": 0,
+"near": "해물 회를 여러 가지 올린 지라시스시"
+},
+{
+"url": "https://wtable.co.kr/recipes/g5bPtmhBAND7S7Eky2e9XPVa",
+"title": "참치회덮밥",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "초고추장을 곁들이는 참치회덮밥"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6876070",
+"title": "사케동 만드는법 쉽고 간단한 한그릇 레시피",
+"by": "먹순",
+"rate": 5,
+"rev": 1,
+"near": "연어만 올린 사케동"
+}
+]
+},
+"yakiniku-don": {
+"cmp": "소스의 간장·맛술·물 2큰술씩은 같고 설탕과 굴소스는 반 큰술씩 줄였어요. 고기는 삼겹살 대신 소고기 250g이에요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7079892",
+"title": "야끼니꾸덮밥",
+"by": "태디몽테이블",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/onsen-egg",
+"title": "온센타마고",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0,
+"near": "위에 올리는 온센타마고 만드는 법"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6864727",
+"title": "고소하고 아삭해요!데리야끼스테이크덮밥",
+"by": "만개의레시피",
+"rate": 5,
+"rev": 22,
+"near": "숙주를 곁들인 데리야끼 스테이크덮밥"
+}
+]
+},
+"katsu-curry": {
+"cmp": "양파를 갈색으로 볶아 끓인 카레에 돈까스를 올리는 순서는 같고, 감자와 우유는 빼고 돈까스소스 1큰술을 넣었어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6846334",
+"title": "백종원카레st :: 돈까스카레만들기*",
+"by": "꽃라라",
+"rate": 5,
+"rev": 8
+},
+{
+"url": "https://www.10000recipe.com/recipe/6984939",
+"title": "일본식 카레, 돈가스카레덮밥 만들기, 고형 카레",
+"by": "평안해의작은부엌",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/easy-beef-curry",
+"title": "실패 없는 카레 만드는 법",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0,
+"near": "돈까스를 올리지 않은 기본 카레"
+}
+]
+},
+"soup-curry": {
+"cmp": "볶은 양파에 케첩 2큰술을 넣어 묽게 끓이는 건 만개의레시피와 같고, 닭과 채소는 오븐 대신 팬에 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/a4yMoGLyb8whWsCtQ9TSzVkN",
+"title": "수프카레",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6902890",
+"title": "색다른 카레를 맛보고 싶다면? 삿포로식 수프카레!",
+"by": "롯데주류 미림",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/7068747",
+"title": "[연말 파티] 일본카레 고형 활용 구운 야채 삿포로 스프카레 만들기",
+"by": "춤추는루나",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"california-roll": {
+"cmp": "밥을 겉으로 말고 마요네즈에 버무린 맛살, 오이, 아보카도를 넣는 건 같고, 밥 2공기에 식초는 2큰술만 넣었어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6985035",
+"title": "크래미 아보카도 누드김밥 기본 캘리포니아롤 만들기",
+"by": "별바라기쿡방",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6870378",
+"title": "아보카도 손질법과 아보카도롤 캘리포니아롤 만들기",
+"by": "뚱이네♡",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6846369",
+"title": "캘리포니아롤 만들기",
+"by": "곰이언니",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"shoyu-ramen": {
+"cmp": "쯔유 4큰술로 낸 국물에 차슈와 반숙란을 올리는 건 같고, 차슈는 사지 않고 삼겹살 200g을 구워 5분 졸여요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7074392",
+"title": "#간장라멘만드는법 #소유라멘만들기 #가쓰오쯔유라멘 #차슈 #반숙란 #소유라멘만드는법",
+"by": "강철새잎",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6990219",
+"title": "간장 넣고 끓이는 심플하지만 깔끔한 소유라멘",
+"by": "요알남Mingstar",
+"rate": 0,
+"rev": 0,
+"near": "우삼겹과 라면 사리로 끓인 간단한 쇼유라멘"
+}
+]
+},
+"miso-ramen": {
+"cmp": "삼겹살을 간장과 설탕에 졸여 올리는 건 같고, 등뼈 육수 대신 사골육수 500ml에 미소를 2인분 3큰술 풀어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6834228",
+"title": "일본식 챠슈라면(미소라면)",
+"by": "민달팽이블로그",
+"rate": 5,
+"rev": 5
+},
+{
+"url": "https://wtable.co.kr/recipes/ynRji9pg8McpHMchYigEj97E",
+"title": "된장 버터 옥수수라면(짱구라면)",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "사리곰탕 라면으로 끓인 미소 버터 라면"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6845609",
+"title": "집에서 즐기는 일본 미소라멘!!!!",
+"by": "날따라해봐요",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"mazesoba": {
+"cmp": "다진 고기 200g에 두반장 1큰술은 마파비빔면과 같고, 면은 우동면 대신 중화면을 쯔유 2큰술에 먼저 비벼요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6977088",
+"title": "마제소바 레시피 두반장, 쯔유 대신 흔한 재료 이거 넣었어요",
+"by": "즐거운날랄라",
+"rate": 5,
+"rev": 21
+},
+{
+"url": "https://www.10000recipe.com/recipe/6978476",
+"title": "슥슥 비벼먹는 일본식 비빔면 ‘마제소바’",
+"by": "만개의레시피",
+"rate": 5,
+"rev": 3
+},
+{
+"url": "https://wtable.co.kr/recipes/LKGq1fJKTLbwHu1f3bYTfJBE",
+"title": "마파비빔면",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "칼국수면에 비벼 먹는 마파비빔면"
+}
+]
+},
+"nagasaki-jjamppong": {
+"cmp": "사골육수 500ml에 굴소스와 국간장으로 간하는 건 같고, 물은 100ml, 굴소스는 반 큰술 줄이고 돼지고기를 넣었어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/RPhzfkAMZr3ASnCAPFLGGeDS",
+"title": "나가사키짬뽕",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6837020",
+"title": "나가사키짬뽕",
+"by": "아내의식탁",
+"rate": 5,
+"rev": 19
+},
+{
+"url": "https://www.10000recipe.com/recipe/6912373",
+"title": "비비고 사골곰탕 육수로 쉽고 빠르게 만드는 초간단 나가사끼 짬뽕",
+"by": "하루만끼gp",
+"rate": 4,
+"rev": 1
+}
+]
+},
+"yubu-udon": {
+"cmp": "쯔유로 국물을 내고 우동면을 따로 데치는 건 같고, 유부는 썰지 않고 간장과 설탕에 7분 조려 통째로 올려요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6937771",
+"title": "비오는날 따끈한 국물 유부우동만들기",
+"by": "뭉크네",
+"rate": 5,
+"rev": 6
+},
+{
+"url": "https://www.10000recipe.com/recipe/7069744",
+"title": "유부 우동 만들기 간단하지만 깊은 맛 쯔유 육수 레시피",
+"by": "Y큰손",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/2WAmhS2d7HNy7WFyk5i2a3gy",
+"title": "우동",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "유부를 넣지 않은 기본 우동"
+}
+]
+},
+"nabeyaki-udon": {
+"cmp": "쯔유 국물에 표고와 찐어묵을 넣고 끓이는 건 냄비우동과 같고, 유부 대신 닭다리살 150g과 달걀, 시금치를 넣었어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7040848",
+"title": "생생우동의 상위버전 맛! 냄비우동 만들기",
+"by": "혱집사의요리레시피",
+"rate": 0,
+"rev": 0,
+"near": "표고와 유부를 넣은 냄비우동"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6968821",
+"title": "수능생을 위한 ～소고기 나베우동 (끓이기2분)",
+"by": "키친JY",
+"rate": 0,
+"rev": 0,
+"near": "소고기를 넣은 나베우동"
+},
+{
+"url": "https://wtable.co.kr/recipes/2WAmhS2d7HNy7WFyk5i2a3gy",
+"title": "우동",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "건더기를 넣지 않은 기본 우동"
+}
+]
+},
+"ori-soba": {
+"cmp": "훈제오리를 굽고 그 기름에 대파를 굽는 건 같고, 다시마를 5시간 우리는 대신 코인육수와 쯔유 5큰술로 국물을 내요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7043885",
+"title": "유튜브 강민경이 먹던 그 음식! 훈제오리 온메밀소바 만들기",
+"by": "혱집사의요리블로그",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6844322",
+"title": "온 메일 국수, 온 메밀국수 만드는 법, 따끈한 메밀국수 즐기기",
+"by": "샤인",
+"rate": 5,
+"rev": 6,
+"near": "오리를 넣지 않은 온메밀국수"
+},
+{
+"url": "https://wtable.co.kr/recipes/BgKLcY6nDv38rs29pwCs6awN",
+"title": "반건조 오징어 온소바",
+"by": "이동기의 고급 일본 가정식",
+"rate": 0,
+"rev": 0,
+"near": "반건조 오징어를 올린 온소바"
+}
+]
+},
+"hiyashi-chuka": {
+"cmp": "간장과 식초를 1:1, 설탕을 그 2/3로 넣는 비율은 같고, 물은 3큰술 적게 잡아 2인분에 6큰술만 넣었어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6829450",
+"title": "시원하게 먹는 중화냉면(히야시츄카)",
+"by": "숄02",
+"rate": 5,
+"rev": 2
+},
+{
+"url": "https://www.10000recipe.com/recipe/6871954",
+"title": "일본식 냉라면 '히야시츄카' 만들기",
+"by": "Sophie Park",
+"rate": 4,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6890838",
+"title": "【여름별미】히야시츄카 만들기",
+"by": "조밍키♥",
+"rate": 5,
+"rev": 2
+}
+]
+},
+"beef-stew": {
+"cmp": "고기를 먼저 굽고 1시간 넘게 끓이는 순서는 같아요. 와인과 토마토 캔 대신 맛술 3큰술과 토마토소스 100g만 넣었어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6850406",
+"title": "따뜻하고 든든한 영양식을 집에서! 비프스튜",
+"by": "만개의레시피",
+"rate": 5,
+"rev": 16
+},
+{
+"url": "https://www.10000recipe.com/recipe/6844323",
+"title": "비프스튜(소고기스튜)",
+"by": "아이홈미트",
+"rate": 5,
+"rev": 20
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/%20super-simple-beef-tomato-stew",
+"title": "초간단 소고기토마토스튜",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0,
+"near": "밥솥으로 찌는 소고기 토마토 스튜"
+}
+]
+},
+"pork-chop": {
+"cmp": "등심을 밑간해 굽고 뚜껑을 덮어 속까지 익히는 방법은 첫 링크와 같아요. 따로 끓인 소스 대신 마늘 버터로 구웠어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/2711477",
+"title": "오븐없이 돼지고기 등심 갈릭소스 스테이크 만들기",
+"by": "예쁜포비",
+"rate": 5,
+"rev": 4,
+"near": "마늘 소스를 끼얹은 돼지 등심 스테이크"
+},
+{
+"url": "https://www.10000recipe.com/recipe/4674526",
+"title": "돼지고기 스테이크 만들기",
+"by": "이그림",
+"rate": 0,
+"rev": 0,
+"near": "토마토소스를 곁들인 돼지 등심 스테이크"
+},
+{
+"url": "https://www.10000recipe.com/recipe/4547189",
+"title": "돼지고기 등심으로 만든 폭찹",
+"by": "윤",
+"rate": 5,
+"rev": 2,
+"near": "케첩 소스에 조린 한국식 폭찹"
+}
+]
+},
+"bbq-pork-rib": {
+"cmp": "삶은 뒤 소스를 두 번 발라 20분 굽는 순서는 같아요. 220도 오븐 대신 에어프라이어 180도를 쓰고, 40분 삶아요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/UaEgP9RQAxJzTtPjKZrRZsUx",
+"title": "바비큐폭립",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7028737",
+"title": "에어프라이어 등갈비 구이 돼지등갈비 폭립 만들기 바베큐 폭립소스",
+"by": "춤추는루나",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7001293",
+"title": "어렵지 않아! 에어프라이어로 만드는 바베큐폭립 레시피!",
+"by": "삼형제고기",
+"rate": 5,
+"rev": 2
+}
+]
+},
+"cabbage-roll": {
+"cmp": "고기 300g을 데친 양배추로 말아 토마토소스에 끓이는 건 같아요. 쇠고기와 베이컨 없이 돼지고기만 쓰고 25분 끓여요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/FEWdKn2Mn2q7gQqc3RztQw9c",
+"title": "양배추롤",
+"by": "그레이스's 테이블",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6857120",
+"title": "양배추롤 / 캐비지롤 간단 양배추요리 with 토마토소스",
+"by": "낭랑주부",
+"rate": 5,
+"rev": 10
+},
+{
+"url": "https://www.10000recipe.com/recipe/6975681",
+"title": "토마토소스 양배추롤 [돼지고기를 감싼 양배추롤을 토마토소스에 퐁당! 동글동글 맛…",
+"by": "하이유니별",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"roast-chicken": {
+"cmp": "버터를 발라 채소와 함께 굽는 건 같아요. 오븐 200도 40~50분 대신 에어프라이어 180~190도에서 32분 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/g6FVYXwBUuehh4FCS9STJpTa",
+"title": "로스트치킨",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "통닭을 오븐에 굽는 로스트치킨"
+},
+{
+"url": "https://wtable.co.kr/recipes/WHgXh7G8dtCCJyF5NrPV5EMs",
+"title": "닭다리오븐구이",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "오븐에 굽는 닭다리구이"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6894612",
+"title": "(에어프라이어요리) 에어프라이어 치킨 - 집에서 술안주 만들기",
+"by": "아랄랄라",
+"rate": 5,
+"rev": 20,
+"near": "조각낸 닭 한 마리로 만드는 에어프라이어 치킨"
+}
+]
+},
+"chicken-parmigiana": {
+"cmp": "튀긴 고기에 토마토소스와 치즈를 올려 잠깐 굽는 건 같아요. 시판 돈가스 대신 닭가슴살에 옷을 입혀 지져요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/3TXKhgm5Epie87aZL4CCpSkS",
+"title": "토마토 치즈돈가스 그라탕",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "치즈돈가스로 만드는 토마토 그라탕"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6901267",
+"title": "피자치킨까스",
+"by": "참프레",
+"rate": 0,
+"rev": 0,
+"near": "토마토소스와 치즈를 올린 피자치킨까스"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6844779",
+"title": "파마산 치킨",
+"by": "Lil Cuisine - 작은 주방",
+"rate": 4,
+"rev": 1,
+"near": "치즈가루 옷을 입혀 튀긴 파마산 치킨"
+}
+]
+},
+"fish-and-chips": {
+"cmp": "튀김가루 1컵 반죽과 마요네즈 4큰술 소스는 첫 링크와 같아요. 맥주는 찬물로 바꾸고 감자는 튀기지 않고 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/7X78rNVVZMoUhw4stjBMZsVb",
+"title": "피시앤칩스",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/qdpWkhWjBQq6JyxHtbz6s1Af",
+"title": "피쉬앤칩스",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6933458",
+"title": "[영국주방] 홈메이드 피시 앤칩스(Fish and Chips) 만들기",
+"by": "MrsPeach",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"loco-moco": {
+"cmp": "고기 구운 팬에 양파와 버섯을 볶아 그레이비를 끓이는 건 같아요. 고기 반죽에 간장과 굴소스 대신 소금만 넣었어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6934537",
+"title": "로코모코",
+"by": "사월e",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/7010321",
+"title": "하와이안 로코모코 그레이비소스 & 함박스테이크 만들기 브런치 메뉴",
+"by": "하이디랑",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7020210",
+"title": "하와이안 햄버거 스테이크 요리 ~ 로꼬모꼬 만드는법",
+"by": "Tina소울푸드",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"paella": {
+"cmp": "사프란 대신 카레가루로 노란색을 내는 건 같아요. 첫 링크의 오븐 대신 팬에서 22분 익히고, 물은 쌀 부피의 1.8배쯤 넣어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/KrWX9AfE8V3jkDTCP8b1X7Qc",
+"title": "해산물 빠에야",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6861165",
+"title": "샤프란이 없어도 걱정NONO!! 카레가루면 OK! 해물빠에야",
+"by": "만개의레시피",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6965014",
+"title": "고급 냉파요리 - 파에야 만들기(빠에야 만들기)",
+"by": "일일행소",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"lasagna": {
+"cmp": "라자냐면 6장과 토마토소스 300g은 첫 링크와 같아요. 소고기는 500g에서 150g으로 줄이고 에어프라이어에 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/96STe8Z7ZxK1QMY9xBhsN47Q",
+"title": "라자냐",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6981203",
+"title": "풍미가득! 라구소스 활용 라자냐 만드는 법, 레시피(간단하게 베샤멜소스만들기)",
+"by": "시드님",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"mac-and-cheese": {
+"cmp": "버터와 밀가루로 치즈소스를 만드는 건 같아요. 우유를 360ml로 넉넉히 넣고 빵가루를 얹어 에어프라이어에 6분 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/dERR7j5PvYVA5hVaXGqejrD4",
+"title": "맥앤치즈",
+"by": "홍서우테이블",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7017168",
+"title": "맥앤치즈 만드는법 마카로니 삶는법 맥앤치즈 레시피 파티요리 안주만들기 마카로니 앤…",
+"by": "슈퍼파워",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6829327",
+"title": "먹을수록 중독되는 풍부한 치즈맛의 맥앤치즈",
+"by": "AABY",
+"rate": 5,
+"rev": 6
+}
+]
+},
+"spaghetti-meatball": {
+"cmp": "빵가루, 달걀, 파마산 치즈를 넣은 반죽은 같아요. 소고기는 400g에서 200g으로 줄이고 50g 대신 작게 12개로 빚어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/qdfgeogcMAKynFFyLEyd6XFm",
+"title": "미트볼 스파게티",
+"by": "폴킴",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/y1tuPjgW1rmeF4ReRCGkeYdH",
+"title": "미트볼 스파게티",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/p47MYdwJ5RGawy4XEagQQw1W",
+"title": "토마토소스미트볼",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "면 없이 만드는 토마토소스 미트볼"
+}
+]
+},
+"pesto-pasta": {
+"cmp": "페스토 5큰술을 불 끄고 버무리는 방법은 첫 링크와 같아요. 리가토니 180g 대신 스파게티면 200g을 쓰고 구운 고구마를 곁들여요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/o7YBnJqcZS8vopfrWDqczuvY",
+"title": "바질 페스토 파스타",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7013158",
+"title": "바질페스토 파스타 레시피",
+"by": "동이",
+"rate": 5,
+"rev": 2
+}
+]
+},
+"seafood-tomato-pasta": {
+"cmp": "첫 레시피(4인분)의 반인 면 200g, 해물믹스 200g, 토마토소스 300g을 그대로 쓰고 홍합 300g을 더했어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6941665",
+"title": "해물이 들어가 맛있는 토마토 스파게티 만드는 방법 해물 토마토 스파게티 만들기",
+"by": "투애니",
+"rate": 5,
+"rev": 3
+},
+{
+"url": "https://www.10000recipe.com/recipe/6912493",
+"title": "간단하면서 근사한 토마토 홍합 스파게티 레시피",
+"by": "메이플대니얼",
+"rate": 5,
+"rev": 2,
+"near": "해물믹스 없이 홍합만 넣은 토마토 스파게티"
+},
+{
+"url": "https://wtable.co.kr/recipes/19RqvT1ztRREVouszwF2UVG2",
+"title": "해장파스타",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "홍합을 넣은 얼큰한 토마토 해장파스타"
+}
+]
+},
+"shrimp-rose-pasta": {
+"cmp": "면 200g에 새우와 아스파라거스를 넣는 것은 같고, 시판 로제소스 대신 토마토소스 200g과 생크림 200ml를 섞었어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7014883",
+"title": "로제 파스타 만드는법 시판소스로 새우 로제 파스타 만들기",
+"by": "haru",
+"rate": 5,
+"rev": 3
+},
+{
+"url": "https://www.10000recipe.com/recipe/6963761",
+"title": "로제파스타 만들기 새우로제파스타 레시피",
+"by": "반이짝이",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/9YGoGapWL6PNvxLadKNnd1v2",
+"title": "해산물로제파스타",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "바지락도 넣은 해산물 로제파스타"
+}
+]
+},
+"goguma-gnocchi": {
+"cmp": "삶은 뇨끼를 버터에 굽는 방법은 같고, 시판 소스 대신 우유 200ml에 크림치즈 80g을 풀어 소스를 만들었어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6991870",
+"title": "이탈리안 친구도 감탄한 고구마 뇨끼 레시피",
+"by": "Lunar",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6976726",
+"title": "서울우유 고다치즈를 사용한 \"고구마치즈크림뇨끼\"",
+"by": "딸기망고chsiiii",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/KdX4uK3mEURmd3fUpyrW9wPv",
+"title": "감자뇨끼파스타",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "감자로 만든 뇨끼"
+}
+]
+},
+"clam-chowder": {
+"cmp": "감자 1개, 양파 1/2개, 밀가루 2큰술은 같고, 모시조개와 샐러리 대신 바지락 400g을 쓰고 우유는 360ml를 넣어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/c5tJitPra3uqaQCRB2SFz98A",
+"title": "클램차우더 수프",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6838157",
+"title": "무지방 우유로 만드는 고소하고 진한 클램차우더 스프!",
+"by": "양이씨",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6869927",
+"title": "바지락 클램 차우더",
+"by": "CJ 제일제당",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"onion-soup": {
+"cmp": "양파 3개에 국물 600ml는 같고, 양파를 전자레인지에 6분 먼저 익혀 볶는 시간을 50분에서 20분으로 줄였어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/AZKDax22Eu28mKCk7ZXZAitt",
+"title": "양파수프",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/onion-soup",
+"title": "품격있는 브런치, 프렌치 어니언수프",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7057597",
+"title": "프렌치 어니언 스프 ~ 편스토랑 프렌치 어니언스프 만드는법",
+"by": "Tina소울푸드",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"corn-chowder": {
+"cmp": "옥수수캔 1캔과 치즈 1장은 같고, 믹서로 가는 대신 감자 1개를 익혀 으깨고 우유는 30ml 적은 270ml를 넣어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6906272",
+"title": "캔옥수수를 활용한 고소한 '콘스프' 초간단 레시피",
+"by": "뽀유TV",
+"rate": 5,
+"rev": 22
+},
+{
+"url": "https://wtable.co.kr/recipes/pAoyqaxTDejiaMswYuzys6pt",
+"title": "콘수프",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6845488",
+"title": "옥수수스프만들기,콘스프 부드럽고 고소해요",
+"by": "귀요미민이맘",
+"rate": 5,
+"rev": 3
+}
+]
+},
+"chicken-noodle-soup": {
+"cmp": "채소를 볶다가 물을 부어 끓이는 순서는 같고, 닭가슴살 260g 대신 닭다리살 250g을 통째로 끓여 찢어 넣어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6889620",
+"title": "치킨수프 (치킨누들수프)",
+"by": "닝스키친",
+"rate": 5,
+"rev": 8
+},
+{
+"url": "https://www.10000recipe.com/recipe/6849531",
+"title": "치킨누들수프",
+"by": "CJ 제일제당",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6975334",
+"title": "치킨누들수프 진한 국물로 마음까지 따뜻해져요",
+"by": "주블로그Juboolog",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"caprese": {
+"cmp": "토마토 2개, 생모짜렐라 125g, 바질 10장은 두 번째 레시피와 같고, 발사믹 글레이즈 대신 식초에 꿀을 섞었어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/fnQhwS8cS6mdeRf2GUYhnXGp",
+"title": "카프레제",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7052538",
+"title": "토마토 카프레제 샐러드 만드는법",
+"by": "Tina소울푸드",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/super-simple-caprese-salad",
+"title": "카프레제 샐러드",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0,
+"near": "방울토마토로 만든 카프레제"
+}
+]
+},
+"garlic-bread": {
+"cmp": "바게트 1/2개에 설탕 1큰술, 마늘 1큰술 반은 같고, 오븐 180도 10분 대신 에어프라이어 170도에서 7분 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/uGJhUincJh2vpHBfeSbz3Xzu",
+"title": "마늘빵",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/garlic-bread",
+"title": "홈메이드 마늘빵",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6896168",
+"title": "에어프라이어로 만든 \"마늘식빵러스크\"/\"마늘바게트\"",
+"by": "서재인",
+"rate": 5,
+"rev": 45
+}
+]
+},
+"bruschetta": {
+"cmp": "바게트를 2cm로 썰어 마늘 단면을 문지르는 것은 같고, 팬 대신 에어프라이어 180도에서 5분 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/gkZLeSFPKfMdkQ1bVuEFABcK",
+"title": "토마토브루스케타",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6961996",
+"title": "핑거푸드 토마토 브루스케타 만들기",
+"by": "반이짝이",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6971910",
+"title": "토마토 브루스케타 간단한 핑거푸드",
+"by": "즐거운날랄라",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"eggs-benedict": {
+"cmp": "수란 4개에 노른자 2개로 소스를 내는 것은 같고, 소스 버터는 80g에서 60g으로 줄이고 머핀 대신 모닝빵을 썼어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/NyJJNsDvCHAvVcXtqr7xvaV6",
+"title": "에그베네딕트",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6964176",
+"title": "초간단 에그베네딕트 만들기, 홀랜다이즈 소스 어렵지 않아요!",
+"by": "타뇨의 돌프와 걷는시간",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"scrambled-egg": {
+"cmp": "1인분에 달걀 3개, 우유 2큰술인 비율은 그대로 두고, 베이컨 4줄과 구운 식빵 2장을 곁들였어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/XP44oo3Po6bvKyjovbqie9kE",
+"title": "스크램블 에그",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6899521",
+"title": "입에서 살살 녹는 부드러움! 백종원 호텔식 스크램블에그 레시피",
+"by": "뽀유TV",
+"rate": 5,
+"rev": 49
+}
+]
+},
+"cheeseburger": {
+"cmp": "소고기 300g을 소금과 후추로만 간하는 것은 같고, 오븐에서 15분 굽는 대신 팬에서 앞뒤로 4분씩 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/EYZXxvgPLWioEzHbBGmk4Gkj",
+"title": "치즈버거",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6856754",
+"title": "집밥 백선생 수제버거 만들기",
+"by": "눈꽃식탁",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"chicken-burger": {
+"cmp": "닭고기에 반죽과 마른 가루를 차례로 입히는 방법은 같아요. 기름은 2컵 대신 8큰술만 쓰고 앞뒤로 5분씩 한 번만 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/P7rQDkUEDK4hJKpJVCaYMVd7",
+"title": "치킨버거",
+"by": "LG 인덕션",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7064685",
+"title": "이렇게 쉽다고? 치킨버거 만들기 하인즈 소스",
+"by": "lcr2787",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"margherita": {
+"cmp": "또띠아 두 장 사이에 치즈를 까는 것과 180도 7분은 만개의레시피와 같아요. 생모짜렐라는 한 판 70g 대신 62g만 올려요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7006954",
+"title": "토마토소스로 만드는 마르게리타 피자 | 또띠아 피자",
+"by": "온스맘의키토레시피",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7006996",
+"title": "마르게리따 피자 마르게리타피자 만들기",
+"by": "brachio****",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/tortilla-pizza",
+"title": "20분 완성! 또띠아피자",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0,
+"near": "옥수수와 스트링치즈를 올린 또띠아피자"
+}
+]
+},
+"taco": {
+"cmp": "고기 300g에 간장 1큰술, 굴소스 1/2큰술, 스리라차 1큰술은 우리의식탁과 같아요. 닭 대신 돼지고기를 쓰고 쪽파를 올려요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/dz8JtT7LPiBMTGBxxa6KLMMm",
+"title": "간장치킨 타코",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "닭다리살로 만든 간장치킨 타코"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6830588",
+"title": "홈메이드 타코",
+"by": "근땡이",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6605926",
+"title": "멕시코 요리 타코 만들기",
+"by": "체리샴푸s",
+"rate": 5,
+"rev": 3
+}
+]
+},
+"mashed-potato": {
+"cmp": "감자 400g을 15분 삶아 버터를 넣는 것은 우리의식탁과 같아요. 생크림 반 컵은 빼고 우유만 100ml 넣어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/q6kMUCAhTZ27FivqPH7ubTnV",
+"title": "매시포테이토",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6844161",
+"title": "매쉬드 포테이토",
+"by": "일년내내파티",
+"rate": 5,
+"rev": 28
+},
+{
+"url": "https://www.10000recipe.com/recipe/7017089",
+"title": "매시드 포테이토 만드는법 감자요리 으깬감자 매쉬드포테이토 레시피 우유 버터 매시트…",
+"by": "슈퍼파워",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"french-fries": {
+"cmp": "감자 3개에 기름 2큰술, 200도에서 10분씩 두 번 굽는 것은 만개의레시피와 같아요. 튀김가루 3큰술 대신 전분 1큰술을 묻혀요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6958849",
+"title": "감자튀김 만들기 :: 에어프라이어로 간단 감자요리",
+"by": "초록바람N",
+"rate": 5,
+"rev": 27
+},
+{
+"url": "https://wtable.co.kr/recipes/DdvqjZ3QzqjcVwtnJW5By6rA",
+"title": "케이준 감자튀김",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "양념 가루를 묻혀 기름에 튀긴 케이준 감자튀김"
+}
+]
+},
+"baked-potato": {
+"cmp": "버터, 체다치즈, 베이컨, 파를 올리는 것은 우리의식탁과 같아요. 오븐 50분 대신 전자레인지 8분, 에어프라이어 12분에 익혀요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/GriC3ReyiPzGNA1hVSmPeEY7",
+"title": "통감자 오븐구이",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6907741",
+"title": "에어프라이어 레시피 초간단 통감자구이",
+"by": "메이플대니얼",
+"rate": 5,
+"rev": 2
+}
+]
+},
+"roasted-vegetables": {
+"cmp": "올리브유와 소금에 버무려 200도에서 20분 굽는 것은 같아요. 양파와 콜리플라워는 타지 않게 10분 뒤에 넣어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6939959",
+"title": "에어프라이어 요리 영양가득 뿌리채소구이 만들기",
+"by": "햇살머금은집",
+"rate": 0,
+"rev": 0,
+"near": "연근과 우엉까지 넣은 뿌리채소구이"
+},
+{
+"url": "https://wtable.co.kr/recipes/QzVTpBVep63FzoeAkdWswgGE",
+"title": "뿌리채소구이",
+"by": "Vege is",
+"rate": 0,
+"rev": 0,
+"near": "당근, 비트, 마늘을 구운 뿌리채소구이"
+}
+]
+},
+"asparagus-bacon": {
+"cmp": "아스파라거스 한 대에 베이컨 한 줄을 감아 200도에서 뒤집어 굽는 것은 같아요. 시간은 14분 대신 12분이에요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6910263",
+"title": "에어프라이어로 간단하게 아스파라거스 베이컨말이",
+"by": "루던",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/y954ytNtyTi4qM5WtGjXjeub",
+"title": "아스파라거스햄말이",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "프로슈토나 베이컨으로 만 아스파라거스햄말이"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6858645",
+"title": "[베이컨요리] 아스파라거스 베이컨말이 쉽고 간단해요",
+"by": "써노",
+"rate": 5,
+"rev": 16
+}
+]
+},
+"brussels-sprouts": {
+"cmp": "올리브유에 버무려 굽고 발사믹으로 맛을 내는 것은 만개의레시피와 같아요. 데치지 않고, 오븐 25~30분 대신 17분 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/3AjCPMEXvYqMGVxm3AuWVYad",
+"title": "미니양배추 구이",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6904671",
+"title": "한입에 쏙~ 들어가는 꼬마양배추 구이, Brussels Sprouts",
+"by": "hancy002",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6843750",
+"title": "방울 양배추 구이/ 로스티드 브뤼셀스프라우트",
+"by": "루비아수아베",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"broccoli-maneul": {
+"cmp": "데친 브로콜리를 올리브유 2큰술과 마늘, 소금, 후추로 볶는 것은 만개의레시피와 같아요. 마늘은 10쪽 대신 6쪽만 넣어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6880679",
+"title": "밥상 디톡스 브로콜리 마늘 볶음/해독 밥상/야채 마늘 볶음",
+"by": "스와티라마",
+"rate": 5,
+"rev": 30
+},
+{
+"url": "https://www.10000recipe.com/recipe/7048551",
+"title": "면역력 강화 줄기까지 맛있는 브로콜리니. 베이비 브로콜리 볶음 레시피",
+"by": "로그미행복밥상",
+"rate": 0,
+"rev": 0,
+"near": "브로콜리니로 만든 마늘볶음"
+},
+{
+"url": "https://wtable.co.kr/recipes/thCR4Gtf3yyfVXuPQeUDUPUN",
+"title": "브로콜리 새우볶음",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "새우를 넣은 브로콜리 새우볶음"
+}
+]
+},
+"ratatouille": {
+"cmp": "토마토소스 위에 얇게 썬 채소를 겹쳐 익히는 것은 같아요. 우리의식탁은 오븐에 30분 굽지만 여기서는 팬에서 20분 익혀요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/TY9CTaZckYymymnhc4ZHRRek",
+"title": "라따뚜이",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/ratatouille",
+"title": "진한맛 라따뚜이",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6888700",
+"title": "집에서 간단하게 해먹는 프랑스 가정식! 노오븐 라따뚜이",
+"by": "롯데주류 미림",
+"rate": 5,
+"rev": 16
+}
+]
+},
+"edamame": {
+"cmp": "물 1L에 소금을 넣고 꼬투리째 삶는 것은 같아요. 생풋콩 대신 냉동을 써서 삶는 시간을 10분에서 4분으로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6990437",
+"title": "풋콩 삶기 이자카야 기본안주 에다마메 삶는 법",
+"by": "요리하는러라",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7055225",
+"title": "껍질완두콩 삶기 / 보관방법 / 삶은 완두콩 요리",
+"by": "덩손금손",
+"rate": 0,
+"rev": 0,
+"near": "풋콩 대신 껍질완두콩 삶기"
+}
+]
+},
+"bun-cha": {
+"cmp": "소스를 액젓, 설탕, 식초, 레몬즙으로 만드는 건 같고, 삼겹살 대신 다진 돼지고기 300g을 완자로 빚어 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/ZbLCakNLdoVLqAx8yE6Tp8Kd",
+"title": "분짜",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6887870",
+"title": "#베트남 분짜만들기 #고기완자를 구워서 숙주와 쌀국수, 그리고 각종 채소를 소스에…",
+"by": "강철새잎",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6887777",
+"title": "#분짜에도 들어가고 반미에도 들어가는 고기완자 만들기 #함박스테이크 #떡갈비도…",
+"by": "강철새잎",
+"rate": 5,
+"rev": 1,
+"near": "분짜에 넣는 고기완자만 만드는 법"
+}
+]
+},
+"bun-thit-nuong": {
+"cmp": "돼지고기를 간장과 액젓에 재우고 소스에 액젓 2큰술을 넣는 건 분보싸오와 같고, 칠리소스 6큰술은 빼고 식초와 설탕으로 맛을 내요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6919993",
+"title": "베트남 쌀국수 요리~분보싸오!",
+"by": "칠갑농산",
+"rate": 5,
+"rev": 1,
+"near": "소면으로 만든 돼지고기 분보싸오"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6876250",
+"title": "베트남요리 분짜, 색다른 저녁메뉴",
+"by": "가루씨",
+"rate": 5,
+"rev": 3,
+"near": "소스를 찍거나 부어 먹는 분짜"
+}
+]
+},
+"banh-mi": {
+"cmp": "무와 당근을 식초와 설탕 3큰술씩에 절이는 건 우리의식탁과 같고, 닭고기 대신 나머지 두 레시피처럼 돼지고기를 250g 넣어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/HjSBxv74NwPQpYgXLUWYjpGi",
+"title": "반미샌드위치",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "닭다리살을 넣은 반미"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6913740",
+"title": "반미 샌드위치 만들기 반미 샌드위치 레시피",
+"by": "히야신스3",
+"rate": 5,
+"rev": 8
+},
+{
+"url": "https://www.10000recipe.com/recipe/7066126",
+"title": "반미 샌드위치 만드는법",
+"by": "Tina소울푸드",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"tom-yum-goong": {
+"cmp": "시판 페이스트로 끓여 새우, 버섯, 방울토마토를 넣는 건 같고, 코코넛밀크는 2/3컵보다 많은 200ml를 넣어 국물이 더 부드러워요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7012117",
+"title": "태국 로보 페이스트로 똠얌꿍 만들기",
+"by": "윤토피아",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6935624",
+"title": "태국여행 대신 떠나는 똠얌꿍 여행! 진짜베기 똠양꿍 끓이기!",
+"by": "만개의레시피",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"green-curry": {
+"cmp": "페이스트를 볶다가 코코넛밀크와 물을 붓고 가지를 넣는 건 같고, 닭가슴살 대신 다리살 300g에 페이스트를 2배인 2큰술 넣어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7007130",
+"title": "그린커리 만들기 태국식 커리 깽끼여우완까이 레시피",
+"by": "푸디레",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6880712",
+"title": "집에서 간단히 만드는 태국음식, 코코넛밀크 그린커리 레시피",
+"by": "대상",
+"rate": 0,
+"rev": 0,
+"near": "봉지에 든 커리 소스로 끓이는 간편 그린커리"
+}
+]
+},
+"pad-krapow": {
+"cmp": "굴소스, 액젓, 간장, 설탕으로 볶고 바질을 마지막에 넣는 건 같고, 돼지고기는 450g 쓰는 레시피보다 적은 250g이에요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6985547",
+"title": "태국식 돼지고기 덮밥! 팟카파오무쌉 돼지고기 바질 덮밥(태국 맛집)",
+"by": "열려라쿡",
+"rate": 5,
+"rev": 2
+},
+{
+"url": "https://www.10000recipe.com/recipe/7048072",
+"title": "팟카오무쌉 태국식 다진 돼지고기 덮밥 레시피",
+"by": "수상한레시피",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/KKxjQm429VbxPFHbqnqY8ZQ4",
+"title": "태국식 시금치 덮밥",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "바질 대신 시금치를 넣은 태국식 덮밥"
+}
+]
+},
+"yam-woon-sen": {
+"cmp": "액젓 2큰술과 레몬즙 3큰술로 새콤하게 무치는 건 우리의식탁과 같고, 쌀국수 대신 당면을, 칠리소스 대신 홍고추를 써요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/mP21ecCspcpqLDFrvz43SpHf",
+"title": "얌운센",
+"by": "환승레시피",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6891906",
+"title": "#태국요리 #태국해산물샐러드 #얌운센만들기 #태국식해물샐러드!!!",
+"by": "강철새잎",
+"rate": 5,
+"rev": 2
+},
+{
+"url": "https://www.10000recipe.com/recipe/7004154",
+"title": "다이어트에 딱! 태국식 새우 당면 샐러드, 얌운센 만들기",
+"by": "푸디레",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"khao-pad": {
+"cmp": "밥 2공기에 굴소스와 액젓을 같은 양씩 넣고 달걀을 스크램블로 섞는 건 같고, 건새우 2컵 대신 새우 10마리를 넣어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6836042",
+"title": "마이리틀텔레비전 백종원의 '카오팟 (태국식 볶음밥)'",
+"by": "Sophie Park",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6803635",
+"title": "태국식 새우볶음밥",
+"by": "도나초코",
+"rate": 3,
+"rev": 1
+},
+{
+"url": "https://wtable.co.kr/recipes/fhyciENGtGXsV1dQmLV4R2D5",
+"title": "카오팟 무",
+"by": "홍서우테이블",
+"rate": 0,
+"rev": 0,
+"near": "새우 대신 다진 돼지고기를 넣은 카오팟"
+}
+]
+},
+"butter-chicken": {
+"cmp": "닭다리살 400g에 토마토 200g과 생크림을 넣는 건 우리의식탁과 같고, 고형 카레 대신 카레가루 3큰술을 쓰고 땅콩버터는 뺐어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/SeQmzbBqCYtSooGAED62wQ3h",
+"title": "버터치킨카레",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7037491",
+"title": "버터치킨커리 풍미 가득한 닭다리살 카레 맛있게 만들기",
+"by": "낭랑주부",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7044733",
+"title": "버터치킨커리 쉽게 만들기 / 인도커리 /머노까머나",
+"by": "smallhealing",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"tandoori-chicken": {
+"cmp": "요거트 1개와 카레가루에 30분 재우는 건 우리의식탁과 같고, 오븐 180도 20분 대신 에어프라이어 180도에서 뒤집어 가며 27분 구워요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/carPiSK7maicik6DG7SFMUmt",
+"title": "탄두리치킨",
+"by": "영양사 김민지",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6973499",
+"title": "탄두리치킨 에어프라이어 후라이팬 두가지 방식으로 굽기",
+"by": "즐거운날랄라",
+"rate": 5,
+"rev": 2
+},
+{
+"url": "https://www.10000recipe.com/recipe/7007747",
+"title": "탄두리치킨 만드는 법 에어프라이어 닭봉구이 아이간식 술안주 둘다 찜!",
+"by": "가시장미",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"hainan-chicken-rice": {
+"cmp": "닭 국물로 밥을 짓는 건 세 레시피와 같고, 닭은 졸이거나 튀기지 않고 12분 삶아 그대로 썰어 올려요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6962086",
+"title": "치킨라이스 # 싱가포르",
+"by": "요리조이",
+"rate": 0,
+"rev": 0,
+"near": "삶은 닭을 간장 양념에 졸여 올린 치킨라이스"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6920530",
+"title": "전기밥솥요리 싱가포르 하이난 식 치킨라이스",
+"by": "로즈원",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7001584",
+"title": "간단하지만 특별한 한끼, 집들이 음식으로도 손색없는 싱가폴 하이난치킨라이스",
+"by": "쑤니",
+"rate": 0,
+"rev": 0,
+"near": "닭다리살을 튀겨 올린 치킨라이스"
+}
+]
+},
+"pu-phat-phong-kari": {
+"cmp": "게맛살 180g, 카레가루 2큰술, 코코넛밀크 200ml는 같고, 기름에 담가 튀기는 대신 식용유 6큰술로 굽고 간장은 뺐어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6876600",
+"title": "백종원 태국식 카레, 푸팟퐁커리",
+"by": "가루씨",
+"rate": 5,
+"rev": 7
+},
+{
+"url": "https://semie.cooking/recipe-lab/archive/pu-phat-phong-curry",
+"title": "게살통통 태국 푸팟퐁커리",
+"by": "새미네부엌",
+"rate": 0,
+"rev": 0,
+"near": "시판 푸팟퐁 커리 가루로 만드는 법"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6970567",
+"title": "카레 요리- 간단 게살카레/ 푸팟퐁커리 만들기(꿍팟퐁커리)",
+"by": "열려라쿡",
+"rate": 5,
+"rev": 4
+}
+]
+},
+"janmyeolchi-naengdubu": {
+"cmp": "찬 두부에 쪽파와 간장 양념을 올리는 건 같아요. 쯔유 5큰술 대신 진간장 1큰술 반을 쓰고, 잔멸치와 무즙을 더했어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6939936",
+"title": "연두부 샐러드 | 히야야꼬 | 냉두부 만들기 (쯔유 활용법, 한 입만 먹어도…",
+"by": "홍나날",
+"rate": 0,
+"rev": 0,
+"near": "연두부에 쯔유 소스를 뿌린 냉두부"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7024944",
+"title": "[멸치샐러드] 칼슘 폭탄 바삭하고 고소한 멸치샐러드",
+"by": "싱글의한끼",
+"rate": 0,
+"rev": 0,
+"near": "두부 없이 잔멸치와 무즙 드레싱으로 만든 샐러드"
+}
+]
+},
+"sigeumchi-kkaesauce": {
+"cmp": "간 깨와 설탕 1큰술, 간장으로 무치는 건 같아요. 간장은 2큰술 반에서 1큰술 반으로 줄여 덜 짜게 했어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6948881",
+"title": "시금치 나물 / 일본식 시금치 나물",
+"by": "요알남Mingstar",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6971980",
+"title": "일본식 ‘참깨소스시금치무침’ 만드는 방법~!!깔끔한 맛! 시금치 데치는 방법&보관법",
+"by": "판교맘’s누구나집밥",
+"rate": 5,
+"rev": 1,
+"near": "마요네즈와 땅콩버터를 넣은 참깨소스"
+}
+]
+},
+"macaroni-salad": {
+"cmp": "마요네즈와 머스타드, 설탕으로 버무리는 건 같아요. 4인분을 2인분으로 줄여 마요네즈는 4큰술이고, 삶은 달걀 대신 햄을 넣어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/zYaog9mQiMhmnca6gcxzSr2f",
+"title": "마카로니샐러드",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6843992",
+"title": "마카로니샐러드 만들기",
+"by": "으뇽2",
+"rate": 5,
+"rev": 12
+},
+{
+"url": "https://www.10000recipe.com/recipe/2682069",
+"title": "마카로니 샐러드 만들기",
+"by": "서현마미",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"thai-cucumber-salad": {
+"cmp": "오이 1개에 액젓 1/2큰술을 넣는 건 같아요. 레몬즙 대신 식초 2큰술을 쓰고, 설탕은 1큰술로 늘려 더 달콤해요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6916938",
+"title": "오이 반찬 만들기 / 태국식 오이 샐러드 ( Cucumber salad…",
+"by": "요알남Mingstar",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://wtable.co.kr/recipes/Mb7rr7JyP9CnKAiin1XBYvTT",
+"title": "파인애플 오이 샐러드",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "파인애플을 넣고 라임즙에 무친 오이 샐러드"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7004073",
+"title": "시원하게 여름에 먹기 좋고, 다이어트에도 좋은 아삭아삭 오이쏨땀, 땀땡 만들기",
+"by": "푸디레",
+"rate": 0,
+"rev": 0,
+"near": "토마토와 건새우를 넣은 오이 쏨땀"
+}
+]
+},
+"muneo-oi-muchim": {
+"cmp": "절인 오이와 문어에 식초 2큰술을 쓰는 건 같아요. 다시마물과 매실액은 빼고, 간장은 2큰술에서 1큰술로 줄였어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6864473",
+"title": "새콤달콤 문어초회",
+"by": "jingjju",
+"rate": 5,
+"rev": 7
+},
+{
+"url": "https://www.10000recipe.com/recipe/6950947",
+"title": "새콤달콤~ 문어,오이 초무침",
+"by": "밥차리라",
+"rate": 0,
+"rev": 0,
+"near": "마늘과 청양고추를 넣어 매콤한 문어 오이무침"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6868599",
+"title": "문어 삶기만 하면 끝! 문어초회",
+"by": "만개의레시피",
+"rate": 5,
+"rev": 3,
+"near": "미역을 넣은 문어초회"
+}
+]
+},
+"danhobak-gui": {
+"cmp": "전자레인지에 먼저 돌려 1.5cm로 썰고 180도에서 13~14분 굽는 건 같아요. 꿀과 치즈가루 대신 된장 마요 소스에 찍어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6936391",
+"title": "어린이 영양간식, 에어프라이어 단호박 구이",
+"by": "요리하는러라",
+"rate": 5,
+"rev": 3
+},
+{
+"url": "https://wtable.co.kr/recipes/w8M9W8aC4yrxvfhkhLjfEQtg",
+"title": "꿀소스 단호박구이",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0,
+"near": "오븐에 구워 꿀 소스를 올린 단호박"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7002474",
+"title": "[가정의달] 된장마요소스와 안심스테이크",
+"by": "몽마망monmaman",
+"rate": 0,
+"rev": 0,
+"near": "된장 마요 소스를 곁들인 스테이크"
+}
+]
+},
+"corn-tuna-potato-salad": {
+"cmp": "깍둑 썰어 삶은 감자를 참치와 마요네즈에 버무리는 건 같아요. 적양배추와 피망 대신 옥수수 6큰술을 넣었어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6888189",
+"title": "밥숟가락 들고 드시면 됩니다. 참치마요 감자버무리, 참치마요 감자샐러드",
+"by": "배고픈엄마",
+"rate": 0,
+"rev": 0,
+"near": "옥수수 없이 적양배추와 피망을 넣은 참치 감자샐러드"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6836898",
+"title": "참치 샐러드",
+"by": "밥심은국력",
+"rate": 5,
+"rev": 1,
+"near": "감자 없이 오이와 달걀을 넣은 옥수수 참치 샐러드"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6987369",
+"title": "톡톡 터지는 맛! 옥수수 감자 샐러드 만들기",
+"by": "시드님",
+"rate": 0,
+"rev": 0,
+"near": "참치 없이 으깬 감자로 만든 옥수수 샐러드"
+}
+]
+},
+"cheonggyeongchae-yubu": {
+"cmp": "청경채 3포기를 간장 양념으로 센불에 짧게 볶는 건 같아요. 두부 대신 유부 4장을 넣고, 간장은 1큰술로 반만 써요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6959353",
+"title": "두부 청경채 볶음.(건강식, 다이어트식, 채소반찬)",
+"by": "시골할매",
+"rate": 5,
+"rev": 14,
+"near": "유부 대신 두부를 넣은 청경채볶음"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7013121",
+"title": "간단한 유부반찬 레시피 유부볶음 만들기",
+"by": "푸디레",
+"rate": 5,
+"rev": 1,
+"near": "청경채 대신 파프리카와 양파를 넣은 유부볶음"
+}
+]
+},
+"yangbaechu-doenjang": {
+"cmp": "된장에 맛술과 올리고당을 섞는 건 같아요. 소스를 얹지 않고 함께 볶고, 된장은 1큰술 반에서 1큰술로 줄였어요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/eH8yJs2i1Ddj5pfQFLHSfAq2",
+"title": "채식 양배추 덮밥",
+"by": "Vege is",
+"rate": 0,
+"rev": 0,
+"near": "볶은 양배추에 된장소스를 얹은 덮밥"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6848451",
+"title": "표고버섯양배추굴소스볶음",
+"by": "yejib1112",
+"rate": 5,
+"rev": 33,
+"near": "된장 대신 굴소스로 볶은 양배추와 표고버섯"
+}
+]
+},
+"avocado-egg-salad": {
+"cmp": "아보카도 1개에 10분 삶은 달걀을 넣는 건 같아요. 잎채소를 빼고, 올리브오일 드레싱 대신 마요네즈와 레몬즙에 버무려요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/3JbKKLWakQY7bMZtqDx1xQdN",
+"title": "달걀아보카도샐러드",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7020150",
+"title": "아보카도 달걀 샐러드",
+"by": "판교맘’s누구나집밥",
+"rate": 5,
+"rev": 1
+},
+{
+"url": "https://www.10000recipe.com/recipe/6904141",
+"title": "아보카도 에그샐러드 쌘드위치 & 아보카도 애그샐러드",
+"by": "레몬스아뜨리에",
+"rate": 5,
+"rev": 1
+}
+]
+},
+"beoseot-gulsauce": {
+"cmp": "새송이 3개와 표고를 굴소스 1큰술로 볶는 건 같아요. 간장은 1작은술로 줄이고, 편마늘과 홍고추로 향을 냈어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6861505",
+"title": "초간단~ [새송이 & 표고 버섯 볶음]",
+"by": "달콤스윗맘",
+"rate": 5,
+"rev": 4
+},
+{
+"url": "https://wtable.co.kr/recipes/rkFSS8rESKr12mLwrBUNcbYS",
+"title": "표고버섯볶음",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "표고버섯만 굴소스로 볶은 것"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7049670",
+"title": "버섯볶음레시피 / 표고버섯 새송이 버섯 반찬 만들기",
+"by": "오하나키친",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"anchovy-cabbage": {
+"cmp": "마늘을 약불에서 볶고 양배추를 넣는 건 같아요. 파스타면은 빼고, 앤초비 3마리 대신 멸치액젓 1큰술로 간해요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6910914",
+"title": "지중해풍 엔초비 파스타",
+"by": "로즈원",
+"rate": 0,
+"rev": 0,
+"near": "앤초비와 미니양배추를 볶은 파스타"
+},
+{
+"url": "https://wtable.co.kr/recipes/NCwNCJbYCFHSJqENzMHaSKGg",
+"title": "양배추 볶음",
+"by": "Vege is",
+"rate": 0,
+"rev": 0,
+"near": "앤초비 없이 간장으로 간한 양배추볶음"
+}
+]
+},
+"yeongeun-mala": {
+"cmp": "연근을 데친 뒤 마늘, 대파, 고추와 볶는 건 같아요. 굴소스는 빼고, 식용유 3큰술 대신 고추기름 1큰술 반을 써요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6920518",
+"title": "연근볶음",
+"by": "요알남Mingstar",
+"rate": 0,
+"rev": 0,
+"near": "고추기름 대신 굴소스를 넣은 연근볶음"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6971287",
+"title": "연근볶음 드셔보세요",
+"by": "그리고는",
+"rate": 0,
+"rev": 0,
+"near": "기름 없이 간장 양념에 볶은 연근볶음"
+}
+]
+},
+"tomato-chicken-soup": {
+"cmp": "닭가슴살 200g을 볶다가 물과 치킨스톡을 넣어 끓이는 건 같아요. 케첩과 버터를 빼고 물은 600ml로 늘려 맑아요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/7010779",
+"title": "마녀스프 레시피 토마토스프 다이어트 토마토 닭가슴살 요리",
+"by": "춤추는루나",
+"rate": 0,
+"rev": 0,
+"near": "양배추와 샐러리를 넣은 마녀스프"
+},
+{
+"url": "https://wtable.co.kr/recipes/1QHzr824mMnAbEfZxy8DceWH",
+"title": "토마토치킨스튜",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "시판 토마토소스로 되직하게 끓인 스튜"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7048222",
+"title": "닭가슴살 토마토 스프",
+"by": "뿡씨스터즈",
+"rate": 0,
+"rev": 0,
+"near": "전자레인지로 만든 국물 적은 토마토 치킨 스프"
+}
+]
+},
+"goi-cuon": {
+"cmp": "데친 새우와 채소를 말아 땅콩 소스에 찍는 건 같아요. 맛살과 파인애플은 빼고 쌀국수 80g을 넣어 8개만 만들어요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6952685",
+"title": "맛있는 웰빙요리 월남쌈 새우 스프링롤 만들기",
+"by": "집밥새댁",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6869946",
+"title": "월남쌈 만들기 맛있는 땅콩소스 레시피",
+"by": "뚱이네♡",
+"rate": 5,
+"rev": 80,
+"near": "재료를 차려 놓고 싸 먹는 월남쌈"
+},
+{
+"url": "https://www.10000recipe.com/recipe/6971652",
+"title": "‘닭가슴살월남쌈(고이꾸온)’만드는 법, 땅콩(피넛)소스, 재료, 다이어트…",
+"by": "판교맘’s누구나집밥",
+"rate": 0,
+"rev": 0,
+"near": "새우에 닭가슴살을 더한 월남쌈"
+}
+]
+},
+"onion-ring": {
+"cmp": "튀김가루, 달걀, 빵가루 순서와 식용유 3큰술은 같아요. 기름은 겉에 바르지 않고 빵가루에 먼저 섞고, 양파는 1개를 써요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/RzrE8RqE9UAVrKaMjrh2Zmo3",
+"title": "어니언링",
+"by": "LG 광파오븐",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/7003552",
+"title": "바삭해서 더욱 맛있는 에어프라이어 양파튀김, 어니언링 만들기",
+"by": "꼬꼬부기",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6994653",
+"title": "어니언링 양파튀김 에어프라이어요리 간식 안주 야식 크리스마스 홈파티음식추천",
+"by": "햇살머금은집",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"tuna-avocado-salad": {
+"cmp": "아보카도 1개와 참치, 올리브유 레몬 드레싱은 같아요. 오이 대신 양상추와 토마토를 깔고, 참치는 마요네즈 3큰술에 버무려요.",
+"refs": [
+{
+"url": "https://wtable.co.kr/recipes/er5ZHUqnNpCCLuHLCcgAxvxk",
+"title": "오아참 샐러드",
+"by": "우리의식탁",
+"rate": 0,
+"rev": 0,
+"near": "양상추 대신 오이를 넣은 참치 아보카도 샐러드"
+},
+{
+"url": "https://www.10000recipe.com/recipe/7071694",
+"title": "명절 후 급찐급빠 필요한 사람을 위한 참치포케 레시피",
+"by": "행쿡챙쿡",
+"rate": 0,
+"rev": 0,
+"near": "퀴노아와 달걀을 더한 참치 포케"
+}
+]
+},
+"nicoise-salad": {
+"cmp": "작은 감자 2개에 참치, 달걀, 토마토, 올리브를 올리는 건 같아요. 참치는 1캔으로 늘리고, 발사믹 식초 대신 일반 식초를 써요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/3841986",
+"title": "니수아즈 샐러드 만들기",
+"by": "예쁜포비",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6990296",
+"title": "[식약처] 나스와 샐러드",
+"by": "식품의약품안전처",
+"rate": 0,
+"rev": 0
+}
+]
+},
+"sausage-gui": {
+"cmp": "칼집 없이 팬에서 6분쯤 굴려 굽는 건 같아요. 속까지 잘 익도록 물 100ml를 붓고 뚜껑을 덮어 5분 먼저 익혀요.",
+"refs": [
+{
+"url": "https://www.10000recipe.com/recipe/6575383",
+"title": "수제소시지 맛있게 굽는방법",
+"by": "체리샴푸s",
+"rate": 0,
+"rev": 0
+},
+{
+"url": "https://www.10000recipe.com/recipe/6961830",
+"title": "에어프라이어 소세지구이 겉바속촉하게 굽는 시간과 온도",
+"by": "요리하는러라",
+"rate": 0,
+"rev": 0,
+"near": "에어프라이어로 구운 프랑크소시지"
+}
+]
 }
 }
