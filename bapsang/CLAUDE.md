@@ -42,12 +42,11 @@ Reply to the owner in Korean.
   and the categories find exact Korean dishes. After a refused request upload.wikimedia.org wants a 10 minute pause.
 - Wikimedia Commons wants a contact in the User-Agent. The owner approved the public address of this repository for
   Wikimedia only; never an e-mail address. One request at a time, obey Retry-After, and take the 500 or 960 px
-  thumbnail from upload.wikimedia.org: originals are refused.
-
+  thumbnail the API names: originals are refused.
 - `near` in `data/photos.json` names the dish the photo really shows when it is a look-alike; the app writes it on the photo
   ("비슷한 음식 사진이에요 · 아귀찜"). Remove it when a right photo is found.
-- In January 2027 upload.wikimedia.org began to answer "does not comply with our robot policy" and the API hands out
-  thumb.wikimedia.org addresses, which this environment's network does not allow. Do not try to get round it.
+- Since January 2027 the Commons API hands out thumb.wikimedia.org addresses for thumbnails (the owner allowed that host).
+  After some pictures in a row it asks for a 10 minute pause: one at a time, about 10 s apart, and wait as long as it says.
 
 ## Where the recipes come from
 - The recipes were written by an AI for two servings, and the owner wants to judge whether they can be trusted. Each was compared with
